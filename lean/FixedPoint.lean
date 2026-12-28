@@ -150,3 +150,4 @@ import FixedPoint.TowerRealBridge
 import FixedPoint.TowerRealBridgeStep
 import FixedPoint.ApproxExpError
 import FixedPoint.FipsParametricModels
+import FixedPoint.ExpTail

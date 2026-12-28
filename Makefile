@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 LEAN_BIN := $(HOME)/.elan/toolchains/leanprover--lean4---v4.36.0/bin
 
-.PHONY: all audit lean test-c test-newton test-stage32 status visualize serve
+.PHONY: all audit lean test-c test-newton test-stage32 status visualize serve test-kernel-approx-exp
 
 all: audit lean
 
@@ -45,3 +45,5 @@ test-stage32:
 test-verifier-supersession:
 	cd lean && PATH=$(LEAN_BIN):$$PATH lake env lean Checks/VerifierSupersession.lean
 
+test-kernel-approx-exp:
+	cd lean && PATH=$(LEAN_BIN):$$PATH lake env lean Checks/KernelApproxExpCheck.lean | tee ../artifacts/kernel_approx_exp_check.log
