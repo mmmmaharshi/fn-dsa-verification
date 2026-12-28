@@ -1604,7 +1604,7 @@ theorem approxExpP63_relative_error_E
     let E := polyEval eList48 z
     let T := ((ccs : Rat)/2) * E
     0 < T ∧
-    (((approxExpP63 x ccs : Nat) : Rat) - T).abs ≤ T * ((1 : Rat)/2^43) := by
+    (((approxExpP63 x ccs : Nat) : Rat) - T).abs ≤ T * ((1 : Rat)/2^44) := by
   intro z E T
   have hz0 : 0 ≤ z := zOf_nonneg x
   have hzL : z ≤ (7 : Rat)/10 := zOf_le_of_hx x hx
@@ -1713,23 +1713,24 @@ theorem approxExpP63_relative_error_E
   have hTbig : (2^59 : Rat) ≤ T := by
     have h2 : (2^59 : Rat) ≤ (2^61 : Rat)*((3 : Rat)/10) := by grind
     exact Rat.le_trans h2 hTlower
-  have hTP_T_rel : (TP - T).abs ≤ T * ((1 : Rat)/2^44) := by
+  have hTP_T_rel : (TP - T).abs ≤ T * ((1 : Rat)/2^45) := by
     rw [hTP_T]
-    have hmul : ((ccs : Rat)/2) * Q.abs ≤ (2^63 : Rat) * ((1 : Rat)/(2^48 : Nat)) := by
-      have h := Rat.mul_le_mul_of_nonneg_left hQ (show (0 : Rat) ≤ (ccs : Rat)/2 by grind)
-      have h2 := Rat.mul_le_mul_of_nonneg_right hhalf1
-        (Rat.le_of_lt (show (0 : Rat) < (1 : Rat)/(2^48 : Nat) by grind))
-      exact Rat.le_trans h h2
-    have hstep1 : ((ccs : Rat)/2) * Q.abs ≤ (2^15 : Rat) := by
-      calc ((ccs : Rat)/2) * Q.abs
-          ≤ (2^63 : Rat) * ((1 : Rat)/(2^48 : Nat)) := hmul
-        _ = (2^15 : Rat) := by grind
-    have hstep2 : (2^15 : Rat) ≤ T * ((1 : Rat)/2^44) := by
-      have hinv2 : (0 : Rat) ≤ ((1 : Rat)/2^44) := by grind
-      have hm := Rat.mul_le_mul_of_nonneg_right hTbig hinv2
-      calc (2^15 : Rat) = (2^59 : Rat) * ((1 : Rat)/2^44) := by grind
-        _ ≤ T * ((1 : Rat)/2^44) := hm
-    exact Rat.le_trans hstep1 hstep2
+    have hscalenonneg : (0 : Rat) ≤ (ccs : Rat)/2 := by grind
+    have hQm := Rat.mul_le_mul_of_nonneg_left hQ hscalenonneg
+    have hTlo : ((ccs : Rat)/2) * ((3 : Rat)/10) ≤ T := by
+      dsimp [T]
+      exact Rat.mul_le_mul_of_nonneg_left hEge hscalenonneg
+    have hcoeff : (1 : Rat)/(2^48 : Nat) ≤ ((3 : Rat)/10) * ((1 : Rat)/2^45) := by grind
+    have hscaleQ : ((ccs : Rat)/2) * ((1 : Rat)/(2^48 : Nat)) ≤
+        (((ccs : Rat)/2) * ((3 : Rat)/10)) * ((1 : Rat)/2^45) := by
+      calc ((ccs : Rat)/2) * ((1 : Rat)/(2^48 : Nat))
+          ≤ ((ccs : Rat)/2) * (((3 : Rat)/10) * ((1 : Rat)/2^45)) :=
+              Rat.mul_le_mul_of_nonneg_left hcoeff hscalenonneg
+        _ = (((ccs : Rat)/2) * ((3 : Rat)/10)) * ((1 : Rat)/2^45) := by grind
+    have hstep : (((ccs : Rat)/2) * ((3 : Rat)/10)) * ((1 : Rat)/2^45) ≤
+        T * ((1 : Rat)/2^45) :=
+      Rat.mul_le_mul_of_nonneg_right hTlo (by grind : (0 : Rat) ≤ (1 : Rat)/2^45)
+    exact Rat.le_trans hQm (Rat.le_trans hscaleQ hstep)
   have htri1 : (A - T).abs ≤ (A - Aid).abs + (Aid - T).abs := by
     have h := rat_abs_add_le (A - Aid) (Aid - T)
     have e : (A - Aid) + (Aid - T) = A - T := by grind
@@ -1738,26 +1739,26 @@ theorem approxExpP63_relative_error_E
     have h := rat_abs_add_le (Aid - TP) (TP - T)
     have e : (Aid - TP) + (TP - T) = Aid - T := by grind
     rwa [e] at h
-  have hAid_T2 : (Aid - T).abs ≤ (10 : Rat)/3 + T * ((1 : Rat)/2^44) := by
+  have hAid_T2 : (Aid - T).abs ≤ (10 : Rat)/3 + T * ((1 : Rat)/2^45) := by
     refine Rat.le_trans hAid_T ?_
     have h := Rat.add_le_add_left (c := (Aid - TP).abs) |>.mpr hTP_T_rel
     refine Rat.le_trans h ?_
-    have h2 := Rat.add_le_add_left (c := T * ((1 : Rat)/2^44)) |>.mpr hAid_TP
+    have h2 := Rat.add_le_add_left (c := T * ((1 : Rat)/2^45)) |>.mpr hAid_TP
     simpa [Rat.add_comm] using h2
-  have hsum : (A - T).abs ≤ 1 + (10 : Rat)/3 + T * ((1 : Rat)/2^44) := by
+  have hsum : (A - T).abs ≤ 1 + (10 : Rat)/3 + T * ((1 : Rat)/2^45) := by
     have h := Rat.le_trans htri1 (Rat.add_le_add_left.mpr hAid_T2)
-    have h2 := Rat.add_le_add_right (c := ((10 : Rat)/3 + T * ((1 : Rat)/2^44))) |>.mpr hAid_A_abs
+    have h2 := Rat.add_le_add_right (c := ((10 : Rat)/3 + T * ((1 : Rat)/2^45))) |>.mpr hAid_A_abs
     have h3 := Rat.le_trans h h2
     grind
-  have hsmall : 1 + (10 : Rat)/3 + T * ((1 : Rat)/2^44) ≤ T * ((1 : Rat)/2^43) := by
-    have hconst : (1 : Rat) + (10 : Rat)/3 ≤ T * ((1 : Rat)/2^44) := by
-      have hc : (1 : Rat) + (10 : Rat)/3 ≤ (2^59 : Rat) * ((1 : Rat)/2^44) := by grind
-      have hm := Rat.mul_le_mul_of_nonneg_right hTbig (by grind : (0 : Rat) ≤ (1 : Rat)/2^44)
+  have hsmall : 1 + (10 : Rat)/3 + T * ((1 : Rat)/2^45) ≤ T * ((1 : Rat)/2^44) := by
+    have hconst : (1 : Rat) + (10 : Rat)/3 ≤ T * ((1 : Rat)/2^45) := by
+      have hc : (1 : Rat) + (10 : Rat)/3 ≤ (2^59 : Rat) * ((1 : Rat)/2^45) := by grind
+      have hm := Rat.mul_le_mul_of_nonneg_right hTbig (by grind : (0 : Rat) ≤ (1 : Rat)/2^45)
       exact Rat.le_trans hc hm
-    have hpow : ((1 : Rat)/2^43) = 2 * ((1 : Rat)/2^44) := by grind
+    have hpow : ((1 : Rat)/2^44) = 2 * ((1 : Rat)/2^45) := by grind
     rw [hpow]
-    have h2 : T * (2 * ((1 : Rat)/2^44)) =
-        T * ((1 : Rat)/2^44) + T * ((1 : Rat)/2^44) := by grind
+    have h2 : T * (2 * ((1 : Rat)/2^45)) =
+        T * ((1 : Rat)/2^45) + T * ((1 : Rat)/2^45) := by grind
     rw [h2]
     grind
   exact Rat.le_trans hsum hsmall

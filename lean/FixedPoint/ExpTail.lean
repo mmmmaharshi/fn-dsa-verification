@@ -9,7 +9,7 @@ theorem approxExpP63_close_series48
     let E48 := expPartial 48 z
     let T := ((ccs : Rat)/2) * E48
     0 < T ∧
-    (((approxExpP63 x ccs : Nat) : Rat) - T).abs ≤ T * ((1 : Rat)/2^43) := by
+    (((approxExpP63 x ccs : Nat) : Rat) - T).abs ≤ T * ((1 : Rat)/2^44) := by
   have hbridge : expPartial 48 (zOf x) = polyEval eList48 (zOf x) := expPartial48_eq_eList48 (zOf x)
   simpa [hbridge] using approxExpP63_relative_error_E x ccs hx hcc_lo hcc_hi
 
@@ -22,7 +22,7 @@ theorem approxExpP63_close_seriesM
     let EM := expPartial M z
     let TM := ((ccs : Rat)/2) * EM
     (((approxExpP63 x ccs : Nat) : Rat) - TM).abs ≤
-      T48 * ((1 : Rat)/2^43) + ((ccs : Rat)/2) * absTerm z 49 := by
+      T48 * ((1 : Rat)/2^44) + ((ccs : Rat)/2) * absTerm z 49 := by
   intro z E48 T48 EM TM
   have hz0 : 0 ≤ z := zOf_nonneg x
   have hzL : z ≤ (7 : Rat)/10 := zOf_le_of_hx x hx
@@ -51,9 +51,9 @@ theorem approxExpP63_close_seriesM
         ((approxExpP63 x ccs : Nat) : Rat) - TM := by grind
     rwa [e] at h
   have h1 := Rat.add_le_add_right (c := (T48 - TM).abs) |>.mpr hA
-  have h2 := Rat.add_le_add_left (c := T48 * ((1 : Rat)/2^43)) |>.mpr hscaled
+  have h2 := Rat.add_le_add_left (c := T48 * ((1 : Rat)/2^44)) |>.mpr hscaled
   have h3 : (((approxExpP63 x ccs : Nat) : Rat) - T48).abs + (T48 - TM).abs ≤
-      T48 * ((1 : Rat)/2^43) + ((ccs : Rat)/2) * absTerm z 49 :=
+      T48 * ((1 : Rat)/2^44) + ((ccs : Rat)/2) * absTerm z 49 :=
     Rat.le_trans h1 h2
   exact Rat.le_trans htri h3
 
@@ -180,18 +180,18 @@ theorem approxExpP63_closeM_half
   have hT48_le : scale * expPartial 48 z ≤ scale := by
     have hm := Rat.mul_le_mul_of_nonneg_left hE48_le hscale_nn
     simpa using hm
-  have hterm1 : scale * expPartial 48 z / (((2^43 : Nat)) : Rat) ≤ TM / 8 := by
-    have hpos : (0 : Rat) < (2^43 : Nat) := by decide
-    have hstep : scale * expPartial 48 z / (((2^43 : Nat)) : Rat) ≤ scale / (((2^43 : Nat)) : Rat) := by
+  have hterm1 : scale * expPartial 48 z / (((2^44 : Nat)) : Rat) ≤ TM / 8 := by
+    have hpos : (0 : Rat) < (2^44 : Nat) := by decide
+    have hstep : scale * expPartial 48 z / (((2^44 : Nat)) : Rat) ≤ scale / (((2^44 : Nat)) : Rat) := by
       rw [Rat.div_def, Rat.div_def]
       exact Rat.mul_le_mul_of_nonneg_right hT48_le (Rat.le_of_lt (Rat.inv_pos.mpr hpos))
-    have h2 : scale / (((2^43 : Nat)) : Rat) ≤ TM / 8 := by
-      have hc : (4 : Rat) / (2^43 : Nat) ≤ (1 : Rat)/8 := by
-        rw [show (2^43 : Nat) = 8796093022208 by decide]; grind
-      calc scale / (((2^43 : Nat)) : Rat) = scale * ((2^43 : Nat) : Rat)⁻¹ := by rw [Rat.div_def]
-        _ ≤ (TM * 4) * ((2^43 : Nat) : Rat)⁻¹ :=
+    have h2 : scale / (((2^44 : Nat)) : Rat) ≤ TM / 8 := by
+      have hc : (4 : Rat) / (2^44 : Nat) ≤ (1 : Rat)/8 := by
+        rw [show (2^44 : Nat) = 17592186044416 by decide]; grind
+      calc scale / (((2^44 : Nat)) : Rat) = scale * ((2^44 : Nat) : Rat)⁻¹ := by rw [Rat.div_def]
+        _ ≤ (TM * 4) * ((2^44 : Nat) : Rat)⁻¹ :=
             Rat.mul_le_mul_of_nonneg_right hscale_le_TM4 (Rat.le_of_lt (Rat.inv_pos.mpr hpos))
-        _ = TM * ((4 : Rat) / (2^43 : Nat)) := by rw [Rat.div_def]; grind
+        _ = TM * ((4 : Rat) / (2^44 : Nat)) := by rw [Rat.div_def]; grind
         _ ≤ TM * ((1 : Rat)/8) := Rat.mul_le_mul_of_nonneg_left hc (Rat.le_of_lt hTM_pos)
         _ = TM / 8 := by rw [Rat.div_def]; grind
     exact Rat.le_trans hstep h2
@@ -209,10 +209,10 @@ theorem approxExpP63_closeM_half
         _ ≤ TM * ((1 : Rat)/4) := Rat.mul_le_mul_of_nonneg_left hc (Rat.le_of_lt hTM_pos)
         _ = TM / 4 := by rw [Rat.div_def]; grind
     exact Rat.le_trans hstep h2
-  have hden_eq : ((2 ^ 43 : Rat)⁻¹) = (((8796093022208 : Nat)) : Rat)⁻¹ := by
+  have hden_eq : ((2 ^ 44 : Rat)⁻¹) = (((17592186044416 : Nat)) : Rat)⁻¹ := by
     norm_cast
   have hclose' : (((approxExpP63 x ccs : Nat) : Rat) - TM).abs ≤
-      scale * expPartial 48 z / (((2^43 : Nat)) : Rat) + scale * absTerm z 49 := by
+      scale * expPartial 48 z / (((2^44 : Nat)) : Rat) + scale * absTerm z 49 := by
     simpa [scale, TM, z, Rat.div_def, Rat.one_mul, hden_eq] using hclose
   have ha := Rat.add_le_add_right (c := scale * absTerm z 49) |>.mpr hterm1
   have hb := Rat.add_le_add_left (c := TM / 8) |>.mpr hterm2
@@ -266,5 +266,10 @@ theorem approxExpP63_cut_bracket
         Rat.le_trans (Rat.neg_le_neg herr) (rat_neg_abs_le (a - scale * expPartial M z))
       grind
     grind
+
+end FixedPoint
+
+namespace FixedPoint
+
 
 end FixedPoint
