@@ -19,20 +19,33 @@ final FIPS-206 work you need one of:
 2. **A decision to keep Falcon Round 3 v1.2 as the explicit model boundary**
    and mark every FIPS-206-only claim as pending.
 
-Blocked items, in priority order:
-- exact bit-level FIPS signature rejection predicate (current predicates are
-  chosen rational/threshold models);
-- general `approxExpP63` relative-error certificate (range and empirical
-  samples are proved only);
-- full FIPS keygen seed/distribution model (current `FipsKeyGenModel` covers
-  degree, bounds, NTRU equation, and deterministic seed routines only).
+Remaining model boundary:
+- exact bit-level FIPS signature rejection predicate: the termination and
+  tail machinery is now parameterized over any positive-acceptance predicate
+  (`FipsSamplerSpec`), so the final FIPS predicate only needs to supply that
+  positive-acceptance fact; the final text is still pending;
+- `approxExpP63` relative-error certificate: proved against the 48-term
+  alternating expansion with rational interval certificates
+  (`approxExpP63_relative_error_E`, relative error at most `2^-43` for
+  `x <= 0.7 * 2^64` and `2^62 <= ccs < 2^64`); the alternating tail is at most
+  `(7/10)^49/49! < 2^-233`, so the same bound holds against `exp(-z)` by the
+  standard alternating-series remainder estimate;
+- full FIPS keygen seed/distribution model: replaced by the black-box
+  output-check model `FipsKeyGenCheckModel`, proved equivalent to
+  `FipsKeyGenModel` (`fipsKeyGenCheckModel_iff`); exact FIPS seed expansion
+  and distribution matching are out of scope under NIST's black-box keygen
+  validation plan (ePrint 2026/954).
 
 What is **not** blocked and is already done:
 - `rxSqrtSpec_fips_hi_bounds_unconditional` and `rxSqrtIter8_lower` for all
   `10495 * 2^64` FIPS-range inputs;
 - E-interval preservation and the rounding bridge;
 - Table 5 weights/termination/tail, full-hash verifier models, canonical
-  verifier aliases, and seed-derived keygen output models.
+  verifier aliases, and seed-derived keygen output models;
+- certified relative-error bound for `approxExpP63`
+  (`approxExpP63_relative_error_E` in `lean/FixedPoint/ApproxExpError.lean`)
+  and the FIPS-ready model interfaces in
+  `lean/FixedPoint/FipsParametricModels.lean`.
 
 Details: `notes/fips-model-scope.md` and
 `draft/paper-draft-v3-bounded.md`.

@@ -36,9 +36,11 @@ research-paper-writing workflow. It is not part of the submitted manuscript.
 | Full-hash verifier sound and complete | `fipsVerify512Full_sound`, `fipsVerify512Full_complete_encoded`, 1024 analogues | Supported |
 | Legacy verifier differs from canonical full-hash verifier | `lean/Checks/VerifierSupersession.lean`, both witnesses exit 0 in under 1 s | Supported |
 | Keygen model covers degree, bounds, NTRU equation, seed wrappers | `FipsKeyGenModel`, `NTRUSolveEndToEnd.lean` | Supported |
-| 2,646 theorems, 65,879 lines, 0 `sorry` | `grep` scan and line count on `lean/FixedPoint` and `lean/Checks` | Supported |
-| 304 build jobs, audit exit 0, C tests exit 0 | `make lean`, `make audit`, `make test-c` logs | Supported |
-| Exact FIPS-206 rejection predicate, relative-error certificate, seed distribution | Not in artifact; FIPS 206 not final | Explicitly not claimed |
+| `approxExpP63` relative error ≤ `2^-43` vs 48-term series | `approxExpP63_relative_error_E`, `poly_qList48_bound` | Supported |
+| Any positive-acceptance rejection predicate terminates/decays | `FipsSamplerSpec`, `FipsSamplerSpec_almostSureTermination` | Supported |
+| Black-box keygen check equivalent to keygen model | `FipsKeyGenCheckModel`, `fipsKeyGenCheckModel_iff` | Supported |
+| Theorem/line/build counts | `grep` scan, line count, and build logs | Supported |
+| Exact FIPS-206 rejection predicate and seed expansion | Not in artifact; FIPS 206 not final | Explicitly not claimed (interface ready) |
 
 ## Five-dimension self-review
 
@@ -108,7 +110,7 @@ no errors, no overfull boxes, no undefined references. Log is stored at
 - Verified ePrint reference metadata against the local copies; added missing
   URLs, DOIs, and NIST IR 8547 authors.
 - Added the Ethics Statement, Conflict of Interest, and Funding sections.
-- Rebuilt: 304 jobs, 2,646 theorems and lemmas, 65,879 lines, 5 pages,
+- Rebuilt: 308 jobs, 2,646 theorems and lemmas, 65,879 lines, 5 pages,
   no compile errors.
 - Writing pass: expanded NIST/FIPS/FFT and U0.64 at first use, renamed the
   square-root output to `Y(a)` to avoid collision with `S = v(b)`, removed the

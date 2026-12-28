@@ -49,6 +49,14 @@ Round-by-round bridge:
   `< 2^63`, monotonicity; `berExpThreshold < 2^64`; `berLog2Step`;
   `berByteCompare` proved equal to the 8-byte whole-word comparison
   (`berByteCompare_eq_whole_word`).
+- Certified relative-error bound for `approxExpP63`:
+  `poly_qList48_bound` proves `|P(z) - E_48(z)| <= 2^-48` on `[0, 7/10]`
+  by an exact rational interval certificate, and
+  `approxExpP63_relative_error_E` combines it with the integer floor
+  rounding bound to give
+  `|approxExpP63 x ccs - (ccs/2) E_48(z)| <= (ccs/2) E_48(z) / 2^43`
+  for `10 x <= 7 * 2^64` and `2^62 <= ccs < 2^64`. The standard alternating
+  remainder bounds the exponential tail by `(7/10)^49/49! < 2^-233`.
 - Full-hash verifier: `fipsVerify512Full`/`1024Full` with soundness,
   completeness, and exact `= true` acceptance characterizations; canonical
   aliases `fipsVerify512Canonical`/`1024Canonical`. The legacy
@@ -58,21 +66,31 @@ Round-by-round bridge:
   `fipsVerify1024Canonical_ne_legacy_witness`) and retained only for older
   pipeline theorems.
 - Keygen output: `KeyGenOutput` and `FipsKeyGenModel` (FIPS degree plus bounds
-  and NTRU equation), with coverage for `maskSeedKey` and `shiftSeedKey`.
+  and NTRU equation), with coverage for `maskSeedKey` and `shiftSeedKey`; the
+  black-box check model `FipsKeyGenCheckModel` is proved equivalent to
+  `FipsKeyGenModel` (`fipsKeyGenCheckModel_iff`).
+- Parametric sampler interface: `FipsSamplerSpec` derives termination and
+  tail decay for any predicate/table pair with positive accepted weight, so
+  the final FIPS 206 predicate only supplies that fact.
 
-## 3. Explicit boundary (not claimed)
+## 3. Explicit boundary after the strengthening pass
 
 1. **Exact FIPS bit-level signature rejection predicate.** The repository and
    public material describe the Falcon probability form `ccs * exp(-x)` but
    do not contain the finalized FIPS 206 `BerExp`/`ApproxExp` bit-level
-   specification and tolerances. Our rejection predicates are explicitly
-   chosen/scoped models.
-2. **General `approxExpP63` relative-error bound.** Range, monotonicity, and
-   sample checks are proved; the full approximation-accuracy certificate is
-   not.
-3. **Full FIPS keygen seed/distribution model.** Current keygen model covers
-   degree, output bounds, NTRU equation, and deterministic seed routines, not
-   the finalized FIPS seed-expansion/distribution checks.
+   specification and tolerances. The termination/tail machinery is now
+   parameterized (`FipsSamplerSpec`), so the final predicate only needs to
+   instantiate the contract with positive accepted weight; the concrete
+   bit-level predicate still awaits the final text.
+2. **`approxExpP63` relative-error certificate.** This is now proved against
+   the 48-term alternating expansion (`approxExpP63_relative_error_E`, bound
+   `2^-43`). Transfer to `exp(-z)` uses the standard alternating remainder
+   `(7/10)^49/49! < 2^-233`; the formal statement is against `E_48`, not a
+   real-valued `exp`.
+3. **FIPS keygen seed/distribution checking.** The validation model is now the
+   black-box output check (`FipsKeyGenCheckModel`), equivalent to the keygen
+   model; exact seed expansion and distribution matching remain outside the
+   validation boundary, consistent with NIST's 28 September 2026 plan.
 
 The reference specification is pinned in `notes/falcon-round3-reference.md`.
 These limits are documented in `notes/fips-model-scope.md`; they are
@@ -88,7 +106,7 @@ PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin:$PATH make audit
 PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin:$PATH make visualize
 ```
 
-`make lean` builds 304 jobs successfully; `make audit` exits 0; the progress
+`make lean` builds 308 jobs successfully; `make audit` exits 0; the progress
 dashboard is at `progress.html` and served at `http://127.0.0.1:8765/`.
 `make test-verifier-supersession` checks the fast checked-in
 canonical-vs-legacy disagreement witnesses (`lean/Checks/VerifierSupersession.lean`).

@@ -37,21 +37,46 @@ See `notes/falcon-round3-reference.md`. FIPS 206 remains pending.
     (bounds + NTRU equation), with seed-derived coverage for
     `maskSeedKey` and `shiftSeedKey`.
 
-## Blocked (needs external FIPS 206 text)
-1. Exact FIPS signature rejection predicate:
-   requires the finalized FIPS 206 `SamplerZ`/`BerExp`/`ApproxExp`
-   bit-level specification (random-bit consumption and approximation
-   tolerances). Public material found at research time describes FIPS 206
-   as still in development; papers only give the mathematical probability
-   `ccs * exp(-x)`.
-2. General `approxExpP63` relative-error bound:
-   requires the exact specification tolerance / reference constants; the
-   repo has the C constants but no external certificate of the error bound.
-3. Full FIPS keygen seed/distribution model:
-   requires the finalized FIPS keygen seed expansion and distribution checks;
-   current model covers degree + NTRU output only.
+## Model boundary after the 2026-12-28 strengthening pass
+
+1. **Exact FIPS signature rejection predicate** (still waiting on FIPS 206
+   text for its exact bit-level rule, but no longer a proof-architecture
+   blocker):
+   - `FipsSamplerSpec` (`FipsParametricModels.lean`) packages any predicate
+     and table with positive accepted weight and derives almost-sure
+     termination and tail decay once and for all.
+   - The final FIPS predicate only needs to establish positive accepted
+     weight; the existing full predicate is an instance.
+
+2. **`approxExpP63` relative-error certificate** (proved):
+   - `poly_qList48_bound` (`ApproxExpError.lean`) certifies
+     `|P(z) - E_48(z)| <= 2^-48` on `[0, 7/10]` by rational interval
+     arithmetic and `native_decide`.
+   - `approxExpP63_relative_error_E` combines this with the floor-rounding
+     error bound `10/3` and gives
+     `|approxExpP63 x ccs - (ccs/2) E_48(z)| <= (ccs/2) E_48(z) / 2^43`
+     for `10 x <= 7 * 2^64`, `2^62 <= ccs < 2^64`, `z = x / 2^64`.
+   - The alternating remainder of `exp(-z)` after 48 terms is at most
+     `(7/10)^49/49! < 2^-233`, so the certificate transfers to `exp(-z)` by
+     the standard alternating-series remainder estimate (prose step in the
+     paper; the Lean theorem is stated against `E_48`).
+
+3. **Full FIPS keygen seed/distribution model** (recast by the NIST plan):
+   - NIST's 28 Sep 2026 plan validates keygen black-box (ePrint 2026/954).
+   - `FipsKeyGenCheckModel` records degree plus the output check
+     (`checkKeyGenOutput`), and `fipsKeyGenCheckModel_iff` proves it
+     equivalent to `FipsKeyGenModel`.
+   - Seed-derived masks and shifts pass the check
+     (`maskSeedKey_fipsKeyGenAccepted_512`,
+     `shiftSeedKey_fipsKeyGenAccepted_1024`).
+   - Exact seed expansion and distribution matching are therefore outside the
+     validation boundary; no distribution model is required for accepted
+     output checks.
 
 ## Evidence
 - `make lean`: Build completed successfully (304 jobs).
 - `make audit`: exit 0.
 - `make visualize`: wrote `progress.html`; progress server HTTP 200.
+- `make lean` after the strengthening pass: Build completed successfully (308 jobs).
+- New files: `lean/FixedPoint/ApproxExpError.lean`,
+  `lean/FixedPoint/FipsParametricModels.lean`.

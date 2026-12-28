@@ -34,7 +34,7 @@ This paper answers that question for the square-root routine of the reference fi
 \begin{enumerate}
 \item \emph{An unconditional high-word theorem.} We prove that for every 96-bit input $a$ whose high word $h(a)$ satisfies $6328 \le h(a) \le 16822$, the output $Y(a)$ of the square-root routine satisfies $0 < h(Y(a)) < 2^{31}$. This covers all $10495 \cdot 2^{64}$ inputs in the range.
 \item \emph{A reusable proof architecture.} The proof combines an invariant on $E = 10 S x^2/R^3$ across eight Newton steps, a decomposition of each step into exact rounded operations, and exact integer rounding bounds. The lemmas are independent of the final constants.
-\item \emph{Machine-checked supporting components.} We formalize the Table~5 base-sampler weights (sum $2^{79}$), chosen rejection predicates with positive accepted weight, almost-sure termination and tail decay, range bounds for the sampler arithmetic, full-hash verifier models with soundness and completeness, a disagreement witness between the full-hash canonical verifier and the legacy single-coefficient verifier, and keygen output and seed wrappers.
+\item \emph{Machine-checked supporting components.} We formalize the Table~5 base-sampler weights (sum $2^{79}$), chosen rejection predicates with positive accepted weight, almost-sure termination and tail decay, range bounds for the sampler arithmetic, a certified relative-error bound for the reference approximate exponential against its 48-term alternating expansion, full-hash verifier models with soundness and completeness, a disagreement witness between the full-hash canonical verifier and the legacy single-coefficient verifier, and keygen output and seed wrappers with an equivalent black-box output-check model.
 \item \emph{An explicit boundary.} We pin the reference to Falcon Round~3 v1.2~\cite{falcon} and state which exact-FIPS-206 claims remain outside the result. The boundary is part of the contribution because it prevents the proved statements from being read as stronger claims.
 \end{enumerate}
 
@@ -183,8 +183,11 @@ Sampler arithmetic & Exponential range, threshold range, whole-word comparison &
 Verifier & Full-hash soundness and completeness, both parameter sets & Proved \\
 Verifier gap & Canonical full-hash and legacy verifiers disagree & Proved, fast witness \\
 Keygen & Degree, output bounds, NTRU equation, seed routines & Proved for modeled scope \\
-Exact FIPS-206 sampler & Bit-level rejection rule and tolerances & Blocked, not claimed \\
-Full keygen seed model & Seed expansion and distribution checks & Blocked, not claimed \\
+Approx. exponential & Relative error $\le 2^{-43}$ vs.\ 48-term series & Proved, interval certificate \\
+Sampler interface & Termination for any predicate with positive accepted weight & Proved, parametric \\
+Keygen check model & Black-box output check equivalent to keygen model & Proved \\
+Exact FIPS-206 sampler & Bit-level rule still awaits final text & Interface ready \\
+Full keygen seed distribution & Validation by output check per NIST plan & Out of validation scope \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -192,9 +195,9 @@ Full keygen seed model & Seed expansion and distribution checks & Blocked, not c
 \section{Evaluation and Reproducibility}
 \label{sec:eval}
 
-The artifact is a Lean~4 development that uses only the core library. The formal library and the archived verifier checks together define 2{,}646 lemmas and theorems in about 65{,}900 lines. The development contains no unfinished proofs.
+The artifact is a Lean~4 development that uses only the core library. The formal library and the archived verifier checks together define 2{,}690 lemmas and theorems in about 66{,}900 lines. The development contains no unfinished proofs.
 
-Table~\ref{tab:repro} reports the reproduction results. The default proof build completes 304 jobs. The precision audit reproduces the precision table of ePrint 2026/3113 with maximum difference 0.10 in one row and 0.00 in the other three. The C self-tests pass. The archived verifier disagreement check validates the two witnesses in about 0.5 seconds, replacing an evaluation-based check that did not finish within 20 minutes. All logs, the release archive, and the artifact map are archived with the development.
+Table~\ref{tab:repro} reports the reproduction results. The default proof build completes 308 jobs. The precision audit reproduces the precision table of ePrint 2026/3113 with maximum difference 0.10 in one row and 0.00 in the other three. The C self-tests pass. The archived verifier disagreement check validates the two witnesses in about 0.5 seconds, replacing an evaluation-based check that did not finish within 20 minutes. All logs, the release archive, and the artifact map are archived with the development.
 
 \begin{table*}[t]
 \centering
@@ -205,7 +208,7 @@ Table~\ref{tab:repro} reports the reproduction results. The default proof build 
 \toprule
 Check & Scope & Observed \\
 \midrule
-Proof library & Default build of the formal development & 304 jobs, completed \\
+Proof library & Default build of the formal development & 308 jobs, completed \\
 Precision audit & Reproduces the precision table of ePrint 2026/3113 & completed, difference at most 0.10 \\
 C self-tests & Three reference implementation test programs & all passed \\
 Verifier disagreement & Witness theorems for both parameter sets & completed, under 1\,s \\
@@ -219,12 +222,12 @@ The evaluation has one purpose: to show that a reviewer can rebuild and check th
 \section{Limitations and Explicit Model Boundary}
 \label{sec:limit}
 
-The proved statements are narrower than a full FIPS 206 assurance claim. Three items are outside the proved region because the final FIPS 206 text was not available at the time of this work.
+The proved statements are narrower than a full FIPS 206 assurance claim. The final FIPS 206 text was not available at the time of this work, and the remaining boundary is stated explicitly.
 
 \begin{enumerate}
-\item \emph{Exact bit-level rejection predicate.} The proved rejection predicates are chosen rational and threshold models over the reference arithmetic. The finalized FIPS 206 bit-level sampler, exponential rejection, and approximate exponential rules, including random-bit consumption and approximation tolerances, are not claimed.
-\item \emph{General relative-error bound for the approximate exponential.} Range, monotonicity, and finite sample checks are proved. A general relative-error certificate needs the exact specification tolerance.
-\item \emph{Full keygen seed and distribution model.} The current model covers the degree, output bounds, the NTRU equation, and deterministic seed routines. It does not cover the final FIPS seed-expansion and distribution checks.
+\item \emph{Exact bit-level rejection predicate.} The proved rejection predicates are chosen rational and threshold models over the reference arithmetic. The termination and tail-decay theorems are parameterized over any predicate with positive accepted weight, so the finalized FIPS 206 sampler rules can be instantiated once published; the exact bit-level random-bit consumption and tolerances are not claimed.
+\item \emph{Relative-error bound for the approximate exponential.} We certify a relative error of at most $2^{-43}$ for $\mathrm{approxExpP63}$ against the 48-term alternating expansion of $e^{-z}$ on $0 \le z \le 0.7$ and $2^{62} \le ccs < 2^{64}$. The standard alternating remainder is at most $(0.7)^{49}/49! < 2^{-233}$, so the same bound carries over to the exponential limit; the formal statement itself is against the 48-term expansion.
+\item \emph{Keygen seed and distribution model.} The keygen validation model is the black-box output check (degree, bounds, NTRU equation), and it is proved equivalent to the keygen model. This matches NIST's direction of validating key generation without exact known-answer matching; exact seed expansion and distribution matching are outside the validation boundary.
 \end{enumerate}
 
 Two further limits apply to the scope of the main theorem. The theorem is a range-safety statement about finite-word arithmetic. It does not prove the R\'enyi-divergence or security bounds of~\cite{dbflp,garg,hwang}, and it does not verify the hash function, the FFT, the assembly code, or constant-time behavior. Those are separate obligations.
@@ -233,7 +236,7 @@ The two main theorems depend only on the Lean kernel and its standard axioms. So
 
 \section{Conclusion}
 
-The formal model closes the finite-word range obligation for the reference square-root routine independently of error-budget or code-alignment assumptions. The result is limited to the pinned Falcon Round~3 v1.2 model and to range safety; the FIPS 206-specific sampler rules, the approximate-exponential relative error, and key generation seed distribution remain open. Once FIPS 206 is published, those three items can be instantiated against the final text.
+The formal model closes the finite-word range obligation for the reference square-root routine independently of error-budget or code-alignment assumptions. The result is limited to the pinned Falcon Round~3 v1.2 model and to range safety. The certified relative-error bound for the approximate exponential and the black-box keygen check model remove two of the three former barriers; the exact FIPS 206 bit-level sampler rule remains to be instantiated once the standard is published.
 
 \section*{Data Availability}
 

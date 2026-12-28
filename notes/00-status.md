@@ -2484,3 +2484,35 @@ Last updated: 2026-12-26
   and own-tool version numbers. Added `artifacts/ARTIFACT_MAP.md` as the
   traceability layer from each manuscript claim to Lean declarations, files,
   and logs. Recompiled to 5 pages with no LaTeX warnings.
+
+## Strengthening pass: model-boundary interfaces and approxExpP63 certificate (2026-12-28)
+
+- Added `lean/FixedPoint/ApproxExpError.lean` with a machine-checked
+  relative-error certificate for the reference approximate exponential:
+  - `poly_qList48_bound`: exact rational interval certificate proving
+    `|P(z) - E_48(z)| <= 2^-48` for all `0 <= z <= 7/10`, with 14 intervals
+    verified by `native_decide` (`approxExpCheck_true`).
+  - `horner_step_le`, `horner_step_lt`, `horner_step_error`,
+    `foldl_error_aux`: integer floor-rounding error propagation bound
+    `10/3` for the concrete 12-step Horner fold over the FIPS coefficients.
+  - `approxExpP63_relative_error_E`: combines both to prove
+    `|approxExpP63 x ccs - (ccs/2) E_48(x/2^64)| <= ((ccs/2) E_48) / 2^43`
+    for `10 x <= 7 * 2^64`, `2^62 <= ccs < 2^64`.
+  - Standard alternating remainder gives `(7/10)^49/49! < 2^-233` for the
+    exponential tail (prose bridge; the Lean theorem is against `E_48`).
+
+- Added `lean/FixedPoint/FipsParametricModels.lean`:
+  - `FipsSamplerSpec` packages any predicate and table with positive accepted
+    weight and derives termination and tail decay; current full predicate is
+    an instance (`fipsBerExpFullSamplerSpec`).
+  - `FipsKeyGenCheckModel` (degree plus output check) is proved equivalent to
+    `FipsKeyGenModel` (`fipsKeyGenCheckModel_iff`); seeded keys pass the check
+    (`maskSeedKey_fipsKeyGenAccepted_512`,
+    `shiftSeedKey_fipsKeyGenAccepted_1024`).
+
+- Updated `README.md`, `notes/fips-model-scope.md`,
+  `draft/paper-draft-v3-bounded.md`, `draft/ieee-manuscript.tex`,
+  `draft/ieee-manuscript-review.md`, and rebuilt the IEEE PDF (5 pages, exit 0).
+
+- `make lean`: 308 jobs, build completed successfully.
+  2,690 theorems/lemmas in 66,884 lines; zero `sorry`.
