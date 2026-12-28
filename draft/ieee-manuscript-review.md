@@ -1,0 +1,78 @@
+# Review record for `draft/ieee-manuscript.tex`
+
+This file records the pre-submission self-review required by the
+research-paper-writing workflow. It is not part of the submitted manuscript.
+
+## Reverse outline
+
+- Title: fixed-point FN-DSA range-safety theorem plus explicit model boundary.
+- Abstract: task, challenge, theorem, supporting models, artifact size.
+- I. Introduction: fixed-point move, failure modes, gap in 2026 analyses,
+  four contributions.
+- II. Background: Falcon parameters, 96-bit representation, Newton step,
+  input range, pinned Falcon Round 3 v1.2 reference.
+- III. Related work: precision/security analyses, implementation validation,
+  formal verification of PQC standards. Each paragraph ends with the gap this
+  paper fills.
+- IV. Formal model and proof architecture: concrete model, two theorems,
+  five-link proof chain (Fig. 1), supporting components (Table I).
+- V. Evaluation: artifact size, commands, results (Table II).
+- VI. Limitations: three blocked exact-FIPS items, scope limits.
+- VII. Conclusion: theorem, invariant, artifacts, next step after FIPS 206.
+- Data availability: public repository URL.
+- References: 13 entries, all cited in the text.
+
+## Claim-evidence map
+
+| Claim | Evidence in artifact | Status |
+| --- | --- | --- |
+| High limb stays in `1..2^31-1` for all `10495 * 2^64` inputs | `FixedPoint.rxSqrtSpec_fips_hi_bounds_unconditional` | Supported |
+| Eight-step lower bound `2^58 <= x` | `FixedPoint.rxSqrtIter8_lower` | Supported |
+| E-interval invariant preserved for all `k` | `FixedPoint.rxSqrtIter_E_bounds` | Supported |
+| Rounding bridge for each rounded operation | `rxSqrtStep_decomp`, `rxStepQ1_error_bounds`, `rxStepQ4_error_bound` | Supported |
+| Table 5 weights sum to `2^79` | `FipsRejectionWeights.lean` | Supported |
+| Chosen rejection predicates terminate and decay | `fipsSignatureRejectTable_almostSureTermination`, `fipsSignatureRejectTable_tail_tends_to_zero` | Supported for chosen predicates |
+| Full-hash verifier sound and complete | `fipsVerify512Full_sound`, `fipsVerify512Full_complete_encoded`, 1024 analogues | Supported |
+| Legacy verifier differs from canonical full-hash verifier | `lean/Checks/VerifierSupersession.lean`, both witnesses exit 0 in under 1 s | Supported |
+| Keygen model covers degree, bounds, NTRU equation, seed wrappers | `FipsKeyGenModel`, `NTRUSolveEndToEnd.lean` | Supported |
+| 2,646 theorems, 65,879 lines, 0 `sorry` | `grep` scan and line count on `lean/FixedPoint` and `lean/Checks` | Supported |
+| 304 build jobs, audit exit 0, C tests exit 0 | `make lean`, `make audit`, `make test-c` logs | Supported |
+| Exact FIPS-206 rejection predicate, relative-error certificate, seed distribution | Not in artifact; FIPS 206 not final | Explicitly not claimed |
+
+## Five-dimension self-review
+
+1. Contribution. New knowledge: an unconditional machine-checked range theorem
+   for the concrete 96-bit routine, plus reusable proof architecture and an
+   explicit boundary. Pass.
+2. Writing clarity. Every term is defined before use in Section II; the proof
+   chain has a figure; notation is stable; all identifiers match the Lean
+   sources. Pass.
+3. Experimental strength. Not an empirical paper. Evidence is the Lean artifact
+   plus reproducible build and test commands. No performance claim is made.
+   Pass.
+4. Evaluation completeness. Build, audit, C tests, fast witness, and zero
+   `sorry` scan are all reported. The audit difference of 0.10 is reported
+   honestly. Pass.
+5. Method design soundness. The model is total and concrete. The boundary
+   section lists every blocked item and every out-of-scope obligation (security
+   bounds, hash function, FFT, assembly, constant-time). Pass.
+
+## Adversarial risks and fixes applied
+
+- Risk: a reader reads "proved FN-DSA" as a full FIPS 206 claim. Fix: the
+  boundary appears in the abstract, contribution 4, Table I, Section VI, and
+  the conclusion.
+- Risk: the 0.10 audit difference is hidden. Fix: Section V states "0.10 in one
+  row and 0.00 in the other three".
+- Risk: unsupported prior-art claim in Related Work. Fix: removed specific
+  uncited formal-verification claims; only cited works are named.
+- Risk: uncited reference entries. Fix: `nistir` and `lean` are cited in the
+  text.
+- Risk: overfull tables. Fix: wide `table*` layouts with ragged-right columns;
+  final LaTeX log has no overfull boxes or warnings.
+
+## Compilation
+
+`pdflatex` (two passes), IEEEtran conference template, 5 pages, exit code 0,
+no errors, no overfull boxes, no undefined references. Log is stored at
+`artifacts/ieee_manuscript_build.log`.

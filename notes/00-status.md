@@ -2471,3 +2471,10 @@ Last updated: 2026-12-26
   (01/10/2020, https://www.falcon-sign.info/falcon.pdf) in
   `notes/falcon-round3-reference.md`, `README.md`,
   `draft/paper-draft-v3-bounded.md`, and `notes/fips-model-scope.md`.
+
+- Wrote the IEEEtran conference manuscript `draft/ieee-manuscript.tex`
+  (compiled to `draft/ieee-manuscript.pdf`, 5 pages) with the review record
+  `draft/ieee-manuscript-review.md` and build log
+  `artifacts/ieee_manuscript_build.log`. The manuscript covers the
+  unconditional high-limb theorem, proof architecture, supporting models,
+  evaluation, and the explicit Falcon Round 3 v1.2 / FIPS 206 boundary.
