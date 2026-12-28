@@ -148,3 +148,5 @@ import FixedPoint.ThirdTowerRealModel
 import FixedPoint.TowerStepGeneric
 import FixedPoint.TowerRealBridge
 import FixedPoint.TowerRealBridgeStep
+import FixedPoint.ApproxExpError
+import FixedPoint.FipsParametricModels
