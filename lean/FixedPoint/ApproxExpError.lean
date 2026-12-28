@@ -125,7 +125,7 @@ end FixedPoint
 
 namespace FixedPoint
 
-def pList13 : List Rat :=
+def pList13Lit : List Rat :=
   [ ((9223372036854775808 : Rat) / (2^63 : Nat)),
     (-(9223372036854728704 : Rat) / (2^63 : Nat)),
     ((4611686018427565056 : Rat) / (2^63 : Nat)),
@@ -139,6 +139,19 @@ def pList13 : List Rat :=
     ((2542029181962 : Rat) / (2^63 : Nat)),
     (-(233346759686 : Rat) / (2^63 : Nat)),
     ((19127174051 : Rat) / (2^63 : Nat)) ]
+
+def pCoeffF (k : Nat) : Rat :=
+  if k ≤ 12 then
+    let c : Nat := fipsExpmCoeffs.getD (12 - k) 0
+    if k % 2 = 0 then (c : Rat) / (2^63 : Nat) else (-(c : Rat)) / (2^63 : Nat)
+  else 0
+
+def pList13 : List Rat := (List.range 13).map pCoeffF
+
+theorem pList13_eq_lit : pList13 = pList13Lit := by
+  unfold pList13
+  rw [show List.range 13 = [0,1,2,3,4,5,6,7,8,9,10,11,12] by decide]
+  simp [pCoeffF, fipsExpmCoeffs, pList13Lit]
 
 def factF : Nat → Nat
   | 0 => 1
@@ -172,10 +185,11 @@ def ratHornerFrom (cs : List Nat) (c0 : Nat) (z : Rat) : Rat :=
 theorem ratHornerFrom_eq_poly (z : Rat) :
     ratHornerFrom fipsExpmCoeffs.tail 0x00000004741183A3 z =
       (2^63 : Rat) * polyEval pList13 z := by
+  rw [pList13_eq_lit]
   have htail : fipsExpmCoeffs.tail = tailCoeffs := by decide
   unfold ratHornerFrom
   rw [htail]
-  simp only [tailCoeffs, List.foldl, pList13, polyEval]
+  simp only [tailCoeffs, List.foldl, pList13Lit, polyEval]
   grind
 
 end FixedPoint
@@ -247,7 +261,12 @@ def intervalMid (i : Nat) : Rat := ((2*i+1 : Nat) : Rat) / 40
 
 
 
-def QInt64 : List Int := [0, 94208, 354304, -5854037, -10259627, 102056578, 95448953, -753819065, -377567994, 2685332740, 630213100, -4563687479, -256471222, 2962370717, -211597908, 14106527, -881658, 51862, -2881, 152, -8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+def QInt64 : List Int :=
+  (List.range 49).map (fun k =>
+    let A : Int := if k ≤ 12 then ((2 * fipsExpmCoeffs.getD (12 - k) 0 : Nat) : Int) else 0
+    let B : Int := (((2^64 : Nat) / factF k : Nat) : Int)
+    let v := A - B
+    if k % 2 = 0 then v else -v)
 
 def DInt64 : Nat := 18446744073709551616
 
@@ -509,12 +528,163 @@ theorem qrat_eq_scaled (z : Rat) :
   rw [hlist, polyEval_scale_map, Rat.div_def]
   grind
 
-def closeCheckK : Bool :=
-  (List.range 49).all (fun k =>
-    decide ((qList48.getD k 0 - ((QInt64.getD k 0 : Rat) / (2^64 : Nat))).abs ≤
-      (1 : Rat)/(2^64 : Nat)))
+theorem getD_map_lt {α β : Type} (f : α → β) (l : List α) (i : Nat)
+    (d : β) (da : α) (hi : i < l.length) :
+    (l.map f).getD i d = f (l.getD i da) := by
+  rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD, List.getElem?_map,
+    List.getElem?_eq_getElem hi]
+  rfl
 
-theorem closeCheckK_true : closeCheckK = true := by native_decide
+theorem getD_range_lt (n i : Nat) (hi : i < n) (d : Nat) :
+    (List.range n).getD i d = i := by
+  rw [List.getD_eq_getElem?_getD, List.getElem?_range hi]
+  rfl
+
+theorem getD_zipWith_lt {α β γ : Type} (f : α → β → γ) (l1 : List α) (l2 : List β)
+    (i : Nat) (d1 : α) (d2 : β) (d3 : γ)
+    (hlen : l1.length = l2.length) (hi : i < l1.length) :
+    (List.zipWith f l1 l2).getD i d3 = f (l1.getD i d1) (l2.getD i d2) := by
+  induction l1 generalizing l2 i with
+  | nil => simp at hi
+  | cons a as ih =>
+      cases l2 with
+      | nil => simp at hlen
+      | cons b bs =>
+          cases i with
+          | zero => simp [List.zipWith]
+          | succ j =>
+              have hlen' : as.length = bs.length := by simpa using hlen
+              have hj : j < as.length := by simpa using hi
+              simp only [List.zipWith, List.getD]
+              exact ih bs j hlen' hj
+
+theorem qList_getD (i : Nat) (hi : i < 49) :
+    qList48.getD i 0 = pCoeffF i - eCoeffF i := by
+  have hlenp : (pList13 ++ List.replicate 36 (0 : Rat)).length = 49 := by
+    unfold pList13; simp
+  have hl : (pList13 ++ List.replicate 36 (0 : Rat)).length = eList48.length := by
+    rw [hlenp]; unfold eList48; simp
+  unfold qList48
+  have hzip := getD_zipWith_lt (fun a b : Rat => a - b)
+    (pList13 ++ List.replicate 36 (0 : Rat)) eList48 i 0 0 0 hl (by rw [hlenp]; exact hi)
+  rw [hzip]
+  have hp : (pList13 ++ List.replicate 36 (0 : Rat)).getD i 0 = pCoeffF i := by
+    rw [List.getD_eq_getElem?_getD, List.getElem?_append]
+    by_cases hlt : i < pList13.length
+    · have hlen13 : pList13.length = 13 := by unfold pList13; simp
+      have hlt13 : i < 13 := by rwa [hlen13] at hlt
+      rw [if_pos hlt]
+      unfold pList13
+      rw [List.getElem?_map, List.getElem?_range hlt13]
+      rfl
+    · have hlen13 : pList13.length = 13 := by unfold pList13; simp
+      have hge : ¬ i < 13 := by rwa [hlen13] at hlt
+      rw [if_neg (by rwa [hlen13]), hlen13]
+      have hlt36 : i - 13 < 36 := by omega
+      rw [List.getElem?_eq_getElem (by simp; omega)]
+      simp only [List.getElem_replicate]
+      unfold pCoeffF
+      simp [show ¬ i ≤ 12 by omega]
+  have he : eList48.getD i 0 = eCoeffF i := by
+    unfold eList48
+    rw [getD_map_lt eCoeffF (List.range 49) i 0 0 hi, getD_range_lt 49 i hi 0]
+  rw [hp, he]
+
+theorem factF_pos (n : Nat) : 0 < factF n := by
+  induction n with
+  | zero => decide
+  | succ n ih => simp only [factF]; exact Nat.mul_pos (Nat.succ_pos n) ih
+
+theorem coeff_close (i : Nat) (hi : i < 49) :
+    (qList48.getD i 0 - ((QInt64.getD i 0 : Rat) / (2^64 : Nat))).abs ≤
+      (1 : Rat)/(2^64 : Nat) := by
+  rw [qList_getD i hi]
+  have hQm : QInt64.getD i 0 =
+      (let A : Int := if i ≤ 12 then ((2 * fipsExpmCoeffs.getD (12 - i) 0 : Nat) : Int) else 0
+       let B : Int := (((2^64 : Nat) / factF i : Nat) : Int)
+       let v := A - B
+       if i % 2 = 0 then v else -v) := by
+    unfold QInt64
+    rw [getD_map_lt (fun k =>
+      let A : Int := if k ≤ 12 then ((2 * fipsExpmCoeffs.getD (12 - k) 0 : Nat) : Int) else 0
+      let B : Int := (((2^64 : Nat) / factF k : Nat) : Int)
+      let v := A - B
+      if k % 2 = 0 then v else -v) (List.range 49) i (0:Int) 0 hi,
+      getD_range_lt 49 i hi 0]
+  let S : Nat := 2^64
+  let f : Nat := factF i
+  let A : Nat := if i ≤ 12 then 2 * fipsExpmCoeffs.getD (12 - i) 0 else 0
+  let qn : Nat := S / f
+  let rem : Nat := S % f
+  let s : Rat := if i % 2 = 0 then 1 else -1
+  have hf : 0 < f := factF_pos i
+  have hS : 0 < S := by decide
+  have hmod : f * qn + rem = S := Nat.div_add_mod S f
+  have hremlt : rem < f := Nat.mod_lt S hf
+  have hp : pCoeffF i = s * ((A : Rat) / (S : Rat)) := by
+    unfold pCoeffF
+    dsimp [s, A, S]
+    by_cases h1 : i ≤ 12 <;> by_cases h2 : i % 2 = 0 <;> simp [h1, h2] <;> grind
+  have he : eCoeffF i = s * ((1 : Rat) / (f : Rat)) := by
+    unfold eCoeffF
+    dsimp [s, f]
+    by_cases h2 : i % 2 = 0 <;> simp [h2] <;> grind
+  have hQ : (((QInt64.getD i 0 : Int) : Rat)) =
+      s * ((A : Rat) - (qn : Rat)) := by
+    rw [hQm]
+    dsimp only [s, A, qn, S, f]
+    by_cases h1 : i ≤ 12 <;> by_cases h2 : i % 2 = 0 <;>
+      simp only [h1, h2, ite_true, ite_false, Rat.intCast_sub, Rat.intCast_neg, Rat.intCast_natCast] <;> try simp <;> grind
+  have hdiv : (f : Rat) * (qn : Rat) + (rem : Rat) = (S : Rat) := by
+    exact_mod_cast hmod
+  have hfRpos : (0 : Rat) < (f : Rat) := by exact_mod_cast hf
+  have hSRpos : (0 : Rat) < (S : Rat) := by exact_mod_cast hS
+  have hfR : (f : Rat) ≠ 0 := Rat.ne_of_gt hfRpos
+  have hSR : (S : Rat) ≠ 0 := Rat.ne_of_gt hSRpos
+  rw [hp, he, hQ]
+  have hdiff : s * ((A : Rat) / (S : Rat)) - s * ((1 : Rat) / (f : Rat)) -
+      (s * ((A : Rat) - (qn : Rat))) / (S : Rat) =
+      s * (-((rem : Rat) / ((f : Rat) * (S : Rat)))) := by
+    rw [Rat.div_def, Rat.div_def, Rat.div_def, Rat.div_def]
+    have hprod : ((f : Rat) * (S : Rat))⁻¹ = (S : Rat)⁻¹ * (f : Rat)⁻¹ := Rat.inv_mul_rev _ _
+    rw [hprod]
+    grind
+  rw [hdiff, rat_abs_mul]
+  have h1abs : (1 : Rat).abs = 1 := Rat.abs_of_nonneg (by grind : (0 : Rat) ≤ 1)
+  have hsabs : s.abs = 1 := by
+    dsimp [s]
+    by_cases h2 : i % 2 = 0
+    · simp [h2, h1abs]
+    · simp [h2, Rat.abs_neg, h1abs]
+  rw [hsabs, Rat.one_mul]
+  have hnn : 0 ≤ (rem : Rat) / ((f : Rat) * (S : Rat)) := by
+    rw [Rat.div_def]
+    have hprod : ((f : Rat) * (S : Rat))⁻¹ = (S : Rat)⁻¹ * (f : Rat)⁻¹ := Rat.inv_mul_rev _ _
+    rw [hprod]
+    have hrem0 : (0 : Rat) ≤ (rem : Rat) := by exact_mod_cast Nat.zero_le rem
+    have hinv : (0 : Rat) ≤ (S : Rat)⁻¹ * (f : Rat)⁻¹ :=
+      Rat.mul_nonneg (Rat.le_of_lt (Rat.inv_pos.mpr hSRpos))
+        (Rat.le_of_lt (Rat.inv_pos.mpr hfRpos))
+    exact Rat.mul_nonneg hrem0 hinv
+  rw [Rat.abs_neg, Rat.abs_of_nonneg hnn]
+  have hremle : (rem : Rat) ≤ (f : Rat) := by
+    exact_mod_cast Rat.le_of_lt (by exact_mod_cast hremlt : (rem : Rat) < (f : Rat))
+  rw [Rat.div_def, Rat.div_def]
+  dsimp only [S]
+  have hprod : ((f : Rat) * (((2^64 : Nat)) : Rat))⁻¹ = (((2^64 : Nat)) : Rat)⁻¹ * (f : Rat)⁻¹ := Rat.inv_mul_rev _ _
+  rw [hprod]
+  have hinvf : (0 : Rat) ≤ (f : Rat)⁻¹ := Rat.le_of_lt (Rat.inv_pos.mpr hfRpos)
+  have hinvS : (0 : Rat) ≤ (S : Rat)⁻¹ := Rat.le_of_lt (Rat.inv_pos.mpr hSRpos)
+  have hmul1 : (rem : Rat) * (f : Rat)⁻¹ ≤ (f : Rat) * (f : Rat)⁻¹ :=
+    Rat.mul_le_mul_of_nonneg_right hremle hinvf
+  have hcancel : (f : Rat) * (f : Rat)⁻¹ = 1 := Rat.mul_inv_cancel _ hfR
+  have hmul1' : (rem : Rat) * (f : Rat)⁻¹ ≤ 1 := by rwa [hcancel] at hmul1
+  have hmul2 : ((rem : Rat) * (f : Rat)⁻¹) * (S : Rat)⁻¹ ≤
+      1 * (S : Rat)⁻¹ := Rat.mul_le_mul_of_nonneg_right hmul1' hinvS
+  calc (rem : Rat) * ((S : Rat)⁻¹ * (f : Rat)⁻¹)
+      = ((rem : Rat) * (f : Rat)⁻¹) * (S : Rat)⁻¹ := by grind
+    _ ≤ 1 * (S : Rat)⁻¹ := hmul2
+    _ = 1 * (((2^64 : Nat)) : Rat)⁻¹ := by rfl
 
 theorem polyEval_sub_abs_le (l1 l2 : List Rat) (eps z : Rat)
     (hlen : l1.length = l2.length) (heps : 0 ≤ eps) (hz : z.abs ≤ 1)
@@ -737,11 +907,8 @@ theorem poly_qList48_bound_kernel (z : Rat) (hz0 : 0 ≤ z) (hzL : z ≤ (7:Rat)
       (qList48.getD i 0 - Qrat64.getD i 0).abs ≤ (1 : Rat)/(2^64 : Nat) := by
     intro i hi
     have hlt : i < 49 := by rwa [qList48_length] at hi
-    have hmem : i ∈ List.range 49 := List.mem_range.mpr hlt
-    have hdec := (List.all_eq_true.mp closeCheckK_true) i hmem
-    have hb := of_decide_eq_true hdec
     rw [getD_Qrat64]
-    exact hb
+    exact coeff_close i hlt
   have hdiff := polyEval_sub_abs_le qList48 Qrat64 ((1 : Rat)/(2^64 : Nat)) z
     hlen heps hz1 hclose
   have htri := rat_abs_add_le (polyEval qList48 z - polyEval Qrat64 z)

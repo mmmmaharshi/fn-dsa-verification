@@ -2565,3 +2565,16 @@ Last updated: 2026-12-26
   `true`.
 - One `native_decide` remains: `closeCheckK_true` (49 concrete coefficient
   closeness inequalities between `qList48` and `QInt64/2^64`).
+
+## Coefficient-closeness native check removed (2026-12-28)
+
+- Replaced `closeCheckK_true` (`native_decide`) with the analytic
+  `coeff_close` proof in `ApproxExpError.lean`, using formulaic
+  `pCoeffF`/`pList13`, formulaic `QInt64`, `qList_getD`, and the factorial
+  floor-remainder bound.
+- `ApproxExpError.lean` and `ExpTail.lean` now contain zero `native_decide`
+  occurrences.
+- Verified: `make lean` 310 jobs; `make test-kernel-approx-exp` exit 0,
+  `true`; 2,737 theorems/lemmas in 67,805 lines.
+- Remaining: explicit Lean object/formalization for the `E_48 -> exp` real
+  limit (the partial-sum tail and uniform `close_seriesM` bounds are proved).

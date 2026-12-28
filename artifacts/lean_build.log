@@ -3089,32 +3089,40 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 ⚠ [302/310] Replayed FixedPoint.ApproxExpError
-warning: FixedPoint/ApproxExpError.lean:520:36: Variable name `heps` is not explicitly referenced.
+warning: FixedPoint/ApproxExpError.lean:576:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ApproxExpError.lean:582:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ApproxExpError.lean:690:36: Variable name `heps` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _heps
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: FixedPoint/ApproxExpError.lean:521:14: Variable name `hi` is not explicitly referenced.
+warning: FixedPoint/ApproxExpError.lean:691:14: Variable name `hi` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hi
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: FixedPoint/ApproxExpError.lean:1082:8: `simp` already closes the goal
+warning: FixedPoint/ApproxExpError.lean:1249:8: `simp` already closes the goal
 
 Hint: Use `simp` instead of `simpa`:
   [apply] simp [Nat.add_assoc]
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: FixedPoint/ApproxExpError.lean:1092:26: This simp argument is unused:
+warning: FixedPoint/ApproxExpError.lean:1259:26: This simp argument is unused:
   ite_false
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [hkm] at hterm
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: FixedPoint/ApproxExpError.lean:1098:26: This simp argument is unused:
+warning: FixedPoint/ApproxExpError.lean:1265:26: This simp argument is unused:
   ite_false
 
 Hint: Omit it from the simp argument list.
