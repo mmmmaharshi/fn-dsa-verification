@@ -305,9 +305,9 @@ theorem trace_paramD_safe5_wide {w : Nat}
 
 -- New maximal integer D for the wider window 9 * D <= 2^62.
 def Dmax9 : Int := 512409557603043100
-theorem Dmax9_nonneg : (0 : Int) ≤ Dmax9 := by native_decide
-theorem Dmax9_le : Dmax9 ≤ pow2 64 := by native_decide
-theorem Dmax9_B : 9 * Dmax9 ≤ pow2 62 := by native_decide
+theorem Dmax9_nonneg : (0 : Int) ≤ Dmax9 := by decide
+theorem Dmax9_le : Dmax9 ≤ pow2 64 := by decide
+theorem Dmax9_B : 9 * Dmax9 ≤ pow2 62 := by decide
 
 theorem D_le_Dmax9_of_bound {D : Int}
     (hB : 9 * D ≤ pow2 62) : D ≤ Dmax9 := by

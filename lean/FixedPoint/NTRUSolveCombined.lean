@@ -132,12 +132,12 @@ theorem avx2Safe5Pipeline_combined_concrete
     hs0 hF0 hhi hxge hxhi hres hY0 hYlt hInv0 hInvLe hwrlo hwrhi hwilo hwihi hz0lo hz0hi
     pipelinePx pipelinePy pipelineAre pipelineAim pipelineBre pipelineBim 1
     pipelineArr pipelineArr pipelineArr pipelineIdx ?_ ?_ ?_ ?_ ?_ ?_
-  · intro j; dsimp [pipelinePx]; native_decide
-  · intro j; dsimp [pipelinePx, pipelinePy]; native_decide
-  · intro j; dsimp [pipelinePx]; native_decide
-  · intro j; dsimp [pipelinePx, pipelinePy]; native_decide
-  · dsimp [pipelineArr, pipelineIdx]; native_decide
-  · dsimp [pipelineArr, pipelineIdx]; native_decide
+  · intro j; dsimp [pipelinePx]; decide
+  · intro j; dsimp [pipelinePx, pipelinePy]; decide
+  · intro j; dsimp [pipelinePx]; decide
+  · intro j; dsimp [pipelinePx, pipelinePy]; decide
+  · dsimp [pipelineArr, pipelineIdx]; decide
+  · dsimp [pipelineArr, pipelineIdx]; decide
 
 end FixedPoint
 

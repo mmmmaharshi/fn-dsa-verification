@@ -346,9 +346,9 @@ theorem trace_paramD_safe5_scale12 {w : Nat}
 
 -- Maximal integer D for the scale-12 window 5 * D + 4 <= 2^62.
 def Dmax5 : Int := 922337203685477580
-theorem Dmax5_nonneg : (0 : Int) ≤ Dmax5 := by native_decide
-theorem Dmax5_le : Dmax5 ≤ pow2 64 := by native_decide
-theorem Dmax5_B : 5 * Dmax5 + 4 ≤ pow2 62 := by native_decide
+theorem Dmax5_nonneg : (0 : Int) ≤ Dmax5 := by decide
+theorem Dmax5_le : Dmax5 ≤ pow2 64 := by decide
+theorem Dmax5_B : 5 * Dmax5 + 4 ≤ pow2 62 := by decide
 
 theorem D_le_Dmax5_of_bound {D : Int}
     (hB : 5 * D + 4 ≤ pow2 62) : D ≤ Dmax5 := by

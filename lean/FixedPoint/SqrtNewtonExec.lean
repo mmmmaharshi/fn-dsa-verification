@@ -61,7 +61,7 @@ theorem sqrtNewtonExec_bounds {x : Int} (hxU : x ≤ pow2 69) :
 theorem sqrtNewtonExec_branch_past_sharp :
     sqrtNewtonBranchTaken (-(3 * (DmaxExact + 1))) = true := by
   unfold sqrtNewtonBranchTaken
-  native_decide
+  decide
 
 theorem sqrtNewtonExec_past_sharp :
     sqrtNewtonExec (-(3 * (DmaxExact + 1))) = 0 :=

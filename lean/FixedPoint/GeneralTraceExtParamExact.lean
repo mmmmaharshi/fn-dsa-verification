@@ -70,14 +70,14 @@ theorem sqrtNewtonIter_mono_neg {k : Nat} {x1 x2 y1 y2 : Int}
       rw [sqrtNewtonIter_succ, sqrtNewtonIter_succ]
       exact hstep
 
-theorem sqrtNExact_pos0 : (0 : Int) ≤ sqrtNExact := by native_decide
-theorem sqrtNExact_pos : 0 ≤ sqrtNewtonModel (-sqrtNExact) := by native_decide
+theorem sqrtNExact_pos0 : (0 : Int) ≤ sqrtNExact := by decide
+theorem sqrtNExact_pos : 0 ≤ sqrtNewtonModel (-sqrtNExact) := by decide
 
 theorem sqrtNExact_pos_lt8 :
     ∀ i : Nat, i < 8 → 0 < sqrtNewtonIter i (-sqrtNExact) (pow2 70) := by
   intro i hi
   have hcases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 7 := by omega
-  rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> native_decide
+  rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 theorem sqrtNewtonIter_upper_neg (x : Int) (hx0 : x ≤ 0) :
     ∀ k : Nat, k ≤ 8 →
@@ -164,14 +164,14 @@ theorem sqrtNewtonModel_bounds_param_exact {x N : Int}
 
 def DmaxExact : Int := 948263730712256507
 
-theorem DmaxExact_nonneg : (0 : Int) ≤ DmaxExact := by native_decide
-theorem DmaxExact_le : DmaxExact ≤ pow2 64 := by native_decide
+theorem DmaxExact_nonneg : (0 : Int) ≤ DmaxExact := by decide
+theorem DmaxExact_le : DmaxExact ≤ pow2 64 := by decide
 theorem DmaxExact_sharp :
     0 ≤ sqrtNewtonModel (-(3 * DmaxExact)) ∧
       sqrtNewtonModel (-(3 * (DmaxExact + 1))) < 0 := by
-  constructor <;> native_decide
+  constructor <;> decide
 
-theorem three_mul_DmaxExact : 3 * DmaxExact = sqrtNExact := by native_decide
+theorem three_mul_DmaxExact : 3 * DmaxExact = sqrtNExact := by decide
 
 theorem param_sqrt_transition_exact {F D : Int}
     (hD0 : 0 ≤ D) (hD : D ≤ DmaxExact) :

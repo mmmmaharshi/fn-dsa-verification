@@ -58,10 +58,10 @@ def sampleSteps : List (State5 → State5) :=
     (z0 := 18) (b := false)
 
 theorem sample_check96 : checkSafe5 96 sampleState sampleSteps = true := by
-  native_decide
+  decide
 
 theorem sample_check128 : checkSafe5 128 sampleState sampleSteps = true := by
-  native_decide
+  decide
 
 theorem sample_safe96 : Safe5 96 sampleState sampleSteps :=
   checkSafe5_sound sample_check96
@@ -95,10 +95,10 @@ def negativeState : State5 :=
   { c0 := -(pow2 63), c1 := 0, c2 := pow2 63, c3 := 0, c4 := 0 }
 
 theorem extreme_check96 : checkSafe5 96 extremeState extremeSteps = true := by
-  native_decide
+  decide
 
 theorem extreme_check128 : checkSafe5 128 extremeState extremeSteps = true := by
-  native_decide
+  decide
 
 theorem extreme_safe96 : Safe5 96 extremeState extremeSteps :=
   checkSafe5_sound extreme_check96
@@ -112,10 +112,10 @@ theorem extreme_width_independent :
   completePinnedChain_width_independent extreme_safe96 extreme_safe128
 
 theorem negative_check96 : checkSafe5 96 negativeState sampleSteps = true := by
-  native_decide
+  decide
 
 theorem negative_check128 : checkSafe5 128 negativeState sampleSteps = true := by
-  native_decide
+  decide
 
 theorem negative_safe96 : Safe5 96 negativeState sampleSteps :=
   checkSafe5_sound negative_check96

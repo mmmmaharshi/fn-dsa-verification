@@ -302,9 +302,9 @@ theorem trace_paramD_safe5_scale4 {w : Nat}
 
 -- Maximal integer D for the scale-4 window 27 * D + 12 <= 2^64.
 def Dmax27 : Int := 683212743470724133
-theorem Dmax27_nonneg : (0 : Int) ≤ Dmax27 := by native_decide
-theorem Dmax27_le : Dmax27 ≤ pow2 64 := by native_decide
-theorem Dmax27_B : 27 * Dmax27 + 12 ≤ pow2 64 := by native_decide
+theorem Dmax27_nonneg : (0 : Int) ≤ Dmax27 := by decide
+theorem Dmax27_le : Dmax27 ≤ pow2 64 := by decide
+theorem Dmax27_B : 27 * Dmax27 + 12 ≤ pow2 64 := by decide
 
 theorem D_le_Dmax27_of_bound {D : Int}
     (hB : 27 * D + 12 ≤ pow2 64) : D ≤ Dmax27 := by

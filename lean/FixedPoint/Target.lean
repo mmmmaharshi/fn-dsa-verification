@@ -36,13 +36,13 @@ theorem representable_of_abs_le {w : Nat} {B x : Int}
 theorem multiply_first_512_overflows :
     pow2 95 < rawBound (512 * 12288 * 3500) := by
   dsimp [rawBound, pow2]
-  native_decide
+  decide
 
 /-- At n = 1024, gamma_FG = 7365 (tuple B): same overflow. -/
 theorem multiply_first_1024_overflows :
     pow2 95 < rawBound (1024 * 12288 * 7365) := by
   dsimp [rawBound, pow2]
-  native_decide
+  decide
 
 /-- If an intermediate's raw magnitude can reach any value up to `B`, then
     the multiply-first order has a word outside 32.64's signed range. -/
@@ -59,14 +59,14 @@ theorem multiply_first_512_not_representable :
 theorem scale_first_512_cHat_fits :
     rawBound (512 * 12288) < pow2 95 := by
   dsimp [rawBound, pow2]
-  native_decide
+  decide
 
 /-- n=512: the final scale-first product bound fits 32.64 (including the
     1/2-ULP rounding margin). -/
 theorem scale_first_512_product_fits :
     rawBound (512 * 3500) + pow2 63 < pow2 95 := by
   dsimp [rawBound, pow2]
-  native_decide
+  decide
 
 /-- n=512: every scale-first intermediate is in range, hence representable. -/
 theorem scale_first_512_cHat_representable {x : Int}
@@ -93,14 +93,14 @@ theorem scale_first_512_product_representable {x : Int}
 theorem coefficient_domain_512_product_fits :
     rawBound (512 * 3500) + pow2 63 < pow2 95 := by
   dsimp [rawBound, pow2]
-  native_decide
+  decide
 
 /-- n=1024, gamma_FG = 7365: FFT(c/q) has magnitude at most 1024, and the
     product with F_hat fits in 32.64. -/
 theorem coefficient_domain_1024_product_fits :
     rawBound (1024 * 7365) + pow2 63 < pow2 95 := by
   dsimp [rawBound, pow2]
-  native_decide
+  decide
 
 /-- Raw bound on the intermediate multiply-first product before division by q
     exceeds the 32.64 range at both degrees. -/

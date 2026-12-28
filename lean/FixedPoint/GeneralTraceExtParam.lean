@@ -555,9 +555,9 @@ theorem extParam58_strict_example :
 
 -- Safe5 extension with D = 2^58 + 2^56 (beyond the D = 2^58 instance).
 def Dtest : Int := pow2 58 + pow2 56
-theorem Dtest_nonneg : (0 : Int) ≤ Dtest := by native_decide
-theorem Dtest_le : Dtest ≤ pow2 64 := by native_decide
-theorem Dtest_B : 4 * (3 * Dtest) + 1 ≤ pow2 62 := by native_decide
+theorem Dtest_nonneg : (0 : Int) ≤ Dtest := by decide
+theorem Dtest_le : Dtest ≤ pow2 64 := by decide
+theorem Dtest_B : 4 * (3 * Dtest) + 1 ≤ pow2 62 := by decide
 
 theorem paramDtest_trace_safe5 {w : Nat}
     {F x Xmax Ymax invSigma wr wi z0 : Int}
@@ -652,9 +652,9 @@ theorem paramDtest_trace_width_independent
 -- Maximal integer D for the parameterized Safe5 window:
 -- 4 * (3 * D) + 1 <= 2^62.
 def Dmax : Int := 384307168202282325
-theorem Dmax_nonneg : (0 : Int) ≤ Dmax := by native_decide
-theorem Dmax_le : Dmax ≤ pow2 64 := by native_decide
-theorem Dmax_B : 4 * (3 * Dmax) + 1 ≤ pow2 62 := by native_decide
+theorem Dmax_nonneg : (0 : Int) ≤ Dmax := by decide
+theorem Dmax_le : Dmax ≤ pow2 64 := by decide
+theorem Dmax_B : 4 * (3 * Dmax) + 1 ≤ pow2 62 := by decide
 
 theorem D_le_Dmax_of_bound {D : Int}
     (hB : 4 * (3 * D) + 1 ≤ pow2 62) : D ≤ Dmax := by

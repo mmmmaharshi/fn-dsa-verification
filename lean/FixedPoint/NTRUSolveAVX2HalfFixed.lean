@@ -30,11 +30,11 @@ theorem fxrHalfX4WordFixed_eq_word (a : Nat) (ha : a < B64)
 
 theorem fxrHalfX4WordFixed_boundary :
     fxrHalfX4WordFixed 9223372036854775807 = 4611686018427387904 := by
-  native_decide
+  decide
 
 theorem fxrHalfX4Word_boundary_value :
     fxrHalfX4Word 9223372036854775807 = 13835058055282163712 := by
-  native_decide
+  decide
 
 def regFxrHalfX4Fixed (a : Reg256) : Reg256 :=
   fun i => fxrHalfX4WordFixed (a i)

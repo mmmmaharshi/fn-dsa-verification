@@ -81,10 +81,10 @@ theorem rxOfSigned_limbs_lt (x : Int) :
       (rxOfSigned x).hi < RB32 := by
   unfold rxOfSigned
   constructor
-  · exact Nat.mod_lt _ (by native_decide)
+  · exact Nat.mod_lt _ (by decide)
   · constructor
-    · exact Nat.mod_lt _ (by native_decide)
-    · exact Nat.mod_lt _ (by native_decide)
+    · exact Nat.mod_lt _ (by decide)
+    · exact Nat.mod_lt _ (by decide)
 
 theorem rxSqrtSpec_limbs_lt (a : Rx) :
     (rxSqrtSpec a).lo < RB32 ∧ (rxSqrtSpec a).mid < RB32 ∧
@@ -118,10 +118,10 @@ theorem rxSqrtSpec_fips_hi_bounds_of_iter_bounds
   have hhi_eq : an.hi = a.hi := by
     dsimp [an, Rx.normalize]
     apply Nat.mod_eq_of_lt
-    have : (16822 : Nat) < RB32 := by native_decide
+    have : (16822 : Nat) < RB32 := by decide
     omega
-  have hlo_lt : an.lo < RB32 := by dsimp [an, Rx.normalize]; exact Nat.mod_lt _ (by native_decide)
-  have hmid_lt : an.mid < RB32 := by dsimp [an, Rx.normalize]; exact Nat.mod_lt _ (by native_decide)
+  have hlo_lt : an.lo < RB32 := by dsimp [an, Rx.normalize]; exact Nat.mod_lt _ (by decide)
+  have hmid_lt : an.mid < RB32 := by dsimp [an, Rx.normalize]; exact Nat.mod_lt _ (by decide)
   have hhi_lt : an.hi < 2 ^ 31 := by omega
   have hA_low : (6328 : Int) * (RB64 : Int) ≤ rxToSigned an := by
     unfold rxToSigned
@@ -129,11 +129,11 @@ theorem rxSqrtSpec_fips_hi_bounds_of_iter_bounds
     rw [if_pos hhi_lt]
     have h1 : (6328 : Int) ≤ (an.hi : Int) := by omega
     have hmul : (6328 : Int) * (RB64 : Int) ≤ (an.hi : Int) * (RB64 : Int) :=
-      Int.mul_le_mul_of_nonneg_right h1 (by native_decide)
+      Int.mul_le_mul_of_nonneg_right h1 (by decide)
     have hlo0 : (0 : Int) ≤ (an.lo : Int) := by omega
     have hmid0 : (0 : Int) ≤ (an.mid : Int) * (RB32 : Int) := by
       have : (0 : Int) ≤ (an.mid : Int) := by omega
-      exact Int.mul_nonneg this (by native_decide)
+      exact Int.mul_nonneg this (by decide)
     omega
   have hA_high : rxToSigned an < (16823 : Int) * (RB64 : Int) := by
     unfold rxToSigned
@@ -142,13 +142,13 @@ theorem rxSqrtSpec_fips_hi_bounds_of_iter_bounds
     have hhi_le : (an.hi : Int) ≤ 16822 := by omega
     have hmid_le : (an.mid : Int) ≤ (RB32 : Int) - 1 := by omega
     have hlo_le : (an.lo : Int) ≤ (RB32 : Int) - 1 := by omega
-    have hB32pos : (0 : Int) ≤ (RB32 : Int) := by native_decide
+    have hB32pos : (0 : Int) ≤ (RB32 : Int) := by decide
     have hprod : (an.mid : Int) * (RB32 : Int) ≤ ((RB32 : Int) - 1) * (RB32 : Int) :=
       Int.mul_le_mul_of_nonneg_right hmid_le hB32pos
-    have hpow : ((RB32 : Int) - 1) * (RB32 : Int) + ((RB32 : Int) - 1) = (RB64 : Int) - 1 := by native_decide
+    have hpow : ((RB32 : Int) - 1) * (RB32 : Int) + ((RB32 : Int) - 1) = (RB64 : Int) - 1 := by decide
     have hhi_mul : (an.hi : Int) * (RB64 : Int) ≤ 16822 * (RB64 : Int) :=
-      Int.mul_le_mul_of_nonneg_right hhi_le (by native_decide)
-    have hpow64 : (16822 + 1) * (RB64 : Int) = (16823 : Int) * (RB64 : Int) := by native_decide
+      Int.mul_le_mul_of_nonneg_right hhi_le (by decide)
+    have hpow64 : (16822 + 1) * (RB64 : Int) = (16823 : Int) * (RB64 : Int) := by decide
     omega
   have hA0 : 0 ≤ rxToSigned an := by omega
   have hbb_low : 2 ^ 52 ≤ bb := by
@@ -157,27 +157,27 @@ theorem rxSqrtSpec_fips_hi_bounds_of_iter_bounds
     simpa using hdiv
   have hbb_high : bb < RB64 := by
     dsimp [bb]
-    have hpos : 0 < 2 ^ 6 := by native_decide
+    have hpos : 0 < 2 ^ 6 := by decide
     exact Nat.lt_of_le_of_lt (Nat.div_le_self xf (2 ^ 6)) hxhi
   have hbb0 : (0 : Int) ≤ (bb : Int) := by omega
   have hA_mul_low : (6328 : Int) * (RB64 : Int) * (2 ^ 52 : Int) ≤ rxToSigned an * (bb : Int) := by
     have hbbI : (2 ^ 52 : Int) ≤ (bb : Int) := by omega
-    have hB64pos : (0 : Int) ≤ (RB64 : Int) := by native_decide
+    have hB64pos : (0 : Int) ≤ (RB64 : Int) := by decide
     have h1 : ((6328 : Int) * (RB64 : Int)) * (2 ^ 52 : Int) ≤ ((6328 : Int) * (RB64 : Int)) * (bb : Int) :=
-      Int.mul_le_mul_of_nonneg_left hbbI (by exact Int.mul_nonneg (by native_decide) hB64pos)
+      Int.mul_le_mul_of_nonneg_left hbbI (by exact Int.mul_nonneg (by decide) hB64pos)
     have h2 : ((6328 : Int) * (RB64 : Int)) * (bb : Int) ≤ rxToSigned an * (bb : Int) :=
       Int.mul_le_mul_of_nonneg_right hA_low hbb0
     rw [Int.mul_assoc] at h1
     exact Int.le_trans h1 h2
   let num : Int := rxToSigned an * (bb : Int) + 2 ^ 63
   let q : Int := Int.fdiv num (RB64 : Int)
-  have hB64posI : (0 : Int) < (RB64 : Int) := by native_decide
+  have hB64posI : (0 : Int) < (RB64 : Int) := by decide
   have hq_low : (RB64 : Int) ≤ q := by
     apply fdiv_ge_of_mul_le hB64posI
-    have hconst : ((RB64 : Int) * (RB64 : Int)) ≤ (6328 : Int) * (RB64 : Int) * (2 ^ 52 : Int) := by native_decide
+    have hconst : ((RB64 : Int) * (RB64 : Int)) ≤ (6328 : Int) * (RB64 : Int) * (2 ^ 52 : Int) := by decide
     have hstep := Int.le_trans hconst hA_mul_low
     dsimp [num]
-    have hadd : rxToSigned an * (bb : Int) ≤ num := Int.le_add_of_nonneg_right (a := rxToSigned an * (bb : Int)) (by native_decide : (0 : Int) ≤ 2 ^ 63)
+    have hadd : rxToSigned an * (bb : Int) ≤ num := Int.le_add_of_nonneg_right (a := rxToSigned an * (bb : Int)) (by decide : (0 : Int) ≤ 2 ^ 63)
     exact Int.le_trans hstep hadd
   have hq_high : q < (2 ^ 95 : Int) := by
     have hmul := fdiv_mul_le_self num (RB64 : Int) hB64posI
@@ -187,14 +187,14 @@ theorem rxSqrtSpec_fips_hi_bounds_of_iter_bounds
         Int.mul_le_mul_of_nonneg_right (Int.le_of_lt hA_high) hbb0
       have h2 : ((16823 : Int) * (RB64 : Int)) * (bb : Int) ≤ ((16823 : Int) * (RB64 : Int)) * ((RB64 : Int) - 1) := by
         have hbbLe : (bb : Int) ≤ (RB64 : Int) - 1 := by omega
-        exact Int.mul_le_mul_of_nonneg_left hbbLe (by native_decide)
+        exact Int.mul_le_mul_of_nonneg_left hbbLe (by decide)
       have h3 : ((16823 : Int) * (RB64 : Int)) * ((RB64 : Int) - 1) =
           (16823 : Int) * (RB64 : Int) * (RB64 : Int) - (16823 : Int) * (RB64 : Int) := by
         rw [Int.mul_sub, Int.mul_one]
       have h4 : (16823 : Int) * (RB64 : Int) * ((RB64 : Int) - 1) + 2 ^ 63 ≤
           (16823 : Int) * (RB64 : Int) * (RB64 : Int) + 2 ^ 63 := by
         rw [h3]
-        have hpos : (0 : Int) ≤ (16823 : Int) * (RB64 : Int) := by native_decide
+        have hpos : (0 : Int) ≤ (16823 : Int) * (RB64 : Int) := by decide
         omega
       exact Int.le_trans (Int.add_le_add_right (Int.le_trans h1 h2) (2 ^ 63)) h4
     have hqmul : q * (RB64 : Int) ≤ num := by dsimp [q]; exact hmul
@@ -203,9 +203,9 @@ theorem rxSqrtSpec_fips_hi_bounds_of_iter_bounds
     · exfalso
       have hqge : (2 ^ 95 : Int) ≤ q := by omega
       have hmul2 : (2 ^ 95 : Int) * (RB64 : Int) ≤ q * (RB64 : Int) :=
-        Int.mul_le_mul_of_nonneg_right hqge (by native_decide)
+        Int.mul_le_mul_of_nonneg_right hqge (by decide)
       have hbig : (16823 : Int) * (RB64 : Int) * (RB64 : Int) + 2 ^ 63 <
-          (2 ^ 95 : Int) * (RB64 : Int) := by native_decide
+          (2 ^ 95 : Int) * (RB64 : Int) := by decide
       omega
   rw [rxSqrtSpec_eq_rxOfSigned]
   have hhi_eq : (rxOfSigned q).hi = q.toNat / RB64 := by
@@ -213,16 +213,16 @@ theorem rxSqrtSpec_fips_hi_bounds_of_iter_bounds
     dsimp only
     have hr : (q % (RB96 : Int)).toNat = q.toNat := by
       have hqmod : q % (RB96 : Int) = q := Int.emod_eq_of_lt (by omega) (by
-        have : (2 ^ 95 : Int) < (RB96 : Int) := by native_decide
+        have : (2 ^ 95 : Int) < (RB96 : Int) := by decide
         omega)
       exact congrArg Int.toNat hqmod
     have hlt : q.toNat / RB64 < RB32 := by
       have hq : q.toNat < RB64 * RB32 := by
         have : q < RB96 := by
-          have : (2 ^ 95 : Int) < (RB96 : Int) := by native_decide
+          have : (2 ^ 95 : Int) < (RB96 : Int) := by decide
           omega
-        have hqto : q.toNat < RB96 := (Int.toNat_lt_toNat (by native_decide : 0 < (RB96 : Int))).mpr this
-        have hpow : RB96 = RB64 * RB32 := by native_decide
+        have hqto : q.toNat < RB96 := (Int.toNat_lt_toNat (by decide : 0 < (RB96 : Int))).mpr this
+        have hpow : RB96 = RB64 * RB32 := by decide
         simpa [hpow] using hqto
       exact Nat.div_lt_of_lt_mul hq
     have hlt' : (q % (RB96 : Int)).toNat / RB64 < RB32 := by rw [hr]; exact hlt
@@ -233,13 +233,13 @@ theorem rxSqrtSpec_fips_hi_bounds_of_iter_bounds
   · have hge : 1 ≤ q.toNat / RB64 := by
       have : (RB64 : Int) ≤ q := hq_low
       have hqto : (RB64 : Nat) ≤ q.toNat := by omega
-      exact Nat.le_div_iff_mul_le (by native_decide : 0 < RB64) |>.mpr (by
+      exact Nat.le_div_iff_mul_le (by decide : 0 < RB64) |>.mpr (by
         simpa [Nat.one_mul] using hqto)
     omega
   · have hlt : q.toNat / RB64 < 2 ^ 31 := by
       have : q < (RB64 : Int) * (2 ^ 31 : Int) := hq_high
-      have hqto : q.toNat < (RB64 * 2 ^ 31 : Nat) := Int.toNat_lt_toNat (by native_decide : 0 < (RB64 * 2 ^ 31 : Int)) |>.mpr this
-      exact Nat.div_lt_iff_lt_mul (by native_decide : 0 < RB64) |>.mpr (by
+      have hqto : q.toNat < (RB64 * 2 ^ 31 : Nat) := Int.toNat_lt_toNat (by decide : 0 < (RB64 * 2 ^ 31 : Int)) |>.mpr this
+      exact Nat.div_lt_iff_lt_mul (by decide : 0 < RB64) |>.mpr (by
         simpa [Nat.mul_comm] using hqto)
     omega
 
@@ -250,17 +250,17 @@ theorem rxShr12_fips_hi_bounds (a : Rx)
     unfold Rx.normalize
     dsimp only
     apply Nat.mod_eq_of_lt
-    have : (16822 : Nat) < RB32 := by native_decide
+    have : (16822 : Nat) < RB32 := by decide
     omega
   have hdiv := Nat.div_add_mod a.hi (2 ^ 12)
-  have hmod : a.hi % 2 ^ 12 < 2 ^ 12 := Nat.mod_lt _ (by native_decide)
+  have hmod : a.hi % 2 ^ 12 < 2 ^ 12 := Nat.mod_lt _ (by decide)
   have hloq : 1 ≤ a.hi / 2 ^ 12 := by
     have : 2 ^ 12 ≤ a.hi := by omega
-    exact (Nat.le_div_iff_mul_le (by native_decide : 0 < 2 ^ 12)).mpr (by
+    exact (Nat.le_div_iff_mul_le (by decide : 0 < 2 ^ 12)).mpr (by
       simpa using this)
   have hhiq : a.hi / 2 ^ 12 ≤ 4 := by
     have hlt : a.hi / 2 ^ 12 < 5 :=
-      (Nat.div_lt_iff_lt_mul (by native_decide : 0 < 2 ^ 12)).mpr (by omega)
+      (Nat.div_lt_iff_lt_mul (by decide : 0 < 2 ^ 12)).mpr (by omega)
     omega
   unfold rxShr12
   dsimp only
@@ -277,11 +277,11 @@ theorem rxShr12_fips_signed_bounds (a : Rx)
   have hbhi_lt : b.hi < 2 ^ 31 := by dsimp [b]; omega
   have hhi_ge : (1 : Int) ≤ (b.hi : Int) := by dsimp [b]; omega
   have hmul : (RB64 : Int) ≤ (b.hi : Int) * (RB64 : Int) := by
-    have h := Int.mul_le_mul_of_nonneg_right hhi_ge (by native_decide : (0 : Int) ≤ (RB64 : Int))
+    have h := Int.mul_le_mul_of_nonneg_right hhi_ge (by decide : (0 : Int) ≤ (RB64 : Int))
     simpa using h
   have hmid0 : (0 : Int) ≤ (b.mid : Int) * (RB32 : Int) := by
     have : (0 : Int) ≤ (b.mid : Int) := by omega
-    exact Int.mul_nonneg this (by native_decide)
+    exact Int.mul_nonneg this (by decide)
   have hlo0 : (0 : Int) ≤ (b.lo : Int) := by omega
   have hbmid_lt : b.mid < RB32 := by
     dsimp [b]
@@ -289,15 +289,15 @@ theorem rxShr12_fips_signed_bounds (a : Rx)
     dsimp only
     rw [Rx.normalize_idem]
     have hmidlt := (show (a.normalize).mid < RB32 by
-      dsimp [Rx.normalize]; exact Nat.mod_lt _ (by native_decide))
+      dsimp [Rx.normalize]; exact Nat.mod_lt _ (by decide))
     have hdivlt : (a.normalize).mid / 2 ^ 12 < 2 ^ 20 := by
-      have hpow : RB32 = 2 ^ 20 * 2 ^ 12 := by native_decide
+      have hpow : RB32 = 2 ^ 20 * 2 ^ 12 := by decide
       rw [hpow] at hmidlt
       exact Nat.div_lt_of_lt_mul hmidlt
-    have hmrlt : (a.normalize).hi % 2 ^ 12 < 2 ^ 12 := Nat.mod_lt _ (by native_decide)
+    have hmrlt : (a.normalize).hi % 2 ^ 12 < 2 ^ 12 := Nat.mod_lt _ (by decide)
     have hterm : (a.normalize).hi % 2 ^ 12 * 2 ^ 20 ≤ (2 ^ 12 - 1) * 2 ^ 20 :=
       Nat.mul_le_mul_right _ (Nat.le_sub_one_of_lt hmrlt)
-    have hconst : (2 ^ 20 - 1) + (2 ^ 12 - 1) * 2 ^ 20 < RB32 := by native_decide
+    have hconst : (2 ^ 20 - 1) + (2 ^ 12 - 1) * 2 ^ 20 < RB32 := by decide
     have hd : (a.normalize).mid / 2 ^ 12 ≤ 2 ^ 20 - 1 := by omega
     omega
   have hb_lo_lt : b.lo < RB32 := by
@@ -306,20 +306,20 @@ theorem rxShr12_fips_signed_bounds (a : Rx)
     dsimp only
     rw [Rx.normalize_idem]
     have hldivlt : (a.normalize).lo / 2 ^ 12 < 2 ^ 20 := by
-      have hpow : RB32 = 2 ^ 20 * 2 ^ 12 := by native_decide
+      have hpow : RB32 = 2 ^ 20 * 2 ^ 12 := by decide
       have hlo := (show (a.normalize).lo < RB32 by
-        dsimp [Rx.normalize]; exact Nat.mod_lt _ (by native_decide))
+        dsimp [Rx.normalize]; exact Nat.mod_lt _ (by decide))
       rw [hpow] at hlo
       exact Nat.div_lt_of_lt_mul hlo
-    have hmrlt : (a.normalize).mid % 2 ^ 12 < 2 ^ 12 := Nat.mod_lt _ (by native_decide)
+    have hmrlt : (a.normalize).mid % 2 ^ 12 < 2 ^ 12 := Nat.mod_lt _ (by decide)
     have hterm : (a.normalize).mid % 2 ^ 12 * 2 ^ 20 ≤ (2 ^ 12 - 1) * 2 ^ 20 :=
       Nat.mul_le_mul_right _ (Nat.le_sub_one_of_lt hmrlt)
-    have hconst : (2 ^ 20 - 1) + (2 ^ 12 - 1) * 2 ^ 20 < RB32 := by native_decide
+    have hconst : (2 ^ 20 - 1) + (2 ^ 12 - 1) * 2 ^ 20 < RB32 := by decide
     have hd : (a.normalize).lo / 2 ^ 12 ≤ 2 ^ 20 - 1 := by omega
     omega
   have hmid0 : (0 : Int) ≤ (b.mid : Int) * (RB32 : Int) := by
     have : (0 : Int) ≤ (b.mid : Int) := by omega
-    exact Int.mul_nonneg this (by native_decide)
+    exact Int.mul_nonneg this (by decide)
   have hlo0 : (0 : Int) ≤ (b.lo : Int) := by omega
   have hbhi_lt : b.hi < 2 ^ 31 := by dsimp [b]; omega
   have hbhi_le : b.hi ≤ 4 := hb.2
@@ -335,11 +335,11 @@ theorem rxShr12_fips_signed_bounds (a : Rx)
       have hbmid : (b.mid : Int) ≤ (RB32 : Int) - 1 := by omega
       have hb_lo : (b.lo : Int) ≤ (RB32 : Int) - 1 := by omega
       have h1 : (b.mid : Int) * (RB32 : Int) ≤ ((RB32 : Int) - 1) * (RB32 : Int) :=
-        Int.mul_le_mul_of_nonneg_right hbmid (by native_decide : (0 : Int) ≤ (RB32 : Int))
-      have h2 : ((RB32 : Int) - 1) * (RB32 : Int) + (RB32 - 1 : Int) < (RB64 : Int) := by native_decide
+        Int.mul_le_mul_of_nonneg_right hbmid (by decide : (0 : Int) ≤ (RB32 : Int))
+      have h2 : ((RB32 : Int) - 1) * (RB32 : Int) + (RB32 - 1 : Int) < (RB64 : Int) := by decide
       omega
     have hhi_mul : (b.hi : Int) * (RB64 : Int) ≤ 4 * (RB64 : Int) :=
-      Int.mul_le_mul_of_nonneg_right (by omega : (b.hi : Int) ≤ 4) (by native_decide : (0 : Int) ≤ (RB64 : Int))
+      Int.mul_le_mul_of_nonneg_right (by omega : (b.hi : Int) ≤ 4) (by decide : (0 : Int) ≤ (RB64 : Int))
     omega
 
 def fipsRxPositiveHi (a : Rx) : Bool :=
@@ -384,13 +384,13 @@ theorem rxSqrtSpec_sample_short_boundary :
 
 theorem rxUfrac_lt_B64 (a : Rx) : rxUfrac a < RB64 := by
   unfold rxUfrac Rx.normalize
-  have hlo : a.lo % RB32 < RB32 := Nat.mod_lt _ (by native_decide)
-  have hmid : a.mid % RB32 < RB32 := Nat.mod_lt _ (by native_decide)
+  have hlo : a.lo % RB32 < RB32 := Nat.mod_lt _ (by decide)
+  have hmid : a.mid % RB32 < RB32 := Nat.mod_lt _ (by decide)
   have hlo' : a.lo % RB32 ≤ RB32 - 1 := Nat.le_sub_one_of_lt hlo
   have hmid' : a.mid % RB32 ≤ RB32 - 1 := Nat.le_sub_one_of_lt hmid
   have hmul : (a.mid % RB32) * RB32 ≤ (RB32 - 1) * RB32 :=
     Nat.mul_le_mul_right RB32 hmid'
-  have hconst : (RB32 - 1) * RB32 + (RB32 - 1) < RB64 := by native_decide
+  have hconst : (RB32 - 1) * RB32 + (RB32 - 1) < RB64 := by decide
   exact Nat.lt_of_le_of_lt (Nat.add_le_add hlo' hmul) (by simpa [Nat.add_comm] using hconst)
 
 theorem rxSqrtStep_lt_B64 (b : Rx) (xf : Nat) : rxSqrtStep b xf < RB64 := by
@@ -408,7 +408,7 @@ theorem rxSqrtIter_lt_B64 (k : Nat) (b : Rx) (xf : Nat) (hxf : xf < RB64) :
 
 theorem rxSqrtInit_lt_B64 : rxSqrtInit < RB64 := by
   unfold rxSqrtInit RB64
-  native_decide
+  decide
 
 theorem rxSqrtSpec_fips_hi_bounds_of_iter_low
     (a : Rx) (haLo : 6328 ≤ a.hi) (haHi : a.hi ≤ 16822)
@@ -470,7 +470,7 @@ theorem rxMulUfracUfrac_decomp (a b : Nat) :
 
 theorem rxMulUfracUfrac_rem_lt (a b : Nat) :
     (a * b + 2 ^ 63) % RB64 < RB64 :=
-  Nat.mod_lt _ (by native_decide)
+  Nat.mod_lt _ (by decide)
 
 theorem rxHalf_decomp (x : Int) :
     x.fdiv 2 * 2 + x.fmod 2 = x :=
@@ -800,7 +800,7 @@ theorem rxMulUfracUfrac_eq_div {a b : Nat} (ha : a < RB64) (hb : b < RB64) :
   have ha' : a ≤ RB64 - 1 := Nat.le_sub_one_of_lt ha
   have hb' : b ≤ RB64 - 1 := Nat.le_sub_one_of_lt hb
   have hprod : a * b ≤ (RB64 - 1) * (RB64 - 1) := Nat.mul_le_mul ha' hb'
-  have hbig : (RB64 - 1) * (RB64 - 1) + 2 ^ 63 < RB64 * RB64 := by native_decide
+  have hbig : (RB64 - 1) * (RB64 - 1) + 2 ^ 63 < RB64 * RB64 := by decide
   have hlt : a * b + 2 ^ 63 < RB64 * RB64 :=
     Nat.lt_of_le_of_lt (Nat.add_le_add_right hprod _) hbig
   exact Nat.div_lt_of_lt_mul hlt
@@ -809,9 +809,9 @@ theorem rxMulUfracUfrac_eq_div {a b : Nat} (ha : a < RB64) (hb : b < RB64) :
 theorem limb_decode (u : Nat) (hu : u < RB96) :
     rxToSigned { lo := u % RB32, mid := (u / RB32) % RB32, hi := (u / RB64) % RB32 } =
       if u < 2^95 then (u : Int) else (u : Int) - 2^96 := by
-  have hRB64eq : RB64 = RB32 * RB32 := by native_decide
-  have hRB32pos : 0 < RB32 := by native_decide
-  have hRB64pos : 0 < RB64 := by native_decide
+  have hRB64eq : RB64 = RB32 * RB32 := by decide
+  have hRB32pos : 0 < RB32 := by decide
+  have hRB64pos : 0 < RB64 := by decide
   let Q := u / RB64
   let r := u % RB64
   have hrlt : r < RB64 := Nat.mod_lt _ hRB64pos
@@ -821,7 +821,7 @@ theorem limb_decode (u : Nat) (hu : u < RB96) :
   have hQlt : Q < RB32 := by
     show u / RB64 < RB32
     rw [Nat.div_lt_iff_lt_mul hRB64pos]
-    have : RB32 * RB64 = RB96 := by native_decide
+    have : RB32 * RB64 = RB96 := by decide
     rw [this]; exact hu
   have hmideq : (u / RB32) % RB32 = r / RB32 := by
     have hstep : u / RB32 = RB32 * Q + r / RB32 := by
@@ -840,20 +840,20 @@ theorem limb_decode (u : Nat) (hu : u < RB96) :
       have hrle : r ≤ RB64 - 1 := Nat.le_sub_one_of_lt hrlt
       have hle : Q * RB64 + r ≤ (2^31 - 1) * RB64 + (RB64 - 1) :=
         Nat.add_le_add (Nat.mul_le_mul_right RB64 hQle) hrle
-      have hconst : (2^31 - 1) * RB64 + (RB64 - 1) = 2^95 - 1 := by native_decide
+      have hconst : (2^31 - 1) * RB64 + (RB64 - 1) = 2^95 - 1 := by decide
       have hlt : Q * RB64 + r < 2^95 := by omega
       have h3 : u = Q * RB64 + r := hdecomp'.symm
       omega
     · intro h
       rw [show Q = u / RB64 from rfl, Nat.div_lt_iff_lt_mul hRB64pos]
-      have : 2^31 * RB64 = 2^95 := by native_decide
+      have : 2^31 * RB64 = 2^95 := by decide
       rw [this]; exact h
   have hsum : (r / RB32) * RB32 + r % RB32 = r := by
     rw [Nat.mul_comm]; exact Nat.div_add_mod r RB32
   have hsumI : (((r / RB32 : Nat)) : Int) * (RB32 : Int) + ((r % RB32 : Nat) : Int) = (r : Int) := by
     rw [← Int.natCast_mul, ← Int.natCast_add, hsum]
   have hlomod : u % RB32 = r % RB32 := by
-    have hdvd : RB32 ∣ RB64 := ⟨RB32, by native_decide⟩
+    have hdvd : RB32 ∣ RB64 := ⟨RB32, by decide⟩
     exact (Nat.mod_mod_of_dvd u hdvd).symm
   unfold rxToSigned
   dsimp only
@@ -868,7 +868,7 @@ theorem limb_decode (u : Nat) (hu : u < RB96) :
   · have hu95 : ¬ u < 2^95 := fun h => hQ31 (hlineq.mpr h)
     rw [if_neg hQ31, if_neg hu95]
     have h2 : ((Q : Int) - (RB32 : Int)) * (RB64 : Int) = (Q : Int)*(RB64 : Int) - (2^96 : Int) := by
-      have hc : (RB32 : Int) * (RB64 : Int) = 2^96 := by native_decide
+      have hc : (RB32 : Int) * (RB64 : Int) = 2^96 := by decide
       rw [Int.sub_mul, hc]
     have h1 : (Q : Int) * (RB64 : Int) + (((r / RB32 : Nat) : Int) * (RB32 : Int) + ((r % RB32 : Nat) : Int))
         = ((Q * RB64 + r : Nat) : Int) := by
@@ -904,7 +904,7 @@ theorem rxToSigned_rxOfSigned_of_range (x : Int)
   rw [rxOfSigned_normalize]
   let M : Int := 2^96
   have hM : M = 2^96 := rfl
-  have hMpos : (0 : Int) < M := by rw [hM]; native_decide
+  have hMpos : (0 : Int) < M := by rw [hM]; decide
   have hRB96 : RB96 = 2^96 := rfl
   have h0 : 0 ≤ x % M := Int.emod_nonneg x (by rw [hM]; decide)
   have hu_lt96 : (x % M).toNat < 2^96 := by
@@ -946,7 +946,7 @@ theorem rxToSigned_rxOfSigned_of_range (x : Int)
 
 
 theorem rxToSigned_rxThree : rxToSigned rxThree.normalize = 3 * (RB64 : Int) := by
-  native_decide
+  decide
 
 theorem rxSub_toSigned (a b : Rx)
     (hlo : -(2 ^ 95) ≤ rxToSigned a.normalize - rxToSigned b.normalize)
@@ -973,11 +973,11 @@ theorem rxMulUfrac_toSigned (a : Rx) (b : Nat)
 
 theorem mod64_decomp (u : Nat) :
     u % RB32 + (u / RB32 % RB32) * RB32 = u % RB64 := by
-  have hRB32pos : 0 < RB32 := by native_decide
-  have hRB64eq : RB64 = RB32 * RB32 := by native_decide
+  have hRB32pos : 0 < RB32 := by decide
+  have hRB64eq : RB64 = RB32 * RB32 := by decide
   let q := u / RB64
   let s := u % RB64
-  have hslt : s < RB64 := Nat.mod_lt _ (by native_decide)
+  have hslt : s < RB64 := Nat.mod_lt _ (by decide)
   have hdecomp : RB64 * q + s = u := by
       dsimp [q, s]; exact Nat.div_add_mod u RB64
   have hdiv : u / RB32 = RB32 * q + s / RB32 := by
@@ -1000,7 +1000,7 @@ theorem mod64_decomp (u : Nat) :
 
 theorem rxUfrac_rxOfSigned_of_range (x : Int) (h0 : 0 ≤ x) (hlt : x < 2^96) :
     rxUfrac (rxOfSigned x) = x.toNat % RB64 := by
-  have hRB96 : (RB96 : Int) = 2^96 := by native_decide
+  have hRB96 : (RB96 : Int) = 2^96 := by decide
   have hmod : x % (RB96 : Int) = x := Int.emod_eq_of_lt h0 (by rw [hRB96]; exact hlt)
   have hu : (x % (RB96 : Int)).toNat = x.toNat := by rw [hmod]
   unfold rxOfSigned rxUfrac Rx.normalize
@@ -1037,7 +1037,7 @@ theorem rxSqrtStep_eq (b : Rx) (xf : Nat) :
 theorem rxUfrac_rxOfSigned_of_lt (x : Int) (h0 : 0 ≤ x) (hlt : x < RB64) :
     rxUfrac (rxOfSigned x) = x.toNat := by
   have hhi : x < 2 ^ 96 := by
-    have : (RB64 : Int) < 2 ^ 96 := by native_decide
+    have : (RB64 : Int) < 2 ^ 96 := by decide
     omega
   rw [rxUfrac_rxOfSigned_of_range x h0 hhi]
   apply Nat.mod_eq_of_lt
@@ -1049,7 +1049,7 @@ theorem rxMulUfrac_rxUfrac_of_lt (a : Rx) (b : Nat)
     rxUfrac (rxMulUfrac a b) =
       (Int.fdiv (rxToSigned a.normalize * (b : Int) + 2 ^ 63) (RB64 : Int)).toNat := by
   have hhi : Int.fdiv (rxToSigned a.normalize * (b : Int) + 2 ^ 63) (RB64 : Int) < 2 ^ 96 := by
-    have : (RB64 : Int) < 2 ^ 96 := by native_decide
+    have : (RB64 : Int) < 2 ^ 96 := by decide
     omega
   rw [rxMulUfrac_rxUfrac a b h0 hhi]
   apply Nat.mod_eq_of_lt
@@ -1107,11 +1107,11 @@ theorem rxSqrtStep_decomp (b : Rx) (xf : Nat) (hxf : xf < RB64)
 
 theorem rxStepYf_lt (xf : Nat) (hxf : xf < RB64) : rxStepYf xf < RB64 := by
   unfold rxStepYf
-  have hRBpos : 0 < RB64 := by native_decide
+  have hRBpos : 0 < RB64 := by decide
   rw [Nat.div_lt_iff_lt_mul hRBpos]
   have hxle : xf ≤ RB64 - 1 := Nat.le_sub_one_of_lt hxf
   have hsq : xf * xf ≤ (RB64 - 1) * (RB64 - 1) := Nat.mul_le_mul hxle hxle
-  have hbig : (RB64 - 1) * (RB64 - 1) + 2^63 < RB64 * RB64 := by native_decide
+  have hbig : (RB64 - 1) * (RB64 - 1) + 2^63 < RB64 * RB64 := by decide
   exact Nat.lt_of_le_of_lt (Nat.add_le_add_right hsq _) hbig
 
 theorem rxStepQ1_bounds (b : Rx) (xf : Nat) (hxf : xf < RB64)
@@ -1122,7 +1122,7 @@ theorem rxStepQ1_bounds (b : Rx) (xf : Nat) (hxf : xf < RB64)
   let S : Int := rxToSigned b.normalize
   let Y : Int := (rxStepYf xf : Int)
   change 0 ≤ Int.fdiv (S * Y + 2^63) (RB64 : Int) ∧ Int.fdiv (S * Y + 2^63) (RB64 : Int) < 2^95
-  have hRB64pos : (0 : Int) < (RB64 : Int) := by native_decide
+  have hRB64pos : (0 : Int) < (RB64 : Int) := by decide
   have hRB64nn : (0 : Int) ≤ (RB64 : Int) := by omega
   have hyf_lt : rxStepYf xf < RB64 := rxStepYf_lt xf hxf
   have hYnn : 0 ≤ Y := by omega
@@ -1131,14 +1131,14 @@ theorem rxStepQ1_bounds (b : Rx) (xf : Nat) (hxf : xf < RB64)
   have hSle : S ≤ 5 * (RB64 : Int) - 1 := by omega
   have hnum_nn : 0 ≤ S * Y + 2^63 := by
     have hm := Int.mul_nonneg hS0 hYnn
-    have h63 : (0 : Int) ≤ 2^63 := by native_decide
+    have h63 : (0 : Int) ≤ 2^63 := by decide
     omega
   constructor
   · exact Int.fdiv_nonneg hnum_nn hRB64nn
   · have hle := (fdiv_mul_bounds (S * Y + 2^63) hRB64pos).2
     have hmul : S * Y ≤ (5 * (RB64 : Int) - 1) * ((RB64 : Int) - 1) :=
       Int.mul_le_mul hSle hYle hYnn (by omega)
-    have hbound : (5 * (RB64 : Int) - 1) * ((RB64 : Int) - 1) + 2^63 < (2^95) * (RB64 : Int) := by native_decide
+    have hbound : (5 * (RB64 : Int) - 1) * ((RB64 : Int) - 1) + 2^63 < (2^95) * (RB64 : Int) := by decide
     have hlt : Int.fdiv (S * Y + 2^63) (RB64 : Int) * (RB64 : Int) < (2^95) * (RB64 : Int) := by
       omega
     exact (Int.mul_lt_mul_right hRB64pos).mp hlt
@@ -1148,8 +1148,8 @@ theorem rxStepY2_Q3_bounds (b : Rx) (xf : Nat)
     (hQ1lo : 0 ≤ rxStepQ1 b xf) (hQ1hi : rxStepQ1 b xf < 2^95) :
     (-(2^95) ≤ rxStepY2 b xf ∧ rxStepY2 b xf < 2^95) ∧
     (-(2^95) ≤ rxStepQ3 b xf ∧ rxStepQ3 b xf < 2^95) := by
-  have h3pos : (0 : Int) ≤ 3 * (RB64 : Int) := by native_decide
-  have h3lt : 3 * (RB64 : Int) < 2^95 := by native_decide
+  have h3pos : (0 : Int) ≤ 3 * (RB64 : Int) := by decide
+  have h3lt : 3 * (RB64 : Int) < 2^95 := by decide
   have hYlo : -(2^95) ≤ rxStepY2 b xf := by
     unfold rxStepY2; omega
   have hYhi : rxStepY2 b xf < 2^95 := by
@@ -1169,8 +1169,8 @@ theorem rxStepQ4_bounds_of_num (b : Rx) (xf : Nat)
     (hlo : 0 ≤ rxStepQ3 b xf * (xf : Int) + 2^63)
     (hhi : rxStepQ3 b xf * (xf : Int) + 2^63 < (RB64 : Int) * (RB64 : Int)) :
     0 ≤ rxStepQ4 b xf ∧ rxStepQ4 b xf < 2^64 := by
-  have hRB64pos : (0 : Int) < (RB64 : Int) := by native_decide
-  have hRB64eq : (2^64 : Int) = (RB64 : Int) := by native_decide
+  have hRB64pos : (0 : Int) < (RB64 : Int) := by decide
+  have hRB64eq : (2^64 : Int) = (RB64 : Int) := by decide
   rw [hRB64eq]
   unfold rxStepQ4
   constructor
@@ -1197,20 +1197,20 @@ theorem rxShr12_fips_signed_ge_strong (a : Rx)
   rw [hts]
   have hmidlo_nn : (0 : Int) ≤ (b.mid : Int) * (RB32 : Int) + (b.lo : Int) := by
     have : (0 : Int) ≤ (b.mid : Int) := by omega
-    have h2 : (0 : Int) ≤ (RB32 : Int) := by native_decide
+    have h2 : (0 : Int) ≤ (RB32 : Int) := by decide
     have := Int.mul_nonneg this h2
     omega
   by_cases h2 : 2 ≤ b.hi
   · have hmul : (2 : Int) * (RB64 : Int) ≤ (b.hi : Int) * (RB64 : Int) :=
-      Int.mul_le_mul_of_nonneg_right (by omega) (by native_decide)
-    have hconst : (RB64 : Int) + 2232 * (2^52 : Int) ≤ (2 : Int) * (RB64 : Int) := by native_decide
+      Int.mul_le_mul_of_nonneg_right (by omega) (by decide)
+    have hconst : (RB64 : Int) + 2232 * (2^52 : Int) ≤ (2 : Int) * (RB64 : Int) := by decide
     omega
   · have h1 : b.hi = 1 := by omega
     -- need b.mid >= 2232*2^20
     have hanhi : (a.normalize).hi = a.hi := by
       unfold Rx.normalize; dsimp only
       apply Nat.mod_eq_of_lt
-      have : (16822 : Nat) < RB32 := by native_decide
+      have : (16822 : Nat) < RB32 := by decide
       omega
     have hmideq : b.mid = (a.normalize).mid / 2^12 + ((a.normalize).hi % 2^12) * 2^20 := by
       dsimp [b]; unfold rxShr12; dsimp only; rw [Rx.normalize_idem]
@@ -1230,8 +1230,8 @@ theorem rxShr12_fips_signed_ge_strong (a : Rx)
       omega
     have hmul : ((2232 * 2^20 : Nat) : Int) * (RB32 : Int) ≤ (b.mid : Int) * (RB32 : Int) := by
       have hcast : ((2232 * 2^20 : Nat) : Int) ≤ (b.mid : Int) := by exact_mod_cast hmidge
-      exact Int.mul_le_mul_of_nonneg_right hcast (by native_decide : (0:Int) ≤ (RB32:Int))
-    have hid : ((2232 * 2^20 : Nat) : Int) * (RB32 : Int) = 2232 * (2^52 : Int) := by native_decide
+      exact Int.mul_le_mul_of_nonneg_right hcast (by decide : (0:Int) ≤ (RB32:Int))
+    have hid : ((2232 * 2^20 : Nat) : Int) * (RB32 : Int) = 2232 * (2^52 : Int) := by decide
     have hbase : (1 : Int) * (RB64 : Int) = (RB64 : Int) := by omega
     rw [h1] at *
     omega
@@ -1260,7 +1260,7 @@ theorem rxStepQ4_num_lower_of_Q1_le (b : Rx) (xf : Nat)
   have hq3 := rxStepQ3_nonneg_of_Q1_le b xf h
   have hx0 : (0 : Int) ≤ (xf : Int) := Int.natCast_nonneg xf
   have hm := Int.mul_nonneg hq3 hx0
-  have h63 : (0 : Int) ≤ 2^63 := by native_decide
+  have h63 : (0 : Int) ≤ 2^63 := by decide
   omega
 
 
@@ -1269,7 +1269,7 @@ theorem rxShr12_fips_signed_ge_three_halves (a : Rx)
     (haLo : 6328 ≤ a.hi) (haHi : a.hi ≤ 16822) :
     3 * (RB64 : Int) ≤ 2 * rxToSigned (rxShr12 a.normalize) := by
   have h := rxShr12_fips_signed_ge_strong a haLo haHi
-  have hc : 3 * (RB64 : Int) ≤ 2 * ((RB64 : Int) + 2232 * (2^52 : Int)) := by native_decide
+  have hc : 3 * (RB64 : Int) ≤ 2 * ((RB64 : Int) + 2232 * (2^52 : Int)) := by decide
   omega
 
 
@@ -1319,7 +1319,7 @@ theorem nat_divmod_cast (xf : Nat) :
     rw [Int.natCast_add, Int.natCast_mul]
   rw [h2, h]
   rw [Int.natCast_add, Int.natCast_mul]
-  have hp : ((2^63 : Nat) : Int) = (2^63 : Int) := by native_decide
+  have hp : ((2^63 : Nat) : Int) = (2^63 : Int) := by decide
   rw [hp]
 
 theorem rxStepQ1_error_identity (b : Rx) (xf : Nat) :
@@ -1338,7 +1338,7 @@ theorem rxStepQ1_error_identity (b : Rx) (xf : Nat) :
   change rxStepQ1 b xf * R * R = S * N + S * (R / 2) - S * RY + (R / 2) * R - R1 * R
   have hN : N + R / 2 = Y * R + RY := by
     have h := nat_divmod_cast xf
-    have hR2 : R / 2 = 2^63 := by native_decide
+    have hR2 : R / 2 = 2^63 := by decide
     have h' : R * Y + RY = N + 2^63 := by
       dsimp [R, N, Y, RY]
       exact h
@@ -1346,7 +1346,7 @@ theorem rxStepQ1_error_identity (b : Rx) (xf : Nat) :
     rw [Int.mul_comm Y R]
     exact h'.symm
   have hY : S * Y + R / 2 = rxStepQ1 b xf * R + R1 := by
-    have hR2 : R / 2 = 2^63 := by native_decide
+    have hR2 : R / 2 = 2^63 := by decide
     have hq : rxStepQ1 b xf = Int.fdiv (S * Y + 2^63) R := by
       dsimp [S, Y, R]; unfold rxStepQ1; rfl
     have hf := Int.fdiv_mul_add_fmod (S * Y + 2^63) R
@@ -1370,13 +1370,13 @@ theorem rxStepQ1_error_bounds (b : Rx) (xf : Nat)
   let R1 : Int := Int.fmod (S * (rxStepYf xf : Int) + 2^63) R
   change -(7 * (R * R)) ≤ rxStepQ1 b xf * R * R - S * ((xf : Int) * (xf : Int)) ∧
       rxStepQ1 b xf * R * R - S * ((xf : Int) * (xf : Int)) ≤ 4 * (R * R)
-  have hRpos : 0 < R := by dsimp [R]; native_decide
+  have hRpos : 0 < R := by dsimp [R]; decide
   have hid := rxStepQ1_error_identity b xf
   change rxStepQ1 b xf * R * R =
     S * ((xf : Int) * (xf : Int)) + S * (R / 2) - S * RY + (R / 2) * R - R1 * R at hid
   have hRY0 : 0 ≤ RY := by dsimp [RY]; exact Int.natCast_nonneg _
   have hRYlt : RY < R := by
-    have h := Nat.mod_lt (xf * xf + 2^63) (by native_decide : 0 < RB64)
+    have h := Nat.mod_lt (xf * xf + 2^63) (by decide : 0 < RB64)
     have hc : (((xf * xf + 2^63) % RB64 : Nat) : Int) < (RB64 : Int) := by exact_mod_cast h
     dsimp [RY, R]; exact hc
   have hRYle : RY ≤ R := by omega
@@ -1384,23 +1384,23 @@ theorem rxStepQ1_error_bounds (b : Rx) (xf : Nat)
   have hR1lt : R1 < R := by dsimp [R1]; exact Int.fmod_lt_of_pos _ hRpos
   have hS0 : 0 ≤ S := by dsimp [S]; omega
   have hSle : S ≤ 5 * R := by
-    have hval : (RB64 : Int) = 18446744073709551616 := by native_decide
+    have hval : (RB64 : Int) = 18446744073709551616 := by decide
     dsimp [S, R]; omega
   have hRnn : 0 ≤ R := by omega
   have hR2nn : 0 ≤ R / 2 := by
     -- 2^64/2 >0
-    dsimp [R]; native_decide
+    dsimp [R]; decide
   have hterm1_hi : S * (R / 2) ≤ 3 * (R * R) := by
     have hm : S * (R / 2) ≤ (5 * R) * (R / 2) :=
       Int.mul_le_mul_of_nonneg_right hSle hR2nn
-    have hc : (5 * R) * (R / 2) ≤ 3 * (R * R) := by dsimp [R]; native_decide
+    have hc : (5 * R) * (R / 2) ≤ 3 * (R * R) := by dsimp [R]; decide
     exact Int.le_trans hm hc
   have hterm1_lo : 0 ≤ S * (R / 2) := Int.mul_nonneg hS0 hR2nn
   have hterm2_hi : 0 ≤ S * RY := Int.mul_nonneg hS0 hRY0
   have hterm2_lo : S * RY ≤ 6 * (R * R) := by
     have hm : S * RY ≤ (5 * R) * R :=
       Int.mul_le_mul hSle hRYle hRY0 (by omega : 0 ≤ 5 * R)
-    have hc : (5 * R) * R ≤ 6 * (R * R) := by dsimp [R]; native_decide
+    have hc : (5 * R) * R ≤ 6 * (R * R) := by dsimp [R]; decide
     exact Int.le_trans hm hc
   have hterm3_hi : (R / 2) * R ≤ R * R := by
     apply Int.mul_le_mul_of_nonneg_right (by omega : R / 2 ≤ R) hRnn
@@ -1436,7 +1436,7 @@ theorem rxStepQ4_decomp (b : Rx) (xf : Nat) :
 theorem rxStepQ4_rem_bounds (b : Rx) (xf : Nat) :
     0 ≤ Int.fmod (rxStepQ3 b xf * (xf : Int) + 2^63) (RB64 : Int) ∧
       Int.fmod (rxStepQ3 b xf * (xf : Int) + 2^63) (RB64 : Int) < (RB64 : Int) := by
-  have hR : (0 : Int) < (RB64 : Int) := by native_decide
+  have hR : (0 : Int) < (RB64 : Int) := by decide
   constructor
   · exact Int.fmod_nonneg_of_pos _ hR
   · exact Int.fmod_lt_of_pos _ hR
@@ -1564,7 +1564,7 @@ theorem rxStepQ1_le_threeR (b : Rx) (xf : Nat)
       22 * ((RB64 : Int) * (RB64 : Int) * (RB64 : Int))) :
     rxStepQ1 b xf ≤ 3 * (RB64 : Int) := by
   let R : Int := (RB64 : Int)
-  have hRRpos : 0 < R*R := by dsimp [R]; native_decide
+  have hRRpos : 0 < R*R := by dsimp [R]; decide
   have hup := (rxStepQ1_error_bounds b xf hSlo hShi hxf).2
   change (rxStepQ1 b xf * R * R - rxToSigned b.normalize * ((xf : Int) * (xf : Int)) ≤ 4 * (R*R)) at hup
   have hEhi' : 10 * (rxToSigned b.normalize * ((xf : Int) * (xf : Int))) ≤ 22 * (R*R*R) := by
@@ -1572,7 +1572,7 @@ theorem rxStepQ1_le_threeR (b : Rx) (xf : Nat)
   have h10 := Int.mul_le_mul_of_nonneg_left hup (by decide : (0:Int) ≤ 10)
   rw [Int.mul_sub] at h10
   have hconst : (10:Int) * (4 * (R*R)) + 22 * (R*R*R) < 30 * (R*R*R) := by
-    dsimp [R]; native_decide
+    dsimp [R]; decide
   have hlt : 10 * (rxStepQ1 b xf * R * R) < 30 * (R*R*R) := by omega
   -- cancel R*R
   have hlt' : (10 * rxStepQ1 b xf) * (R*R) < (30 * R) * (R*R) := by
@@ -1612,7 +1612,7 @@ theorem final_num_upper_core (R S x Q1 Q3 : Int)
     dsimp [A]
     rw [Int.mul_sub]
     ac_rfl
-  have hp : (2:Int) * (2^63) = R := by rw [hRval]; native_decide
+  have hp : (2:Int) * (2^63) = R := by rw [hRval]; decide
   have hL : 2 * (Q3*x + 2^63) * (R*R) = Q3*2*x*(R*R) + R*(R*R) := by
     have hm := Int.mul_add (2:Int) (Q3*x) (2^63)
     rw [hm, hp, Int.add_mul]
@@ -1638,7 +1638,7 @@ theorem final_num_upper_core (R S x Q1 Q3 : Int)
     have hm := Int.mul_le_mul_of_nonneg_left hmain (by decide : (0:Int) ≤ 3)
     have hA3 := hA
     have hRconst : (24:Int) * (R*R*R) < R*R*R*R := by
-      rw [hRval]; native_decide
+      rw [hRval]; decide
     -- 3*A + 24 R^3 < 5 R^4 + R^4 =6 R^4
     have e : 3 * (A + 8*(R*R*R)) = 3*A + 24*(R*R*R) := by
       rw [Int.mul_add]
@@ -1686,7 +1686,7 @@ theorem rxStepQ4_num_upper (b : Rx) (xf : Nat)
   have hQ3le := rxStepQ3_mul_le b xf
   have hx0 : (0 : Int) ≤ (xf : Int) := Int.natCast_nonneg xf
   have hxR : (xf : Int) < (RB64 : Int) := by exact_mod_cast hxf
-  have hR : (0 : Int) < (RB64 : Int) := by native_decide
+  have hR : (0 : Int) < (RB64 : Int) := by decide
   have hRval : (RB64 : Int) = 2^64 := rfl
   exact final_num_upper_core (RB64 : Int) (rxToSigned b.normalize) (xf : Int)
     (rxStepQ1 b xf) (rxStepQ3 b xf) hR hRval hx0 hxR hShi3 hElo hEhi hQ1lo hQ3le
@@ -1788,7 +1788,7 @@ theorem rxStepQ4_error_bound (b : Rx) (xf : Nat) (hxf : xf < RB64)
   let r4 : Int := Int.fmod (rxStepQ3 b xf * (xf : Int) + 2^63) (RB64 : Int)
   change -(8 * P3) ≤ 2 * Q4 * P3 - x * (3 * P3 - S * (x * x)) ∧
       2 * Q4 * P3 - x * (3 * P3 - S * (x * x)) ≤ 8 * P3
-  have hRpos : 0 < R := by dsimp [R]; native_decide
+  have hRpos : 0 < R := by dsimp [R]; decide
   have hRnn : 0 ≤ R := by omega
   have hx0 : 0 ≤ x := by dsimp [x]; exact Int.natCast_nonneg xf
   have hxR : x < R := by dsimp [x, R]; exact Int.ofNat_lt.mpr hxf
@@ -2022,7 +2022,7 @@ theorem rxStepQ4_L_nonneg (R S x : Int) (hR : 0 < R) (hRval : R = 2^64)
     have h55 : (5*x)*(5*w) = 5*(5*(x*w)) := by ac_rfl
     rw [h55]; omega
   rw [eR, eL] at hprod
-  have hRW : (200:Int) ≤ 4*R := by rw [hRval]; native_decide
+  have hRW : (200:Int) ≤ 4*R := by rw [hRval]; decide
   have hRT : (200:Int)*T ≤ (4*R)*T := Int.mul_le_mul_of_nonneg_right hRW hTnn
   have h200 : (200:Int)*T ≤ 25*(x*w) := Int.le_trans hRT hprod
   omega
@@ -2043,32 +2043,32 @@ theorem newton_dev_min_int (T u : Int) (hT : 0 < T)
   by_cases hA : 10*u ≤ 5*T
   · have hw0 : 0 ≤ 3*T - u := by omega
     have h2 : 5*T ≤ 2*(3*T - u) := by omega
-    have := dev_branch T u (3*T-u) hT hu0 hw0 3 10 5 2 (by decide) (by decide) (by decide) (by decide) hlo h2 (by native_decide)
+    have := dev_branch T u (3*T-u) hT hu0 hw0 3 10 5 2 (by decide) (by decide) (by decide) (by decide) hlo h2 (by decide)
     simpa using this
   · have hB : 5*T ≤ 10*u := by omega
     by_cases hBu : 10*u ≤ 10*T
     · have hw0 : 0 ≤ 3*T - u := by omega
       have h2 : 2*T ≤ 1*(3*T - u) := by omega
-      have := dev_branch T u (3*T-u) hT hu0 hw0 5 10 2 1 (by decide) (by decide) (by decide) (by decide) hB h2 (by native_decide)
+      have := dev_branch T u (3*T-u) hT hu0 hw0 5 10 2 1 (by decide) (by decide) (by decide) (by decide) hB h2 (by decide)
       simpa using this
     · have hC1 : 10*T ≤ 10*u := by omega
       have h12 : T ≤ u := by omega
       by_cases hC : 10*u ≤ 15*T
       · have hw0 : 0 ≤ 3*T - u := by omega
         have h2 : 3*T ≤ 2*(3*T - u) := by omega
-        have := dev_branch T u (3*T-u) hT hu0 hw0 1 1 3 2 (by decide) (by decide) (by decide) (by decide) (by omega) h2 (by native_decide)
+        have := dev_branch T u (3*T-u) hT hu0 hw0 1 1 3 2 (by decide) (by decide) (by decide) (by decide) (by omega) h2 (by decide)
         simpa using this
       · have hD1 : 15*T ≤ 10*u := by omega
         by_cases hD : 10*u ≤ 20*T
         · have hw0 : 0 ≤ 3*T - u := by omega
           have h1 : 3*T ≤ 2*u := by omega
           have h2 : 1*T ≤ 1*(3*T - u) := by omega
-          have := dev_branch T u (3*T-u) hT hu0 hw0 3 2 1 1 (by decide) (by decide) (by decide) (by decide) h1 h2 (by native_decide)
+          have := dev_branch T u (3*T-u) hT hu0 hw0 3 2 1 1 (by decide) (by decide) (by decide) (by decide) h1 h2 (by decide)
           simpa using this
         · have h1 : 2*T ≤ 1*u := by omega
           have hw0 : 0 ≤ 3*T - u := by omega
           have h2 : 4*T ≤ 5*(3*T - u) := by omega
-          have := dev_branch T u (3*T-u) hT hu0 hw0 2 1 4 5 (by decide) (by decide) (by decide) (by decide) h1 h2 (by native_decide)
+          have := dev_branch T u (3*T-u) hT hu0 hw0 2 1 4 5 (by decide) (by decide) (by decide) (by decide) h1 h2 (by decide)
           simpa using this
 
 
@@ -2156,7 +2156,7 @@ theorem e_preserve_lower_core (R S x Q4 : Int) (hR : 0 < R) (hRval : R = 2^64)
   have hsmall : 16*(5*R*R)*(3*(T*T)) * 20 ≤ (T*T*T) := by
     dsimp [T]
     rw [hRval]
-    native_decide
+    decide
   -- h16 : 16*(S*T*x*w) ≤ 16*((5*R*R)*(3*(T*T)))
   have h16' : 16*S*T*x*w ≤ 16*(5*R*R)*(3*(T*T)) := by
     have e1 : 16*(S*T*x*w) = 16*S*T*x*w := by ac_rfl
@@ -2301,7 +2301,7 @@ theorem e_preserve_upper_core (R S x Q4 : Int) (hR : 0 < R) (hRval : R = 2^64)
     have e2 : 16*((5*R*R)*(3*(T*T))) = 16*(5*R*R)*(3*(T*T)) := by ac_rfl
     rw [e1, e2] at h16; exact h16
   have hsmall : 16*(5*R*R)*(3*(T*T)) * 20 ≤ (T*T*T) := by
-    dsimp [T]; rw [hRval]; native_decide
+    dsimp [T]; rw [hRval]; decide
   have h16'' : 20*(16*S*T*x*w) ≤ T*T*T := by
     have hm := Int.mul_le_mul_of_nonneg_left h16' (by decide : (0:Int) ≤ 20)
     have e2 : 20*(16*(5*R*R)*(3*(T*T))) ≤ T*T*T := by
@@ -2318,7 +2318,7 @@ theorem e_preserve_upper_core (R S x Q4 : Int) (hR : 0 < R) (hRval : R = 2^64)
     have e2 : 64*((5*R)*(T*T)) = 64*(5*R)*(T*T) := by ac_rfl
     rw [e1, e2] at hm; exact hm
   have hsmall2 : 20*(64*(5*R)*(T*T)) ≤ (T*T*T) := by
-    dsimp [T]; rw [hRval]; native_decide
+    dsimp [T]; rw [hRval]; decide
   have h64bound : 20*(64*S*(T*T)) ≤ (T*T*T) := by
     have hm := Int.mul_le_mul_of_nonneg_left h64raw (by decide : (0:Int) ≤ 20)
     have eL : 20*(64*S*(T*T)) = 20*(64*S*(T*T)) := rfl
@@ -2381,7 +2381,7 @@ theorem rxStepQ4_E_bounds (b : Rx) (xf : Nat) (hxf : xf < RB64)
   let x : Int := (xf : Int)
   let Q : Int := rxStepQ4 b xf
   change 3*(R*R*R) ≤ 10*(S*Q*Q) ∧ 10*(S*Q*Q) ≤ 22*(R*R*R)
-  have hR : 0 < R := by dsimp [R]; native_decide
+  have hR : 0 < R := by dsimp [R]; decide
   have hRval : R = 2^64 := by dsimp [R]
   have hx0 : 0 ≤ x := by dsimp [x]; exact Int.natCast_nonneg xf
   have hxR : x < R := by dsimp [x, R]; exact Int.ofNat_lt.mpr hxf
@@ -2447,9 +2447,9 @@ theorem rxSqrtInit_E_bounds (S : Int) (hSlo : (RB64 : Int) ≤ S)
   have h2 : S*(x0*x0) ≤ (5*R)*(x0*x0) :=
     Int.mul_le_mul_of_nonneg_right hShi hx2
   have hc1 : 3*(R*R*R) ≤ 10*(R*(x0*x0)) := by
-    dsimp [R, x0]; native_decide
+    dsimp [R, x0]; decide
   have hc2 : 10*((5*R)*(x0*x0)) ≤ 22*(R*R*R) := by
-    dsimp [R, x0]; native_decide
+    dsimp [R, x0]; decide
   have hm1 := Int.mul_le_mul_of_nonneg_left h1 (by decide : (0:Int) ≤ 10)
   have hm2 := Int.mul_le_mul_of_nonneg_left h2 (by decide : (0:Int) ≤ 10)
   constructor
@@ -2488,7 +2488,7 @@ theorem rxSqrt_lower_of_E (R S x : Int) (hR : 0 < R) (hRval : R = 2^64)
     have hlt : x < (2^58 : Int) := by omega
     have hsq := sq_lt_sq_of_lt_nn hx0 hlt
     have hclosed : 50*((2^58 : Int)*(2^58 : Int)) < 3*(R*R) := by
-      rw [hRval]; native_decide
+      rw [hRval]; decide
     -- chain: 3R² ≤50x² <50*(2^58)^2 <3R²
     have hlt2 : 50*(x*x) < 50*((2^58 : Int)*(2^58 : Int)) :=
       Int.mul_lt_mul_of_pos_left hsq (by decide : (0:Int) < 50)
@@ -2551,28 +2551,28 @@ theorem rxSqrtIter8_lower (b : Rx)
   have hxlow : (2^58 : Int) ≤ (rxSqrtIter 8 b rxSqrtInit : Int) :=
     rxSqrt_lower_of_E (RB64 : Int) (rxToSigned b.normalize)
       (rxSqrtIter 8 b rxSqrtInit : Int)
-      (by native_decide) rfl (by omega) (Int.natCast_nonneg _) hElo
+      (by decide) rfl (by omega) (Int.natCast_nonneg _) hElo
   omega
 
 theorem rxShr12_normalize_id (a : Rx) : (rxShr12 a).normalize = rxShr12 a := by
-  have hlo_lt : a.lo % RB32 < RB32 := Nat.mod_lt _ (by native_decide)
-  have hmid_lt : a.mid % RB32 < RB32 := Nat.mod_lt _ (by native_decide)
-  have hhi_lt : a.hi % RB32 < RB32 := Nat.mod_lt _ (by native_decide)
+  have hlo_lt : a.lo % RB32 < RB32 := Nat.mod_lt _ (by decide)
+  have hmid_lt : a.mid % RB32 < RB32 := Nat.mod_lt _ (by decide)
+  have hhi_lt : a.hi % RB32 < RB32 := Nat.mod_lt _ (by decide)
   have hlo' : (a.lo % RB32) / 2^12 + ((a.mid % RB32) % 2^12) * 2^20 < RB32 := by
     have h1 : (a.lo % RB32) / 2^12 < 2^20 := by
-      have : RB32 = 2^20 * 2^12 := by native_decide
+      have : RB32 = 2^20 * 2^12 := by decide
       rw [this] at hlo_lt; exact Nat.div_lt_of_lt_mul hlo_lt
-    have h2 : (a.mid % RB32) % 2^12 < 2^12 := Nat.mod_lt _ (by native_decide)
+    have h2 : (a.mid % RB32) % 2^12 < 2^12 := Nat.mod_lt _ (by decide)
     have h3 : ((a.mid % RB32) % 2^12) * 2^20 ≤ (2^12 - 1) * 2^20 := Nat.mul_le_mul_right _ (Nat.le_sub_one_of_lt h2)
-    have h4 : (2^20 - 1) + (2^12 - 1) * 2^20 < RB32 := by native_decide
+    have h4 : (2^20 - 1) + (2^12 - 1) * 2^20 < RB32 := by decide
     omega
   have hmid' : (a.mid % RB32) / 2^12 + ((a.hi % RB32) % 2^12) * 2^20 < RB32 := by
     have h1 : (a.mid % RB32) / 2^12 < 2^20 := by
-      have : RB32 = 2^20 * 2^12 := by native_decide
+      have : RB32 = 2^20 * 2^12 := by decide
       rw [this] at hmid_lt; exact Nat.div_lt_of_lt_mul hmid_lt
-    have h2 : (a.hi % RB32) % 2^12 < 2^12 := Nat.mod_lt _ (by native_decide)
+    have h2 : (a.hi % RB32) % 2^12 < 2^12 := Nat.mod_lt _ (by decide)
     have h3 : ((a.hi % RB32) % 2^12) * 2^20 ≤ (2^12 - 1) * 2^20 := Nat.mul_le_mul_right _ (Nat.le_sub_one_of_lt h2)
-    have h4 : (2^20 - 1) + (2^12 - 1) * 2^20 < RB32 := by native_decide
+    have h4 : (2^20 - 1) + (2^12 - 1) * 2^20 < RB32 := by decide
     omega
   have hhi' : (a.hi % RB32) / 2^12 < RB32 := by
     have := Nat.div_le_self (a.hi % RB32) (2^12)

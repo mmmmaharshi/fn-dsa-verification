@@ -349,9 +349,9 @@ theorem trace_paramD_safe5_scale120 {w : Nat}
 
 -- Maximal integer D for the scale-120 window 39 * D + 16 <= 2^65.
 def Dmax39 : Int := 945986875574848800
-theorem Dmax39_nonneg : (0 : Int) ≤ Dmax39 := by native_decide
-theorem Dmax39_le : Dmax39 ≤ pow2 64 := by native_decide
-theorem Dmax39_B : 39 * Dmax39 + 16 ≤ pow2 65 := by native_decide
+theorem Dmax39_nonneg : (0 : Int) ≤ Dmax39 := by decide
+theorem Dmax39_le : Dmax39 ≤ pow2 64 := by decide
+theorem Dmax39_B : 39 * Dmax39 + 16 ≤ pow2 65 := by decide
 
 theorem D_le_Dmax39_of_bound {D : Int}
     (hB : 39 * D + 16 ≤ pow2 65) : D ≤ Dmax39 := by

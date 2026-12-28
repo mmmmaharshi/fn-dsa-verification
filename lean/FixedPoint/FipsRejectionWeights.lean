@@ -69,12 +69,12 @@ theorem fipsTable5Weights_explicit :
         3664225,
         25225,
         129 ] := by
-  native_decide
+  decide
 
 theorem fipsTable5Weights_sum :
     fipsTable5Weights.sum = 2 ^ 79 := by
   rw [fipsTable5Weights_explicit]
-  native_decide
+  decide
 
 def fipsTable5Candidate (z0 : Int) : RejectionCandidate :=
   { z0 := z0, b := false, centre := 0 }
@@ -92,7 +92,7 @@ theorem fipsTable5Table_weights :
     acceptedWeight fipsTable5TailReject fipsTable5Table =
       604462909807314583663509 ∧
     rejectedWeight fipsTable5TailReject fipsTable5Table = 3689579 := by
-  native_decide
+  decide
 
 theorem fipsTable5Table_accepted_weight_pos :
     0 < acceptedWeight fipsTable5TailReject fipsTable5Table := by
@@ -212,7 +212,7 @@ theorem fipsBerExpTable_weights :
     totalWeight fipsBerExpTable = 2^79 ∧
     acceptedWeight fipsBerExpReject fipsBerExpTable = 2^79 ∧
     rejectedWeight fipsBerExpReject fipsBerExpTable = 0 := by
-  native_decide
+  decide
 
 theorem fipsBerExpTable_accepted_pos :
     0 < acceptedWeight fipsBerExpReject fipsBerExpTable := by
@@ -251,10 +251,10 @@ def approxExpP63 (x ccs : Nat) : Nat :=
   | c0 :: rest =>
       hiMul64 (rest.foldl (fun y c => c - hiMul64 y x) c0) ccs
 
-theorem fipsExpmCoeffs_length : fipsExpmCoeffs.length = 13 := by native_decide
+theorem fipsExpmCoeffs_length : fipsExpmCoeffs.length = 13 := by decide
 
 theorem approxExpP63_zero_example :
-    approxExpP63 0 (2^63) = 2^62 := by native_decide
+    approxExpP63 0 (2^63) = 2^62 := by decide
 
 
 def berByteShifts : List Nat := [56, 48, 40, 32, 24, 16, 8, 0]
@@ -270,13 +270,13 @@ def berByteCompare (z : Nat) (bytes : List Nat) : Bool :=
   berByteCompareAux z berByteShifts bytes
 
 theorem berByteCompare_witness_lt :
-    berByteCompare 100 [0, 0, 0, 0, 0, 0, 0, 99] = true := by native_decide
+    berByteCompare 100 [0, 0, 0, 0, 0, 0, 0, 99] = true := by decide
 
 theorem berByteCompare_equal_false :
-    berByteCompare 100 [0, 0, 0, 0, 0, 0, 0, 100] = false := by native_decide
+    berByteCompare 100 [0, 0, 0, 0, 0, 0, 0, 100] = false := by decide
 
 theorem berByteCompare_exhausted_false :
-    berByteCompare 100 [0, 0, 0, 0, 0, 0, 0, 100, 5] = false := by native_decide
+    berByteCompare 100 [0, 0, 0, 0, 0, 0, 0, 100, 5] = false := by decide
 
 
 def fipsRxLog2Limbs : Nat × Nat × Nat := (3520035244, 2977044471, 0)
@@ -286,10 +286,10 @@ def limbsValue (p : Nat × Nat × Nat) : Nat :=
   p.1 + p.2.1 * 2^32 + p.2.2 * 2^64
 
 theorem fipsRxLog2_value :
-    limbsValue fipsRxLog2Limbs = 12786308645202655660 := by native_decide
+    limbsValue fipsRxLog2Limbs = 12786308645202655660 := by decide
 
 theorem fipsRxInvLog2_value :
-    limbsValue fipsRxInvLog2Limbs = 26613026195688644983 := by native_decide
+    limbsValue fipsRxInvLog2Limbs = 26613026195688644983 := by decide
 
 def berExpThreshold (x ccs s : Nat) : Nat :=
   (((approxExpP63 x ccs) * 2) - 1) / 2^s
@@ -308,10 +308,10 @@ def berLog2Step (x : Int) : Int × Int :=
   let r := x - s * fipsLog2Q64
   (s, r)
 
-theorem berLog2Step_zero : berLog2Step 0 = (0, 0) := by native_decide
+theorem berLog2Step_zero : berLog2Step 0 = (0, 0) := by decide
 
 theorem berLog2Step_two_log2 :
-    berLog2Step (2 * fipsLog2Q64) = (1, fipsLog2Q64) := by native_decide
+    berLog2Step (2 * fipsLog2Q64) = (1, fipsLog2Q64) := by decide
 
 
 theorem berByteCompareAux_nil (z : Nat) (shifts : List Nat) :
@@ -362,17 +362,17 @@ def bytesWord8 (bs : List Nat) : Nat :=
 theorem berByteCompare_word_sample_lt :
     berByteCompare 0x0102030405060708 [1, 2, 3, 4, 5, 6, 7, 7] =
       decide (bytesWord8 [1, 2, 3, 4, 5, 6, 7, 7] < 0x0102030405060708) := by
-  native_decide
+  decide
 
 theorem berByteCompare_word_sample_eq :
     berByteCompare 0x0102030405060708 [1, 2, 3, 4, 5, 6, 7, 8] =
       decide (bytesWord8 [1, 2, 3, 4, 5, 6, 7, 8] < 0x0102030405060708) := by
-  native_decide
+  decide
 
 theorem berByteCompare_word_sample_extra :
     berByteCompare 0x0102030405060708 [1, 2, 3, 4, 5, 6, 7, 8, 99] =
       decide (bytesWord8 ([1, 2, 3, 4, 5, 6, 7, 8] : List Nat) < 0x0102030405060708) := by
-  native_decide
+  decide
 
 
 def byteAt (z k : Nat) : Nat := (z / 2^(8*k)) % 256
@@ -384,7 +384,7 @@ theorem byteAt_seven {z : Nat} (hz : z < 2^64) : byteAt z 7 = z / 2^56 := by
   unfold byteAt
   apply Nat.mod_eq_of_lt
   rw [Nat.div_lt_iff_lt_mul (by decide : 0 < 2^56)]
-  have : 256 * 2^56 = 2^64 := by native_decide
+  have : 256 * 2^56 = 2^64 := by decide
   rw [this]
   exact hz
 
@@ -398,7 +398,7 @@ def byteWord : Nat → List Nat → Nat
   | _, [] => 0
   | n + 1, w :: ws => w * 2^(8*n) + byteWord n ws
 
-theorem berShifts_eight : berShifts 8 = berByteShifts := by native_decide
+theorem berShifts_eight : berShifts 8 = berByteShifts := by decide
 
 theorem compareAux_base (z w : Nat) (ws : List Nat) (hz : z < 2^8) :
     berByteCompareAux z (berShifts 1) (w :: ws) = decide (byteWord 1 (w :: ws) < z) := by
@@ -451,7 +451,7 @@ theorem byteAt_mod_pow (z n k : Nat) (hk : k < n) :
   have hpow : 2^(8*(n-k)) = 256 * 2^(8*(n-k)-8) := by
     have h1 : 2^(8*(n-k)) = 2^((8*(n-k)-8) + 8) :=
       congrArg (fun e : Nat => 2^e) (by omega)
-    have h256 : (2 : Nat)^8 = 256 := by native_decide
+    have h256 : (2 : Nat)^8 = 256 := by decide
     calc
       2^(8*(n-k)) = 2^((8*(n-k)-8) + 8) := h1
       _ = 2^(8*(n-k)-8) * 2^8 := Nat.pow_add _ _ _
@@ -704,14 +704,14 @@ theorem fold_step_le (l : List Nat) (x y0 : Nat)
 
 theorem fipsExpmCoeffs_le :
     ∀ c ∈ fipsExpmCoeffs, c ≤ 2^63 := by
-  native_decide
+  decide
 
 theorem approxExpP63_lt (x ccs : Nat) (hx : x < 2^64) (hc : ccs < 2^64) :
     approxExpP63 x ccs < 2^63 := by
   unfold approxExpP63
   -- match list
   have hco : fipsExpmCoeffs = (0x00000004741183A3) :: fipsExpmCoeffs.tail := by
-    native_decide
+    decide
   rw [hco]
   have htail : ∀ c ∈ fipsExpmCoeffs.tail, c ≤ 2^63 := by
     intro c hc'
@@ -720,7 +720,7 @@ theorem approxExpP63_lt (x ccs : Nat) (hx : x < 2^64) (hc : ccs < 2^64) :
       rw [hco]
       exact List.mem_cons_of_mem _ hc'
     exact this
-  have hfold := fold_step_le fipsExpmCoeffs.tail x 0x00000004741183A3 (by native_decide) htail
+  have hfold := fold_step_le fipsExpmCoeffs.tail x 0x00000004741183A3 (by decide) htail
   -- hfold: tail.foldl ... ≤2^63
   have hy : fipsExpmCoeffs.tail.foldl (fun y c => c - hiMul64 y x) 0x00000004741183A3 ≤ 2^63 := hfold
   dsimp only [hiMul64]
@@ -748,7 +748,7 @@ theorem fipsBerExpFullTable_weights :
     totalWeight fipsBerExpFullTable = 2^79 ∧
     acceptedWeight fipsBerExpFullReject fipsBerExpFullTable = 2^79 ∧
     rejectedWeight fipsBerExpFullReject fipsBerExpFullTable = 0 := by
-  native_decide
+  decide
 
 theorem fipsBerExpFullTable_accepted_pos :
     0 < acceptedWeight fipsBerExpFullReject fipsBerExpFullTable := by
@@ -775,14 +775,14 @@ theorem berExpThreshold_lt (x ccs s : Nat) (hx : x < 2^64) (hc : ccs < 2^64) :
 theorem approxExpP63_le_ccs (x c1 c2 : Nat) (h : c1 ≤ c2) :
     approxExpP63 x c1 ≤ approxExpP63 x c2 := by
   unfold approxExpP63 hiMul64
-  have hred : fipsExpmCoeffs = (0x00000004741183A3) :: fipsExpmCoeffs.tail := by native_decide
+  have hred : fipsExpmCoeffs = (0x00000004741183A3) :: fipsExpmCoeffs.tail := by decide
   rw [hred]
   simp only
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
 
 
 theorem approxExpP63_quarter_sample :
-    approxExpP63 (2^62) (2^63) = 3591584682430697744 := by native_decide
+    approxExpP63 (2^62) (2^63) = 3591584682430697744 := by decide
 
 
 end FixedPoint

@@ -311,9 +311,9 @@ theorem trace_paramD_safe5_wider {w : Nat}
 
 -- New maximal integer D for the wider window 15 * D + 2 <= 2^63.
 def Dmax15 : Int := 614891469123651720
-theorem Dmax15_nonneg : (0 : Int) ≤ Dmax15 := by native_decide
-theorem Dmax15_le : Dmax15 ≤ pow2 64 := by native_decide
-theorem Dmax15_B : 15 * Dmax15 + 2 ≤ pow2 63 := by native_decide
+theorem Dmax15_nonneg : (0 : Int) ≤ Dmax15 := by decide
+theorem Dmax15_le : Dmax15 ≤ pow2 64 := by decide
+theorem Dmax15_B : 15 * Dmax15 + 2 ≤ pow2 63 := by decide
 
 theorem D_le_Dmax15_of_bound {D : Int}
     (hB : 15 * D + 2 ≤ pow2 63) : D ≤ Dmax15 := by
