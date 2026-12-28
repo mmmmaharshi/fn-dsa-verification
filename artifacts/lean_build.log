@@ -1,0 +1,3091 @@
+⚠ [18/304] Replayed FixedPoint.Contracts
+warning: FixedPoint/Contracts.lean:124:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/Contracts.lean:138:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [26/304] Replayed FixedPoint.InvCorrection
+warning: FixedPoint/InvCorrection.lean:55:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/InvCorrection.lean:67:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/InvCorrection.lean:69:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/InvCorrection.lean:81:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [28/304] Replayed FixedPoint.NewtonRecip
+warning: FixedPoint/NewtonRecip.lean:212:34: Variable name `hx0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NewtonRecip.lean:213:5: Variable name `hxy_lo` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxy_lo
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NewtonRecip.lean:215:5: Variable name `hehi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hehi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NewtonRecip.lean:264:23: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [32/304] Replayed FixedPoint.RecipSchedule
+warning: FixedPoint/RecipSchedule.lean:151:23: This simp argument is unused:
+  Int.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.sub_mul, Int.add_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:151:36: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.add_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:151:49: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:152:6: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.add_mul, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:152:21: This simp argument is unused:
+  Int.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.add_mul, Int.mul_assoc, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:278:21: This simp argument is unused:
+  Int.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.sub_mul, Int.add_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:278:34: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.add_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:278:47: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:279:4: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.add_mul, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:279:19: This simp argument is unused:
+  Int.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.add_mul, Int.mul_assoc, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:286:34: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.add_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:286:47: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RecipSchedule.lean:287:4: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.add_mul, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [34/304] Replayed FixedPoint.SeedBound
+warning: FixedPoint/SeedBound.lean:22:37: Variable name `hP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/SeedBound.lean:33:41: Variable name `hP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/SeedBound.lean:108:54: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [seedQ, Int.mul_sub, Int.mul_add, Int.sub_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:168:12: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:173:12: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:269:12: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:269:41: This simp argument is unused:
+  Int.mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_assoc, Int.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:277:10: This simp argument is unused:
+  Int.mul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_add, Int.sub_mul, Int.add_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:277:36: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.add_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:277:49: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:278:6: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.add_mul, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:404:12: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:404:41: This simp argument is unused:
+  Int.mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_assoc, Int.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:411:10: This simp argument is unused:
+  Int.mul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_add, Int.sub_mul, Int.add_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:411:36: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.add_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:411:49: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:412:6: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.mul_add, Int.sub_mul, Int.add_mul, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:437:18: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:437:33: This simp argument is unused:
+  Int.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_assoc, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:451:18: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SeedBound.lean:451:33: This simp argument is unused:
+  Int.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_assoc, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [38/304] Replayed FixedPoint.BitStep32Second
+warning: FixedPoint/BitStep32Second.lean:127:5: Variable name `hw0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/BitStep32Second.lean:127:19: Variable name `hwP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hwP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/BitStep32Second.lean:487:5: Variable name `hw0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/BitStep32Second.lean:487:19: Variable name `hwP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hwP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/BitStep32Second.lean:918:5: Variable name `hw0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/BitStep32Second.lean:918:19: Variable name `hwP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hwP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/BitStep32Second.lean:1072:5: Variable name `hw0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/BitStep32Second.lean:1072:19: Variable name `hwP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hwP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/BitStep32Second.lean:1226:5: Variable name `hw0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/BitStep32Second.lean:1226:19: Variable name `hwP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hwP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [40/304] Replayed FixedPoint.Stage64Prop
+warning: FixedPoint/Stage64Prop.lean:349:12: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/Stage64Prop.lean:689:12: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/Stage64Prop.lean:1031:12: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/Stage64Prop.lean:1372:12: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/Stage64Prop.lean:1782:12: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [42/304] Replayed FixedPoint.FprInvModel
+warning: FixedPoint/FprInvModel.lean:49:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/FprInvModel.lean:51:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/FprInvModel.lean:53:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/FprInvModel.lean:57:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/FprInvModel.lean:60:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/FprInvModel.lean:62:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/FprInvModel.lean:70:15: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/FprInvModel.lean:111:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/FprInvModel.lean:117:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/FprInvModel.lean:119:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/FprInvModel.lean:125:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/FprInvModel.lean:241:14: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [44/304] Replayed FixedPoint.SqrtCore
+warning: FixedPoint/SqrtCore.lean:25:34: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.sub_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm] at ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [46/304] Replayed FixedPoint.LimbOps
+warning: FixedPoint/LimbOps.lean:174:21: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_add, Nat.mul_comm, Nat.mul_left_comm] at hv ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/LimbOps.lean:408:16: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [48/304] Replayed FixedPoint.ShrRn96
+warning: FixedPoint/ShrRn96.lean:120:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:121:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:123:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:124:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:126:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:127:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:113:41: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96.lean:204:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:210:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:270:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:271:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:274:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:276:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:279:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:283:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:284:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:288:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:305:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:310:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:311:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:314:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:347:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:347:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:348:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:352:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:352:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:352:34: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:357:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:357:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:357:34: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:372:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:372:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96.lean:376:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96.lean:376:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [50/304] Replayed FixedPoint.ShrRn96Exact
+warning: FixedPoint/ShrRn96Exact.lean:687:5: Variable name `hGpos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hGpos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:733:27: Variable name `ha1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:734:5: Variable name `ha2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:734:27: Variable name `ha3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:735:5: Variable name `ha4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:735:27: Variable name `ha5` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha5
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:754:5: Variable name `ha2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:754:27: Variable name `ha3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:755:5: Variable name `ha4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:790:27: Variable name `ha3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:791:5: Variable name `ha4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:1044:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96Exact.lean:1046:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96Exact.lean:1092:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96Exact.lean:1092:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96Exact.lean:1094:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96Exact.lean:1094:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96Exact.lean:1168:5: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:1168:26: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:1168:47: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ShrRn96Exact.lean:1262:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/ShrRn96Exact.lean:1264:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/ShrRn96Exact.lean:1378:25: Variable name `a0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [54/304] Replayed FixedPoint.A1Bridge
+warning: FixedPoint/A1Bridge.lean:14:26: Variable name `hdhi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hdhi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A1Bridge.lean:158:5: Variable name `hxlo` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxlo
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A1Bridge.lean:160:5: Variable name `hdrel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hdrel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [56/304] Replayed FixedPoint.CorrectionFlags
+warning: FixedPoint/CorrectionFlags.lean:30:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionFlags.lean:30:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionFlags.lean:30:33: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionFlags.lean:32:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionFlags.lean:34:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionFlags.lean:36:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionFlags.lean:36:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionFlags.lean:38:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionFlags.lean:41:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionFlags.lean:41:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [58/304] Replayed FixedPoint.CorrectionScan
+warning: FixedPoint/CorrectionScan.lean:133:47: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionScan.lean:149:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionScan.lean:291:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionScan.lean:297:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionScan.lean:492:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionScan.lean:492:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionScan.lean:492:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionScan.lean:492:47: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionScan.lean:496:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionScan.lean:496:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionScan.lean:496:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionScan.lean:496:47: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionScan.lean:502:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionScan.lean:502:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionScan.lean:502:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionScan.lean:502:47: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/CorrectionScan.lean:506:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionScan.lean:506:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionScan.lean:506:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/CorrectionScan.lean:506:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [60/304] Replayed FixedPoint.CorrectionLoop
+warning: FixedPoint/CorrectionLoop.lean:208:13: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.mul_zero, Nat.mul_add, Nat.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CorrectionLoop.lean:208:27: This simp argument is unused:
+  Nat.mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_zero, Nat.mul_add, Nat.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CorrectionLoop.lean:208:54: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_zero, Nat.mul_zero, Nat.mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [62/304] Replayed FixedPoint.DoubleC
+warning: FixedPoint/DoubleC.lean:6:58: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [64/304] Replayed FixedPoint.A1Bounds
+warning: FixedPoint/A1Bounds.lean:89:5: Variable name `hxlo` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxlo
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A1Bounds.lean:91:5: Variable name `hdrel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hdrel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [66/304] Replayed FixedPoint.CorrectionClosed
+warning: FixedPoint/CorrectionClosed.lean:10:13: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.mul_zero, Nat.mul_add, Nat.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CorrectionClosed.lean:10:27: This simp argument is unused:
+  Nat.mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_zero, Nat.mul_add, Nat.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CorrectionClosed.lean:10:54: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_zero, Nat.mul_zero, Nat.mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [72/304] Replayed FixedPoint.A2Scaling
+warning: FixedPoint/A2Scaling.lean:33:4: exponent 284 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [76/304] Replayed FixedPoint.A2ErrorBound
+warning: FixedPoint/A2ErrorBound.lean:221:8: Variable name `N` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _N
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2ErrorBound.lean:222:8: Variable name `E` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _E
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [78/304] Replayed FixedPoint.A2Stage32
+warning: FixedPoint/A2Stage32.lean:491:39: This simp argument is unused:
+  Int.mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_assoc, Int.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/A2Stage32.lean:495:39: This simp argument is unused:
+  Int.mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_assoc, Int.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/A2Stage32.lean:791:5: Variable name `hb0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2Stage32.lean:792:5: Variable name `hw0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2Stage32.lean:964:23: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.add_mul, Int.mul_add, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/A2Stage32.lean:2082:5: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2Stage32.lean:2086:36: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.sub_mul, Int.mul_add, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/A2Stage32.lean:2086:49: This simp argument is unused:
+  Int.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_sub, Int.sub_mul, Int.add_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [80/304] Replayed FixedPoint.A2SqrtContract
+warning: FixedPoint/A2SqrtContract.lean:11:5: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2SqrtContract.lean:505:5: Variable name `hm0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2SqrtContract.lean:581:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [pow2]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: FixedPoint/A2SqrtContract.lean:583:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [pow2]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: FixedPoint/A2SqrtContract.lean:585:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [pow2]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: FixedPoint/A2SqrtContract.lean:587:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [pow2]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: FixedPoint/A2SqrtContract.lean:655:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [pow2]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [82/304] Replayed FixedPoint.A2CompiledSqrt
+warning: FixedPoint/A2CompiledSqrt.lean:43:64: exponent 284 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: FixedPoint/A2CompiledSqrt.lean:262:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A2CompiledSqrt.lean:314:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A2CompiledSqrt.lean:317:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A2CompiledSqrt.lean:384:45: Variable name `ha2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2CompiledSqrt.lean:482:23: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [84/304] Replayed FixedPoint.A2CompiledRsqrt
+warning: FixedPoint/A2CompiledRsqrt.lean:176:25: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2CompiledRsqrt.lean:408:38: This simp argument is unused:
+  Nat.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/A2CompiledRsqrt.lean:734:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: FixedPoint/A2CompiledRsqrt.lean:761:26: This simp argument is unused:
+  Nat.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/A2CompiledRsqrt.lean:945:5: Variable name `ha0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2CompiledRsqrt.lean:946:27: Variable name `ha4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2CompiledRsqrt.lean:957:5: Variable name `ha0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2CompiledRsqrt.lean:958:27: Variable name `ha4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2CompiledRsqrt.lean:1525:28: Variable name `hXlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hXlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A2CompiledRsqrt.lean:1546:32: This simp argument is unused:
+  Nat.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [86/304] Replayed FixedPoint.A3MulRecip
+warning: FixedPoint/A3MulRecip.lean:31:45: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3MulRecip.lean:130:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3MulRecip.lean:172:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3MulRecip.lean:56:26: Variable name `hxhi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxhi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3MulRecip.lean:304:53: exponent 316 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [88/304] Replayed FixedPoint.A3CompiledMulRecip
+warning: FixedPoint/A3CompiledMulRecip.lean:446:44: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:447:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:506:44: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:507:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:627:5: Variable name `hp4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3CompiledMulRecip.lean:627:27: Variable name `hp5` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp5
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3CompiledMulRecip.lean:627:49: Variable name `hp6` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp6
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3CompiledMulRecip.lean:628:5: Variable name `hp7` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp7
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3CompiledMulRecip.lean:1091:41: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:1093:34: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:1152:41: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:1154:34: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:1281:27: Variable name `hp4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3CompiledMulRecip.lean:1281:49: Variable name `hp5` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp5
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3CompiledMulRecip.lean:1282:5: Variable name `hp6` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp6
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3CompiledMulRecip.lean:1282:27: Variable name `hp7` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp7
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3CompiledMulRecip.lean:1466:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:1466:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:1468:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledMulRecip.lean:1468:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [90/304] Replayed FixedPoint.A3CompiledFinal
+warning: FixedPoint/A3CompiledFinal.lean:52:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:52:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:53:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:53:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:55:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:55:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:57:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:57:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:60:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:60:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:62:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:62:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:145:41: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:148:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:248:41: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:251:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledFinal.lean:108:28: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [94/304] Replayed FixedPoint.A3CompiledRange
+warning: FixedPoint/A3CompiledRange.lean:15:26: Variable name `hdhi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hdhi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [96/304] Replayed FixedPoint.A3CompiledTiesUp
+warning: FixedPoint/A3CompiledTiesUp.lean:33:55: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:36:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:38:55: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:42:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:74:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:74:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:76:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:76:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:81:6: Variable name `st` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _st
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/A3CompiledTiesUp.lean:354:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:355:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:358:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledTiesUp.lean:368:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [100/304] Replayed FixedPoint.A3CompiledEntry
+warning: FixedPoint/A3CompiledEntry.lean:140:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/A3CompiledEntry.lean:179:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/A3CompiledEntry.lean:122:30: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [106/304] Replayed FixedPoint.GeneralTraceTwiddle
+warning: FixedPoint/GeneralTraceTwiddle.lean:85:5: Variable name `hhi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hhi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [110/304] Replayed FixedPoint.GeneralTraceWide
+warning: FixedPoint/GeneralTraceWide.lean:98:5: Variable name `hhi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hhi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [122/304] Replayed FixedPoint.NTRUFFTRing
+warning: FixedPoint/NTRUFFTRing.lean:159:36: This simp argument is unused:
+  r.ofInt_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ringEval, r.ofInt_one, r.mul_zero, r.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUFFTRing.lean:175:25: This simp argument is unused:
+  r.ofInt_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ringEval, r.mul_zero, r.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [130/304] Replayed FixedPoint.CyclotomicTower
+warning: FixedPoint/CyclotomicTower.lean:116:4: This simp argument is unused:
+  CRing.zero_add r
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ofInt, mul, r.ofInt_mul, r.mul_zero, r.add_zero, CRing.zero_mul r]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicTower.lean:200:40: This simp argument is unused:
+  CRing.zero_add r
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qEmbed, quadCRing, QuadExt.mul, ringPow, r.mul_zero, r.add_zero, CRing.zero_mul r, r.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicTower.lean:201:58: This simp argument is unused:
+  r.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qEmbed, quadCRing, QuadExt.mul, r.mul_zero, CRing.one_mul r, r.add_zero, CRing.zero_mul r,
+    CRing.zero_add r]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicTower.lean:202:10: This simp argument is unused:
+  CRing.one_mul r
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qEmbed, quadCRing, QuadExt.mul, r.mul_zero, r.mul_one, r.add_zero, CRing.zero_mul r, CRing.zero_add r]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicTower.lean:202:57: This simp argument is unused:
+  CRing.zero_add r
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qEmbed, quadCRing, QuadExt.mul, r.mul_zero, r.mul_one, CRing.one_mul r, r.add_zero, CRing.zero_mul r]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [132/304] Replayed FixedPoint.CyclotomicConj
+warning: FixedPoint/CyclotomicConj.lean:391:28: This simp argument is unused:
+  quadCRing
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extConj, qRoot, QuadExt.zero, QuadExt.mul, b.isConj.conj_zero, b.rc.ring.mul_zero, CRing.zero_mul,
+    CRing.one_mul, CRing.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:391:39: This simp argument is unused:
+  QuadExt.zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extConj, qRoot, quadCRing, QuadExt.mul, b.isConj.conj_zero, b.rc.ring.mul_zero, CRing.zero_mul,
+    CRing.one_mul, CRing.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:391:53: This simp argument is unused:
+  QuadExt.mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extConj, qRoot, quadCRing, QuadExt.zero, b.isConj.conj_zero, b.rc.ring.mul_zero, CRing.zero_mul,
+    CRing.one_mul, CRing.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:392:28: This simp argument is unused:
+  b.rc.ring.mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extConj, qRoot, quadCRing, QuadExt.zero, QuadExt.mul, b.isConj.conj_zero, CRing.zero_mul, CRing.one_mul,
+    CRing.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:392:48: This simp argument is unused:
+  CRing.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extConj, qRoot, quadCRing, QuadExt.zero, QuadExt.mul, b.isConj.conj_zero, b.rc.ring.mul_zero,
+    CRing.one_mul, CRing.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:393:8: This simp argument is unused:
+  CRing.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extConj, qRoot, quadCRing, QuadExt.zero, QuadExt.mul, b.isConj.conj_zero, b.rc.ring.mul_zero,
+    CRing.zero_mul, CRing.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:393:23: This simp argument is unused:
+  CRing.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extConj, qRoot, quadCRing, QuadExt.zero, QuadExt.mul, b.isConj.conj_zero, b.rc.ring.mul_zero,
+    CRing.zero_mul, CRing.one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:394:33: This simp argument is unused:
+  quadCRing
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [extConj, qRoot, QuadExt.neg, QuadExt.mul, b.isConj.conj_zero, b.isConj.conj_one, CRing.zero_mul,
+    CRing.one_mul, CRing.zero_add, b.rc.ring.mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:394:44: This simp argument is unused:
+  QuadExt.neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [extConj, qRoot, quadCRing, QuadExt.mul, b.isConj.conj_zero, b.isConj.conj_one, CRing.zero_mul,
+    CRing.one_mul, CRing.zero_add, b.rc.ring.mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:394:57: This simp argument is unused:
+  QuadExt.mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [extConj, qRoot, quadCRing, QuadExt.neg, b.isConj.conj_zero, b.isConj.conj_one, CRing.zero_mul,
+    CRing.one_mul, CRing.zero_add, b.rc.ring.mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:395:47: This simp argument is unused:
+  CRing.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [extConj, qRoot, quadCRing, QuadExt.neg, QuadExt.mul, b.isConj.conj_zero, b.isConj.conj_one,
+    CRing.one_mul, CRing.zero_add, b.rc.ring.mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:396:23: This simp argument is unused:
+  CRing.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [extConj, qRoot, quadCRing, QuadExt.neg, QuadExt.mul, b.isConj.conj_zero, b.isConj.conj_one,
+    CRing.zero_mul, CRing.one_mul, b.rc.ring.mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/CyclotomicConj.lean:396:39: This simp argument is unused:
+  b.rc.ring.mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [extConj, qRoot, quadCRing, QuadExt.neg, QuadExt.mul, b.isConj.conj_zero, b.isConj.conj_one,
+    CRing.zero_mul, CRing.one_mul, CRing.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [136/304] Replayed FixedPoint.FipsNTT
+warning: FixedPoint/FipsNTT.lean:416:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [140/304] Replayed FixedPoint.FipsNTTConv
+warning: FixedPoint/FipsNTTConv.lean:534:17: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [List.getD]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [142/304] Replayed FixedPoint.GeneralTraceFrontier
+warning: FixedPoint/GeneralTraceFrontier.lean:78:5: Variable name `hY0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hY0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/GeneralTraceFrontier.lean:118:5: Variable name `hY0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hY0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/GeneralTraceFrontier.lean:118:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [146/304] Replayed FixedPoint.ValidatorReduceVec
+warning: FixedPoint/ValidatorReduceVec.lean:42:30: This simp argument is unused:
+  vecSubMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [154/304] Replayed FixedPoint.ValidatorOrthDecomp
+warning: FixedPoint/ValidatorOrthDecomp.lean:41:26: This simp argument is unused:
+  vecScale
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/ValidatorOrthDecomp.lean:57:41: This simp argument is unused:
+  vecAdd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [158/304] Replayed FixedPoint.GeneralTraceExt
+warning: FixedPoint/GeneralTraceExt.lean:382:5: Variable name `hY0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hY0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/GeneralTraceExt.lean:425:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [160/304] Replayed FixedPoint.GeneralTraceExtWide
+warning: FixedPoint/GeneralTraceExtWide.lean:285:5: Variable name `hY0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hY0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/GeneralTraceExtWide.lean:328:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [164/304] Replayed FixedPoint.GeneralTraceExtParam
+warning: FixedPoint/GeneralTraceExtParam.lean:314:5: Variable name `hY0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hY0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/GeneralTraceExtParam.lean:364:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [166/304] Replayed FixedPoint.GeneralTraceExtParamWide
+warning: FixedPoint/GeneralTraceExtParamWide.lean:17:5: Variable name `ha0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/GeneralTraceExtParamWide.lean:218:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [168/304] Replayed FixedPoint.GeneralTraceExtParamWider
+warning: FixedPoint/GeneralTraceExtParamWider.lean:223:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [170/304] Replayed FixedPoint.GeneralTraceExtParamScale4
+warning: FixedPoint/GeneralTraceExtParamScale4.lean:213:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [172/304] Replayed FixedPoint.GeneralTraceExtParamScale12
+warning: FixedPoint/GeneralTraceExtParamScale12.lean:256:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [174/304] Replayed FixedPoint.GeneralTraceExtParamScale120
+warning: FixedPoint/GeneralTraceExtParamScale120.lean:258:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [176/304] Replayed FixedPoint.GeneralTraceExtParamExact
+warning: FixedPoint/GeneralTraceExtParamExact.lean:148:5: Variable name `hN0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/GeneralTraceExtParamExact.lean:205:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [178/304] Replayed FixedPoint.GeneralTraceExtParamAll
+warning: FixedPoint/GeneralTraceExtParamAll.lean:24:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/GeneralTraceExtParamAll.lean:30:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/GeneralTraceExtParamAll.lean:46:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/GeneralTraceExtParamAll.lean:82:22: Variable name `hYlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hYlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [182/304] Replayed FixedPoint.RxSqrtModel
+warning: FixedPoint/RxSqrtModel.lean:129:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/RxSqrtModel.lean:141:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/RxSqrtModel.lean:330:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/RxSqrtModel.lean:438:53: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/RxSqrtModel.lean:863:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/RxSqrtModel.lean:863:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/RxSqrtModel.lean:869:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/RxSqrtModel.lean:869:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/RxSqrtModel.lean:899:8: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RxSqrtModel.lean:899:12: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RxSqrtModel.lean:899:16: This simp argument is unused:
+  h3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/RxSqrtModel.lean:928:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/RxSqrtModel.lean:944:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/RxSqrtModel.lean:1196:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/RxSqrtModel.lean:1287:40: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/RxSqrtModel.lean:1362:5: Variable name `hxf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/RxSqrtModel.lean:1462:67: Variable name `hx0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/RxSqrtModel.lean:1897:21: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [184/304] Replayed FixedPoint.NTRUSolveFXR
+warning: FixedPoint/NTRUSolveFXR.lean:35:5: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveFXR.lean:47:6: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFXR.lean:81:48: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFXR.lean:94:44: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [186/304] Replayed FixedPoint.NTRUSolveFxrLimbs
+warning: FixedPoint/NTRUSolveFxrLimbs.lean:115:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrLimbs.lean:123:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrLimbs.lean:394:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrLimbs.lean:394:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrLimbs.lean:395:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrLimbs.lean:395:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrLimbs.lean:428:23: This simp argument is unused:
+  fxrRoundDivArray
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [arrayToList, fxrRoundDivList, List.length_zipWith]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [188/304] Replayed FixedPoint.NTRUSolveFxrMulDiv
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:41:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:41:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:49:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:49:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:136:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:147:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:169:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:191:45: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:338:5: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:347:5: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:362:19: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:378:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:393:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:412:13: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:539:23: This simp argument is unused:
+  innerFxrRoundDivArray
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [arrayToList, innerFxrRoundDivList, List.length_zipWith]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:561:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:561:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:565:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrMulDiv.lean:565:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [190/304] Replayed FixedPoint.NTRUSolveFFTLimbs
+warning: FixedPoint/NTRUSolveFFTLimbs.lean:46:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFFTLimbs.lean:47:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [192/304] Replayed FixedPoint.NTRUSolveAVX2FFT
+warning: FixedPoint/NTRUSolveAVX2FFT.lean:50:44: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [194/304] Replayed FixedPoint.NTRUSolveFFTTable
+warning: FixedPoint/NTRUSolveFFTTable.lean:1054:20: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [202/304] Replayed FixedPoint.NTRUSolveAVX2Div
+warning: FixedPoint/NTRUSolveAVX2Div.lean:113:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:142:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:277:39: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:467:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:471:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:475:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:479:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:470:63: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2Div.lean:474:69: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2Div.lean:510:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:511:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:524:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:525:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveAVX2Div.lean:530:6: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [204/304] Replayed FixedPoint.NTRUSolveFxrWrap
+warning: FixedPoint/NTRUSolveFxrWrap.lean:33:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrWrap.lean:36:58: `Int.ofNat_nonneg` has been deprecated: Use `Int.natCast_nonneg` instead
+
+Hint: Replace the deprecated name:
+  I̵n̵t̵.̵o̵f̵N̵a̵t̵_̵n̵o̵n̵n̵e̵g̵I̲n̲t̲.̲n̲a̲t̲C̲a̲s̲t̲_̲n̲o̲n̲n̲e̲g̲
+warning: FixedPoint/NTRUSolveFxrWrap.lean:38:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveFxrWrap.lean:70:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveFxrWrap.lean:96:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [206/304] Replayed FixedPoint.NTRUSolveAVX2Sqr
+warning: FixedPoint/NTRUSolveAVX2Sqr.lean:80:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2Sqr.lean:80:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2Sqr.lean:82:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveAVX2Sqr.lean:82:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveAVX2Sqr.lean:90:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2Sqr.lean:95:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [208/304] Replayed FixedPoint.NTRUSolveAVX2FxcMul
+warning: FixedPoint/NTRUSolveAVX2FxcMul.lean:32:54: This simp argument is unused:
+  avx2FxrAddX4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [avx2FxcMulX4, fxcMulX4Reg, avx2FxrSubX4, avx2FxrMulX4, regFxrMulX4, regAddEpi64, regSubEpi64,
+    raw_fxrAdd, raw_fxrSub, raw_avx2FxrMulX4_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FxcMul.lean:33:17: This simp argument is unused:
+  regAddEpi64
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [avx2FxcMulX4, fxcMulX4Reg, avx2FxrSubX4, avx2FxrAddX4, avx2FxrMulX4, regFxrMulX4, regSubEpi64,
+    raw_fxrAdd, raw_fxrSub, raw_avx2FxrMulX4_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FxcMul.lean:33:43: This simp argument is unused:
+  raw_fxrAdd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [avx2FxcMulX4, fxcMulX4Reg, avx2FxrSubX4, avx2FxrAddX4, avx2FxrMulX4, regFxrMulX4, regAddEpi64,
+    regSubEpi64, raw_fxrSub, raw_avx2FxrMulX4_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FxcMul.lean:34:4: This simp argument is unused:
+  raw_avx2FxrMulX4_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [avx2FxcMulX4, fxcMulX4Reg, avx2FxrSubX4, avx2FxrAddX4, avx2FxrMulX4, regFxrMulX4, regAddEpi64,
+    regSubEpi64, raw_fxrAdd, raw_fxrSub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FxcMul.lean:44:4: This simp argument is unused:
+  raw_avx2FxrMulX4_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [avx2FxcMulX4, fxcMulX4Reg, avx2FxrSubX4, avx2FxrAddX4, avx2FxrMulX4, regFxrMulX4, regAddEpi64,
+    regSubEpi64, raw_fxrAdd, raw_fxrSub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [210/304] Replayed FixedPoint.NTRUSolveAVX2Half
+warning: FixedPoint/NTRUSolveAVX2Half.lean:90:44: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [218/304] Replayed FixedPoint.NTRUSolveAVX2Pipeline
+warning: FixedPoint/NTRUSolveAVX2Pipeline.lean:20:5: Variable name `hmul` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmul
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveAVX2Pipeline.lean:22:5: Variable name `hsqr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsqr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [224/304] Replayed FixedPoint.NTRUSolveCombined
+warning: FixedPoint/NTRUSolveCombined.lean:159:5: Variable name `hmul` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmul
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveCombined.lean:161:5: Variable name `hsqr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsqr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [226/304] Replayed FixedPoint.NTRUSolveEndToEnd
+warning: FixedPoint/NTRUSolveEndToEnd.lean:34:5: Variable name `hmul` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmul
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveEndToEnd.lean:36:5: Variable name `hsqr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsqr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveEndToEnd.lean:118:5: Variable name `hmul` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmul
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveEndToEnd.lean:120:5: Variable name `hsqr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsqr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveEndToEnd.lean:716:21: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveEndToEnd.lean:766:16: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [228/304] Replayed FixedPoint.SigningVerifierModel
+warning: FixedPoint/SigningVerifierModel.lean:965:26: Variable name `seed` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _seed
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/SigningVerifierModel.lean:1033:0: Definition `concreteFIPSSamplerSigningPipelineProof` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: FixedPoint/SigningVerifierModel.lean:1159:8: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [List.getD, hc]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [230/304] Replayed FixedPoint.FipsHashToPoint
+warning: FixedPoint/FipsHashToPoint.lean:213:18: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/FipsHashToPoint.lean:214:21: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/FipsHashToPoint.lean:221:18: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/FipsHashToPoint.lean:222:21: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [234/304] Replayed FixedPoint.FipsRejectionWeights
+warning: FixedPoint/FipsRejectionWeights.lean:523:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/FipsRejectionWeights.lean:523:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/FipsRejectionWeights.lean:529:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/FipsRejectionWeights.lean:529:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/FipsRejectionWeights.lean:587:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/FipsRejectionWeights.lean:613:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/FipsRejectionWeights.lean:709:39: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [236/304] Replayed FixedPoint.NTRUSolveRecursion
+warning: FixedPoint/NTRUSolveRecursion.lean:131:4: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [238/304] Replayed FixedPoint.NTRUSolveTower
+warning: FixedPoint/NTRUSolveTower.lean:122:31: This simp argument is unused:
+  quadCRing
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qEmbed, QuadExt.mul, r.mul_zero, CRing.zero_mul r, r.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveTower.lean:124:31: This simp argument is unused:
+  quadCRing
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qEmbed, QuadExt.mul, r.mul_zero, CRing.zero_mul r, r.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveTower.lean:189:8: Variable name `f128` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f128
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveTower.lean:190:8: Variable name `g128` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g128
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [246/304] Replayed FixedPoint.NTRUSolveWordArith
+warning: FixedPoint/NTRUSolveWordArith.lean:21:33: Variable name `hp0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveWordArith.lean:64:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveWordArith.lean:69:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveWordArith.lean:60:62: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveWordArith.lean:81:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveWordArith.lean:90:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveWordArith.lean:76:39: Variable name `ha0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveWordArith.lean:76:53: Variable name `hap` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hap
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveWordArith.lean:76:67: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveWordArith.lean:185:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveWordArith.lean:189:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveWordArith.lean:155:39: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [248/304] Replayed FixedPoint.NTRUSolveWordDiv
+warning: FixedPoint/NTRUSolveWordDiv.lean:190:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveWordDiv.lean:205:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [256/304] Replayed FixedPoint.NTRUSolveRevNTT
+warning: FixedPoint/NTRUSolveRevNTT.lean:66:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveRevNTT.lean:73:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [262/304] Replayed FixedPoint.NTRUSolveAVX2FFTFull
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:389:53: Variable name `htpos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _htpos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:390:5: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:397:53: Variable name `htpos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _htpos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:398:5: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:435:15: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:450:15: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:476:15: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:488:15: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:544:15: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:551:15: This simp argument is unused:
+  Fin.val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_one, Fin.val_two, fin8_val_three, fin8_val_four, fin8_val_five, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:551:29: This simp argument is unused:
+  Fin.val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_two, fin8_val_three, fin8_val_four, fin8_val_five, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:551:42: This simp argument is unused:
+  Fin.val_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, fin8_val_three, fin8_val_four, fin8_val_five, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:552:6: This simp argument is unused:
+  fin8_val_three
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, Fin.val_two, fin8_val_four, fin8_val_five, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:552:22: This simp argument is unused:
+  fin8_val_four
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, Fin.val_two, fin8_val_three, fin8_val_five, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:552:37: This simp argument is unused:
+  fin8_val_five
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, Fin.val_two, fin8_val_three, fin8_val_four, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:552:52: This simp argument is unused:
+  fin8_val_six
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, Fin.val_two, fin8_val_three, fin8_val_four, fin8_val_five,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:552:66: This simp argument is unused:
+  fin8_val_seven
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, Fin.val_two, fin8_val_three, fin8_val_four, fin8_val_five,
+    fin8_val_six] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:560:19: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul,
+    hsub1, hsub2, Nat.pow_zero, Nat.pow_one, Nat.mul_one, Nat.reduceMul, Nat.reduceDiv, Nat.reduceMod, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:562:60: This simp argument is unused:
+  div2_eight_mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add, mod8_eight_mul_add,
+    div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:562:80: This simp argument is unused:
+  mod2_eight_mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, div8_eight_mul_add, mod8_eight_mul_add,
+    div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:563:6: This simp argument is unused:
+  div8_eight_mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, mod8_eight_mul_add,
+    div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:563:26: This simp argument is unused:
+  mod8_eight_mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:564:38: This simp argument is unused:
+  div2_eight_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:564:54: This simp argument is unused:
+  mod2_eight_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:565:6: This simp argument is unused:
+  div8_eight_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:565:22: This simp argument is unused:
+  mod8_eight_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:565:68: This simp argument is unused:
+  Nat.reduceMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul,
+    Nat.reduceDiv, Nat.reduceMod, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:566:6: This simp argument is unused:
+  Nat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul,
+    Nat.reduceDiv, Nat.reduceMod, Nat.reduceMul, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:566:19: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul,
+    Nat.reduceDiv, Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:594:15: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:601:15: This simp argument is unused:
+  Fin.val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_one, Fin.val_two, fin8_val_three, fin8_val_four, fin8_val_five, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:601:29: This simp argument is unused:
+  Fin.val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_two, fin8_val_three, fin8_val_four, fin8_val_five, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:601:42: This simp argument is unused:
+  Fin.val_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, fin8_val_three, fin8_val_four, fin8_val_five, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:602:6: This simp argument is unused:
+  fin8_val_three
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, Fin.val_two, fin8_val_four, fin8_val_five, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:602:22: This simp argument is unused:
+  fin8_val_four
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, Fin.val_two, fin8_val_three, fin8_val_five, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:602:37: This simp argument is unused:
+  fin8_val_five
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, Fin.val_two, fin8_val_three, fin8_val_four, fin8_val_six,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:602:52: This simp argument is unused:
+  fin8_val_six
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, Fin.val_two, fin8_val_three, fin8_val_four, fin8_val_five,
+    fin8_val_seven] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:602:66: This simp argument is unused:
+  fin8_val_seven
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.val_zero, Fin.val_one, Fin.val_two, fin8_val_three, fin8_val_four, fin8_val_five,
+    fin8_val_six] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:610:19: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul,
+    hsub1, hsub2, Nat.pow_zero, Nat.pow_one, Nat.mul_one, Nat.reduceMul, Nat.reduceDiv, Nat.reduceMod, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:612:20: This simp argument is unused:
+  div4_eight_mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add, mod8_eight_mul_add,
+    div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:612:40: This simp argument is unused:
+  mod4_eight_mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add, mod8_eight_mul_add,
+    div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:613:6: This simp argument is unused:
+  div8_eight_mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, mod8_eight_mul_add,
+    div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:613:26: This simp argument is unused:
+  mod8_eight_mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:614:6: This simp argument is unused:
+  div4_eight_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:614:22: This simp argument is unused:
+  mod4_eight_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:615:6: This simp argument is unused:
+  div8_eight_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, mod8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:615:22: This simp argument is unused:
+  mod8_eight_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, Nat.reduceDiv,
+    Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:615:68: This simp argument is unused:
+  Nat.reduceMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul,
+    Nat.reduceDiv, Nat.reduceMod, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:616:6: This simp argument is unused:
+  Nat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul,
+    Nat.reduceDiv, Nat.reduceMod, Nat.reduceMul, Nat.one_mul, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:616:19: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div4_eight_mul_add, mod4_eight_mul_add, div2_eight_mul_add, mod2_eight_mul_add, div8_eight_mul_add,
+    mod8_eight_mul_add, div4_eight_mul, mod4_eight_mul, div2_eight_mul, mod2_eight_mul, div8_eight_mul, mod8_eight_mul,
+    Nat.reduceDiv, Nat.reduceMod, Nat.reduceMul, Nat.mul_one, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:676:23: This simp argument is unused:
+  Nat.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [flatInverseFrom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:692:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:692:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:707:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:738:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:738:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveAVX2FFTFull.lean:745:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [266/304] Replayed FixedPoint.NTRUSolveNTTSchedule
+warning: FixedPoint/NTRUSolveNTTSchedule.lean:301:21: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: FixedPoint/NTRUSolveNTTSchedule.lean:304:21: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: FixedPoint/NTRUSolveNTTSchedule.lean:304:31: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: FixedPoint/NTRUSolveNTTSchedule.lean:304:21: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hieq, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveNTTSchedule.lean:304:31: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hieq, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveNTTSchedule.lean:324:15: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveNTTSchedule.lean:339:15: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [268/304] Replayed FixedPoint.NTRUSolveNTTConcrete
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:101:7: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:334:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:336:19: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:339:29: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:345:30: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:517:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:517:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:517:36: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:531:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:531:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:531:36: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:584:21: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:587:21: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:587:31: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:587:21: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hjeq, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/NTRUSolveNTTConcrete.lean:587:31: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hjeq, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [270/304] Replayed FixedPoint.RatSqrt2Field
+warning: FixedPoint/RatSqrt2Field.lean:128:6: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [274/304] Replayed FixedPoint.RatSqrt2Closure
+warning: FixedPoint/RatSqrt2Closure.lean:53:5: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/RatSqrt2Closure.lean:118:38: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hC0, hD] at hcu
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: FixedPoint/RatSqrt2Closure.lean:120:38: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hC0, hD] at hcu
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: FixedPoint/RatSqrt2Closure.lean:214:44: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hB0', hA] at hAu
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: FixedPoint/RatSqrt2Closure.lean:218:44: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hB0', hA] at hAu
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: FixedPoint/RatSqrt2Closure.lean:178:5: Variable name `hA0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/RatSqrt2Closure.lean:864:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FixedPoint/RatSqrt2Closure.lean:875:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [282/304] Replayed FixedPoint.QuadOrderedGeneric
+warning: FixedPoint/QuadOrderedGeneric.lean:132:32: Variable name `hD0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/QuadOrderedGeneric.lean:308:5: Variable name `hA0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/QuadOrderedGeneric.lean:1223:20: Variable name `ha_pos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha_pos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [288/304] Replayed FixedPoint.SecondTowerRealModel
+warning: FixedPoint/SecondTowerRealModel.lean:62:5: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/SecondTowerRealModel.lean:62:31: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/SecondTowerRealModel.lean:101:5: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/SecondTowerRealModel.lean:101:39: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/SecondTowerRealModel.lean:130:60: This simp argument is unused:
+  QuadExt.neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [secondTowerRawVal, QuadExt.mul, QuadExt.add, QuadExt.zero, QuadExt.one, secondImagFactor,
+    firstTowerRawVal, q2CRing, q2Add, q2Mul, q2Neg, a2, FirstCRing, quadCRing, cpxCRing, firstRoot, Cpx.mul, Cpx.add,
+    Cpx.neg, Cpx.zero, Cpx.one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SecondTowerRealModel.lean:132:29: This simp argument is unused:
+  q2Neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [secondTowerRawVal, QuadExt.mul, QuadExt.add, QuadExt.neg, QuadExt.zero, QuadExt.one,
+    secondImagFactor, firstTowerRawVal, q2CRing, q2Add, q2Mul, a2, FirstCRing, quadCRing, cpxCRing, firstRoot, Cpx.mul,
+    Cpx.add, Cpx.neg, Cpx.zero, Cpx.one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SecondTowerRealModel.lean:133:35: This simp argument is unused:
+  Cpx.neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [secondTowerRawVal, QuadExt.mul, QuadExt.add, QuadExt.neg, QuadExt.zero, QuadExt.one,
+    secondImagFactor, firstTowerRawVal, q2CRing, q2Add, q2Mul, q2Neg, a2, FirstCRing, quadCRing, cpxCRing, firstRoot,
+    Cpx.mul, Cpx.add, Cpx.zero, Cpx.one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SecondTowerRealModel.lean:136:42: This simp argument is unused:
+  Rat.intCast_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Rat.intCast_add, Rat.intCast_mul, Rat.intCast_neg, Rat.intCast_sub, Rat.intCast_ofNat,
+    Rat.intCast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FixedPoint/SecondTowerRealModel.lean:136:60: This simp argument is unused:
+  Rat.intCast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Rat.intCast_add, Rat.intCast_mul, Rat.intCast_neg, Rat.intCast_sub, Rat.intCast_ofNat,
+    Rat.intCast_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [296/304] Replayed FixedPoint.TowerStepGeneric
+warning: FixedPoint/TowerStepGeneric.lean:176:8: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (304 jobs).

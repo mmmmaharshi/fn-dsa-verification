@@ -1,0 +1,7 @@
+certified component envelopes:
+  FFT butterfly (m=23 inputs): True
+  ldl_recip_512_gamma_hybrid_4: True 56 74
+  ldl_recip_1024_tupleB_6.53: True 57 75
+  samplerz integer output fits signed 32: True
+certificate self-check: PASS
+wrote /home/maharshi/Desktop/fn-dsa-verification/artifacts/range_certificate_components.json

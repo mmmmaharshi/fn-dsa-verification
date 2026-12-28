@@ -1,0 +1,112 @@
+{
+  "components": {
+    "fft_butterfly_m23": {
+      "inputs": "x0,x1 component bound |.| < 2^(23+64) raw; twiddle |re|,|im| <= 1 raw",
+      "outputs": {
+        "y0_re": {
+          "interval": [
+            -309485009821345068724781056,
+            309485009821345068724781056
+          ],
+          "fits_32_64": true,
+          "needed_bits": 90
+        },
+        "y0_im": {
+          "interval": [
+            -309485009821345068724781056,
+            309485009821345068724781056
+          ],
+          "fits_32_64": true,
+          "needed_bits": 90
+        },
+        "y1_re": {
+          "interval": [
+            -618970019642690137449562112,
+            618970019642690137449562112
+          ],
+          "fits_32_64": true,
+          "needed_bits": 91
+        },
+        "y1_im": {
+          "interval": [
+            -618970019642690137449562112,
+            618970019642690137449562112
+          ],
+          "fits_32_64": true,
+          "needed_bits": 91
+        }
+      },
+      "fits_32_64": true
+    },
+    "ldl_recip_512_gamma_hybrid_4": {
+      "D_raw": {
+        "interval": [
+          14168252370113542488064,
+          3627072606749066876944384
+        ],
+        "fits_32_64": true,
+        "needed_bits": 83
+      },
+      "recip_1_over_D_raw": {
+        "interval": [
+          93817357360797,
+          24017243484364297
+        ],
+        "fits_32_64": true,
+        "needed_bits": 56
+      },
+      "sqrt_D_raw": {
+        "interval": [
+          511231968330632956900,
+          8179711493290127310421
+        ],
+        "fits_32_64": true,
+        "needed_bits": 74
+      },
+      "fits_32_64": true
+    },
+    "ldl_recip_1024_tupleB_6.53": {
+      "D_raw": {
+        "interval": [
+          5316305188722955655463,
+          9666352519820392862068612
+        ],
+        "fits_32_64": true,
+        "needed_bits": 84
+      },
+      "recip_1_over_D_raw": {
+        "interval": [
+          35202768182020,
+          64007304855776844
+        ],
+        "fits_32_64": true,
+        "needed_bits": 57
+      },
+      "sqrt_D_raw": {
+        "interval": [
+          313158939253067661194,
+          13353379012796132834261
+        ],
+        "fits_32_64": true,
+        "needed_bits": 75
+      },
+      "fits_32_64": true
+    },
+    "samplerz_integer_output": {
+      "center_interval": [
+        -8388608,
+        8388608
+      ],
+      "base_sampler_z_support": [
+        -18,
+        19
+      ],
+      "output_interval": [
+        -8388626,
+        8388627
+      ],
+      "fits_signed_32": true
+    }
+  },
+  "checker_ok": true
+}

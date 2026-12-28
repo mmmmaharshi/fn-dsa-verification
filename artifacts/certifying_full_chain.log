@@ -1,0 +1,13 @@
+full-chain certificate summary:
+  checker_ok: True
+  component_stages_fit: True
+  recommended_target_orders_fit: True
+  multiply_first_overflows: True
+  tree/512_gamma_hybrid_4: fits=True recip_bits=56 sqrt_bits=74 L10_bits=77
+  tree/1024_tupleB_6.53: fits=True recip_bits=57 sqrt_bits=75 L10_bits=79
+  tree_recursion/512: depth=9 levels_ok=True leaf_std_fits=True
+  tree_recursion/1024_tupleB: depth=10 levels_ok=True leaf_std_fits=True
+  fft/butterfly_at_m23 fits: True
+  sampler fits signed 32: True
+  explicit assumptions listed: 5
+wrote /home/maharshi/Desktop/fn-dsa-verification/artifacts/range_certificate_full.json

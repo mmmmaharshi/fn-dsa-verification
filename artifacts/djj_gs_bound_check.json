@@ -1,0 +1,24 @@
+{
+  "real_falcon512_key": {
+    "n": 512,
+    "validator_gs_avg": 15151.677377891494,
+    "validator_passes_16823": true,
+    "max_q2_over_rt3": 103689.6326874132,
+    "per_root_bound_n_times_16823": 8613376,
+    "per_root_bound_holds": true,
+    "raw_djj_observed_upper_log2": 80.66191212926147,
+    "raw_djj_validator_bound_log2": 87.0381473799815,
+    "below_2_95": true
+  },
+  "small_rt3_nearmiss": {
+    "n": 512,
+    "validator_gs_avg": 9199069.20906754,
+    "validator_passes_16823": false,
+    "max_q2_over_rt3": 2161268638.843867,
+    "per_root_bound_n_times_16823": 8613376,
+    "per_root_bound_holds": false,
+    "raw_djj_observed_upper_log2": 95.00923125975163,
+    "raw_djj_validator_bound_log2": 87.0381473799815,
+    "below_2_95": true
+  }
+}

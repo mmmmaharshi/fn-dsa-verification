@@ -1,0 +1,4 @@
+tested 14145 x values and 241158 (a,x) pairs
+reciprocal contract failures: 0
+sqrt contract failures: 0
+fused mul-reciprocal contract failures: 0

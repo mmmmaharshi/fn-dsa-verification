@@ -1,0 +1,88 @@
+{
+  "key_budgets": {
+    "Falcon-512 [DFLP26a]": {
+      "fhat_ghat": 8,
+      "Fhat_Ghat": 12,
+      "G00_root": 17,
+      "G10_root": 21,
+      "L10_root": 5,
+      "Djj": 18,
+      "G00_root_aligned": 18
+    },
+    "Falcon-1024 same": {
+      "fhat_ghat": 8,
+      "Fhat_Ghat": 12,
+      "G00_root": 17,
+      "G10_root": 21,
+      "L10_root": 5,
+      "Djj": 18,
+      "G00_root_aligned": 18
+    },
+    "Falcon-1024 B": {
+      "fhat_ghat": 8,
+      "Fhat_Ghat": 13,
+      "G00_root": 17,
+      "G10_root": 22,
+      "L10_root": 5,
+      "Djj": 19,
+      "G00_root_aligned": 19
+    },
+    "Falcon-1024 A": {
+      "fhat_ghat": 8,
+      "Fhat_Ghat": 13,
+      "G00_root": 17,
+      "G10_root": 22,
+      "L10_root": 5,
+      "Djj": 19,
+      "G00_root_aligned": 19
+    },
+    "Falcon-1024 C": {
+      "fhat_ghat": 9,
+      "Fhat_Ghat": 13,
+      "G00_root": 19,
+      "G10_root": 23,
+      "L10_root": 5,
+      "Djj": 19,
+      "G00_root_aligned": 19
+    }
+  },
+  "target_orders": {
+    "Falcon-512, gamma_FG=3500": {
+      "multiply_first": {
+        "max_m": 35,
+        "c_hat_m": 23,
+        "product_m": 35
+      },
+      "scale_first": {
+        "max_m": 23,
+        "c_hat_m": 23,
+        "product_m": 21
+      },
+      "coefficient_domain": {
+        "max_m": 21
+      }
+    },
+    "Falcon-1024, gamma_FG=7365 (tuple B)": {
+      "multiply_first": {
+        "max_m": 37,
+        "c_hat_m": 24,
+        "product_m": 37
+      },
+      "scale_first": {
+        "max_m": 24,
+        "c_hat_m": 24,
+        "product_m": 23
+      },
+      "coefficient_domain": {
+        "max_m": 23
+      }
+    }
+  },
+  "paper_target_hat_z_hat_m": {
+    "512 [DFLP26a]": "split 18 / non-split 21",
+    "1024 same": "split 19 / non-split 22",
+    "1024 A": "split 20 / non-split 23",
+    "1024 B": "split 20 / non-split 23",
+    "1024 C": "split 20 / non-split 23"
+  }
+}

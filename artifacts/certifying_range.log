@@ -1,0 +1,8 @@
+n= 512 multiply_first       fits_32_64=False max_needed_bits=101
+n= 512 scale_first          fits_32_64=True  max_needed_bits=87
+n= 512 coefficient_domain   fits_32_64=True  max_needed_bits=87
+n=1024 multiply_first       fits_32_64=False max_needed_bits=103
+n=1024 scale_first          fits_32_64=True  max_needed_bits=89
+n=1024 coefficient_domain   fits_32_64=True  max_needed_bits=89
+certificate self-check: PASS
+wrote /home/maharshi/Desktop/fn-dsa-verification/artifacts/range_certificate_target.json

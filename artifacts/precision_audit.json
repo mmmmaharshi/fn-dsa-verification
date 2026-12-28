@@ -1,0 +1,107 @@
+{
+  "table4_reproduction": [
+    {
+      "n": 512,
+      "Qs_log2": 64,
+      "loss_bits": 0.9,
+      "delta_c_log2": -42.5,
+      "delta_t_bits": 56.7,
+      "delta_zeta_bits": 92.2,
+      "delta_ell_bits": 73.5,
+      "paper": {
+        "delta_t_bits": 56.7,
+        "delta_zeta_bits": 92.2,
+        "delta_ell_bits": 73.5
+      },
+      "max_abs_diff_bits": 0.0
+    },
+    {
+      "n": 512,
+      "Qs_log2": 58,
+      "loss_bits": 0.86,
+      "delta_c_log2": -41.0,
+      "delta_t_bits": 55.2,
+      "delta_zeta_bits": 90.7,
+      "delta_ell_bits": 72.0,
+      "paper": {
+        "delta_t_bits": 55.2,
+        "delta_zeta_bits": 90.7,
+        "delta_ell_bits": 72.0
+      },
+      "max_abs_diff_bits": 0.0
+    },
+    {
+      "n": 1024,
+      "Qs_log2": 64,
+      "loss_bits": 0.99,
+      "delta_c_log2": -43.9,
+      "delta_t_bits": 59.1,
+      "delta_zeta_bits": 97.6,
+      "delta_ell_bits": 77.9,
+      "paper": {
+        "delta_t_bits": 59.1,
+        "delta_zeta_bits": 97.6,
+        "delta_ell_bits": 77.9
+      },
+      "max_abs_diff_bits": 0.0
+    },
+    {
+      "n": 1024,
+      "Qs_log2": 58,
+      "loss_bits": 0.92,
+      "delta_c_log2": -42.0,
+      "delta_t_bits": 57.2,
+      "delta_zeta_bits": 95.7,
+      "delta_ell_bits": 76.0,
+      "paper": {
+        "delta_t_bits": 57.3,
+        "delta_zeta_bits": 95.7,
+        "delta_ell_bits": 76.1
+      },
+      "max_abs_diff_bits": 0.1
+    }
+  ],
+  "format_predictions": [
+    {
+      "n": 512,
+      "fractional_bits": 53,
+      "delta_c_log2": -4.891
+    },
+    {
+      "n": 512,
+      "fractional_bits": 64,
+      "delta_c_log2": -15.891
+    },
+    {
+      "n": 512,
+      "fractional_bits": 93,
+      "delta_c_log2": -44.891
+    },
+    {
+      "n": 512,
+      "fractional_bits": 98,
+      "delta_c_log2": -49.891
+    },
+    {
+      "n": 1024,
+      "fractional_bits": 53,
+      "delta_c_log2": -0.891
+    },
+    {
+      "n": 1024,
+      "fractional_bits": 64,
+      "delta_c_log2": -11.891
+    },
+    {
+      "n": 1024,
+      "fractional_bits": 93,
+      "delta_c_log2": -40.891
+    },
+    {
+      "n": 1024,
+      "fractional_bits": 98,
+      "delta_c_log2": -45.891
+    }
+  ],
+  "check_53_bits": -4.891080243549318
+}

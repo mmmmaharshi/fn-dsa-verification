@@ -1,0 +1,33 @@
+{
+  "A1_outside_domain_x1": {
+    "x_raw": 1,
+    "x_real": "2^-64",
+    "fpr_inv_output_raw": 0,
+    "expected_2^128": 340282366920938463463374607431768211456,
+    "old_broad_contract_fails": true,
+    "correction": "contract domain is raw x in [2^64, 2^95), real [1,2^31)"
+  },
+  "A3_large_quotient_1ulp_fails": {
+    "a_raw": 1208925819614629174706176,
+    "x_raw": 18446744073709551616,
+    "quotient_real": 65536.0,
+    "output_raw": 1208925819614629174681332,
+    "expected_exact_raw": 1208925819614629174706176,
+    "raw_error_ulp": 24844,
+    "old_1ulp_contract_fails": true,
+    "new_relative_contract_holds": true,
+    "correction": "use relative 2^-63 margin plus 1 ULP outside |a|<x"
+  },
+  "A2_boundary_sample_x1": {
+    "x_raw": 18446744073709551616,
+    "sqrt_raw": 18446744073709551616,
+    "expected_sqrt_raw": 18446744073709551616,
+    "holds": true
+  },
+  "stress_log": [
+    "tested 14145 x values and 241158 (a,x) pairs",
+    "reciprocal contract failures: 0",
+    "sqrt contract failures: 0",
+    "fused mul-reciprocal contract failures: 0"
+  ]
+}

@@ -1,0 +1,7 @@
+.venv/
+lean/.lake/
+code/
+papers/
+*.o
+*.pyc
+__pycache__/

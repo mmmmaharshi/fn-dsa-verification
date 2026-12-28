@@ -1,0 +1,34 @@
+{
+  "garg_delta_c_required_512": -42.5,
+  "garg_coarse_64_64_prediction_512": -15.891,
+  "hwang_W_tail_512_t": -73.16,
+  "hwang_W_tail_512_tfrac": -82.22,
+  "hwang_W_tail_1024_t": -71.19,
+  "hwang_W_tail_1024_tfrac": -79.17,
+  "hwang_Dn_512": -57.95,
+  "hwang_Mn_512": -112.85,
+  "max_leaf_centre_shift_from_W": [
+    {
+      "case": "n=512, t",
+      "W_tail_log2": -73.16,
+      "max_abs_Delta_log2": -35.71566525921757
+    },
+    {
+      "case": "n=512, tfrac",
+      "W_tail_log2": -82.22,
+      "max_abs_Delta_log2": -40.245665259217574
+    },
+    {
+      "case": "n=1024, t",
+      "W_tail_log2": -71.19,
+      "max_abs_Delta_log2": -34.730665259217574
+    },
+    {
+      "case": "n=1024, tfrac",
+      "W_tail_log2": -79.17,
+      "max_abs_Delta_log2": -38.720665259217576
+    }
+  ],
+  "gap_coarse_64_64_vs_required_bits": -26.609,
+  "gap_checked_W_leaf_shift_vs_garg_required_bits": 6.784334740782427
+}

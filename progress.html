@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FN-DSA fixed-point research progress</title>
+<style>
+  :root { color-scheme: dark; --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --ok:#3fb950; --warn:#d29922; --bad:#f85149; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.45; }
+  main { max-width:1200px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:1.55rem; margin:0 0 4px; }
+  h2 { font-size:1.05rem; margin:0 0 14px; color:#c9d1d9; }
+  .sub { color:var(--muted); font-size:.9rem; }
+  .grid { display:grid; gap:14px; }
+  .stats { grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); margin:20px 0; }
+  .two { grid-template-columns:1.15fr .85fr; align-items:start; }
+  @media (max-width:850px) { .two { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .stat .num { font-size:1.55rem; font-weight:700; color:var(--fg); }
+  .stat .lbl { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; }
+  .bar { height:9px; border-radius:999px; background:#21262d; overflow:hidden; margin:7px 0; }
+  .bar span { display:block; height:100%; background:linear-gradient(90deg,var(--accent),#79c0ff); }
+  .bar.small { height:6px; width:90px; margin:0; }
+  table { width:100%; border-collapse:collapse; font-size:.86rem; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:.76rem; text-transform:uppercase; letter-spacing:.03em; }
+  .chip { display:inline-block; border-radius:999px; padding:1px 8px; font-size:.75rem; font-weight:600; border:1px solid var(--line); }
+  .chip.ok, .chip.done { color:var(--ok); border-color:#238636; background:#12261a; }
+  .chip.partial { color:var(--warn); border-color:#9e6a03; background:#2b210f; }
+  .chip.open { color:var(--muted); background:#21262d; }
+  .chip.bad { color:var(--bad); border-color:#da3633; background:#2d1214; }
+  .road { margin-bottom:13px; }
+  .roadhead { display:flex; justify-content:space-between; gap:10px; font-size:.9rem; }
+  .muted { color:var(--muted); }
+  .smalltext { font-size:.78rem; margin-top:2px; }
+  code { color:#79c0ff; font-size:.8rem; }
+  ul { margin:0; padding-left:20px; }
+  li { margin:7px 0; }
+  .overall { display:flex; align-items:center; gap:14px; margin-top:12px; }
+  .ring { font-size:1.4rem; font-weight:700; color:var(--accent); min-width:64px; }
+  footer { margin-top:18px; color:var(--muted); font-size:.78rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Certified fixed-point FN-DSA research progress</h1>
+  <div class="sub">Live snapshot generated 2026-12-28 13:03 from Lean files, build logs, certificates, and experiments.</div>
+
+  <section class="card" style="margin-top:18px">
+    <h2>Overall milestone progress</h2>
+    <div class="overall">
+      <div class="ring">94%</div>
+      <div style="flex:1">
+        <div class="bar"><span style="width:94.0%"></span></div>
+        <div class="muted smalltext">Done = full credit, partial = half credit, open = no credit. Milestones are manual assessment from the workspace state.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid stats">
+    <div class="card stat"><div class="num">304</div><div class="lbl">Lean build jobs (pass)</div></div>
+    <div class="card stat"><div class="num">2629</div><div class="lbl">Lean theorems and lemmas</div></div>
+    <div class="card stat"><div class="num">150</div><div class="lbl">Lean modules</div></div>
+    <div class="card stat"><div class="num">3/3</div><div class="lbl">JSON certificates passing</div></div>
+    <div class="card stat"><div class="num">753,589</div><div class="lbl">Newton bit-level pairs checked</div></div>
+    <div class="card stat"><div class="num">60,000</div><div class="lbl">Gamma-gap keys tested</div></div>
+    <div class="card stat"><div class="num">12</div><div class="lbl">Continuous Safe5 box traces</div></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Workstreams</h2>
+      <div class="road"><div class="roadhead"><span>Literature and exact arithmetic audits</span>
+        <span class="chip done">done</span></div>
+        <div class="bar"><span style="width:100%"></span></div>
+        <div class="muted smalltext">Garg 2026/3113 Table 4, Halmans 2431 Table 1/2, bridge numbers</div></div>
+<div class="road"><div class="roadhead"><span>Certified range and precision certificates</span>
+        <span class="chip done">done</span></div>
+        <div class="bar"><span style="width:100%"></span></div>
+        <div class="muted smalltext">A1-A5 stated explicitly; full-chain checker passes</div></div>
+<div class="road"><div class="roadhead"><span>Lean width-equivalence proof library</span>
+        <span class="chip done">done</span></div>
+        <div class="bar"><span style="width:100%"></span></div>
+        <div class="muted smalltext">Rounding, FFT, sampler, chain, contracts, ideal benchmarks</div></div>
+<div class="road"><div class="roadhead"><span>Continuous Safe5 box traces</span>
+        <span class="chip done">done</span></div>
+        <div class="bar"><span style="width:100%"></span></div>
+        <div class="muted smalltext">Parameterized families proved for F, invSigma, twiddle, sampler, Newton base</div></div>
+<div class="road"><div class="roadhead"><span>Newton reciprocal kernel proof</span>
+        <span class="chip done">done</span></div>
+        <div class="bar"><span style="width:100%"></span></div>
+        <div class="muted smalltext">Compiled A1 wrapper and tightened residual chain proved</div></div>
+<div class="road"><div class="roadhead"><span>Newton sqrt and fused kernel proofs</span>
+        <span class="chip done">done</span></div>
+        <div class="bar"><span style="width:100%"></span></div>
+        <div class="muted smalltext">Compiled A2 positive-domain and A3 ties-even/ties-up limb bridges proved</div></div>
+<div class="road"><div class="roadhead"><span>Gamma validation-gap and overflow search</span>
+        <span class="chip partial">partial</span></div>
+        <div class="bar"><span style="width:50%"></span></div>
+        <div class="muted smalltext">60,000 keys; validator target/root bounds and reducedness Djj bound proved</div></div>
+<div class="road"><div class="roadhead"><span>Paper finalization and submission</span>
+        <span class="chip partial">partial</span></div>
+        <div class="bar"><span style="width:50%"></span></div>
+        <div class="muted smalltext">Full draft exists; limitations and open obligations remain</div></div>
+    </div>
+    <div class="card">
+      <h2>Open gaps</h2>
+      <ul><li>Safe5 beyond the proved F and Newton-base parameter ranges (currently sharp negative-branch boundary D &lt;= 948263730712256507)</li>
+<li>Djj safety under validator checks alone without the reducedness condition</li>
+<li>Multi-stage FFT certificate beyond one stage</li>
+<li>Bridge theorem between Garg and Hwang error bounds</li>
+<li>Paper finalization and submission</li></ul>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h2>Lean proof modules</h2>
+    <table>
+      <thead><tr><th>Module</th><th>Theorems</th><th>Defs</th><th>Lines</th><th>Proof volume</th></tr></thead>
+      <tbody><tr><td>SigningVerifierModel</td><td>114</td><td>59</td><td>2320</td>
+        <td><div class="bar small"><span style="width:100.0%"></span></div></td></tr>
+<tr><td>RxSqrtModel</td><td>108</td><td>20</td><td>2611</td>
+        <td><div class="bar small"><span style="width:94.7%"></span></div></td></tr>
+<tr><td>NTRUSolveEndToEnd</td><td>95</td><td>30</td><td>1381</td>
+        <td><div class="bar small"><span style="width:83.3%"></span></div></td></tr>
+<tr><td>ShrRn96Exact</td><td>91</td><td>33</td><td>1529</td>
+        <td><div class="bar small"><span style="width:79.8%"></span></div></td></tr>
+<tr><td>IntervalBridge</td><td>73</td><td>36</td><td>1037</td>
+        <td><div class="bar small"><span style="width:64.0%"></span></div></td></tr>
+<tr><td>FipsRejectionWeights</td><td>65</td><td>36</td><td>788</td>
+        <td><div class="bar small"><span style="width:57.0%"></span></div></td></tr>
+<tr><td>A2CompiledRsqrt</td><td>59</td><td>13</td><td>1946</td>
+        <td><div class="bar small"><span style="width:51.8%"></span></div></td></tr>
+<tr><td>FipsNTTConv</td><td>45</td><td>6</td><td>598</td>
+        <td><div class="bar small"><span style="width:39.5%"></span></div></td></tr>
+<tr><td>OrderedQuadField</td><td>44</td><td>2</td><td>401</td>
+        <td><div class="bar small"><span style="width:38.6%"></span></div></td></tr>
+<tr><td>QuadOrderedGeneric</td><td>42</td><td>8</td><td>1910</td>
+        <td><div class="bar small"><span style="width:36.8%"></span></div></td></tr>
+<tr><td>A2Stage32</td><td>41</td><td>21</td><td>3200</td>
+        <td><div class="bar small"><span style="width:36.0%"></span></div></td></tr>
+<tr><td>TowerRealBridgeStep</td><td>41</td><td>17</td><td>1353</td>
+        <td><div class="bar small"><span style="width:36.0%"></span></div></td></tr>
+<tr><td>RatSqrt2Closure</td><td>41</td><td>2</td><td>1046</td>
+        <td><div class="bar small"><span style="width:36.0%"></span></div></td></tr>
+<tr><td>FipsNTT</td><td>38</td><td>11</td><td>547</td>
+        <td><div class="bar small"><span style="width:33.3%"></span></div></td></tr>
+<tr><td>FinFieldRoot</td><td>37</td><td>11</td><td>466</td>
+        <td><div class="bar small"><span style="width:32.5%"></span></div></td></tr>
+<tr><td>FipsFieldRoot</td><td>37</td><td>11</td><td>465</td>
+        <td><div class="bar small"><span style="width:32.5%"></span></div></td></tr>
+<tr><td>BitStep32Second</td><td>34</td><td>5</td><td>1378</td>
+        <td><div class="bar small"><span style="width:29.8%"></span></div></td></tr>
+<tr><td>CyclotomicParseval</td><td>34</td><td>11</td><td>732</td>
+        <td><div class="bar small"><span style="width:29.8%"></span></div></td></tr>
+<tr><td>NTRUSolveNTTConcrete</td><td>33</td><td>18</td><td>590</td>
+        <td><div class="bar small"><span style="width:28.9%"></span></div></td></tr>
+<tr><td>NTRUFFTRing</td><td>33</td><td>4</td><td>290</td>
+        <td><div class="bar small"><span style="width:28.9%"></span></div></td></tr>
+<tr><td>TowerStepGeneric</td><td>32</td><td>5</td><td>671</td>
+        <td><div class="bar small"><span style="width:28.1%"></span></div></td></tr>
+<tr><td>GeneralTraceExtParam</td><td>31</td><td>3</td><td>747</td>
+        <td><div class="bar small"><span style="width:27.2%"></span></div></td></tr>
+<tr><td>SecondTrace</td><td>30</td><td>16</td><td>402</td>
+        <td><div class="bar small"><span style="width:26.3%"></span></div></td></tr>
+<tr><td>NTRUSolveFxrLimbs</td><td>29</td><td>20</td><td>441</td>
+        <td><div class="bar small"><span style="width:25.4%"></span></div></td></tr>
+<tr><td>A3CompiledMulRecip</td><td>28</td><td>11</td><td>1508</td>
+        <td><div class="bar small"><span style="width:24.6%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2Mul</td><td>28</td><td>13</td><td>373</td>
+        <td><div class="bar small"><span style="width:24.6%"></span></div></td></tr>
+<tr><td>ThirdTowerRealModel</td><td>27</td><td>3</td><td>466</td>
+        <td><div class="bar small"><span style="width:23.7%"></span></div></td></tr>
+<tr><td>ThirdTrace</td><td>27</td><td>17</td><td>345</td>
+        <td><div class="bar small"><span style="width:23.7%"></span></div></td></tr>
+<tr><td>Stage64Prop</td><td>26</td><td>0</td><td>1978</td>
+        <td><div class="bar small"><span style="width:22.8%"></span></div></td></tr>
+<tr><td>CyclotomicConj</td><td>26</td><td>4</td><td>399</td>
+        <td><div class="bar small"><span style="width:22.8%"></span></div></td></tr>
+<tr><td>GammaBoundary</td><td>25</td><td>0</td><td>350</td>
+        <td><div class="bar small"><span style="width:21.9%"></span></div></td></tr>
+<tr><td>NTRUSolveTwiddleGen</td><td>25</td><td>16</td><td>294</td>
+        <td><div class="bar small"><span style="width:21.9%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2Half</td><td>24</td><td>4</td><td>352</td>
+        <td><div class="bar small"><span style="width:21.1%"></span></div></td></tr>
+<tr><td>CyclotomicTower</td><td>24</td><td>14</td><td>265</td>
+        <td><div class="bar small"><span style="width:21.1%"></span></div></td></tr>
+<tr><td>ValidatorOrthDecomp</td><td>22</td><td>3</td><td>644</td>
+        <td><div class="bar small"><span style="width:19.3%"></span></div></td></tr>
+<tr><td>NTRUSolveFxrMulDiv</td><td>22</td><td>13</td><td>597</td>
+        <td><div class="bar small"><span style="width:19.3%"></span></div></td></tr>
+<tr><td>A2RsqrtModel</td><td>21</td><td>15</td><td>854</td>
+        <td><div class="bar small"><span style="width:18.4%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2FFT</td><td>21</td><td>27</td><td>356</td>
+        <td><div class="bar small"><span style="width:18.4%"></span></div></td></tr>
+<tr><td>RecipSchedule</td><td>20</td><td>17</td><td>393</td>
+        <td><div class="bar small"><span style="width:17.5%"></span></div></td></tr>
+<tr><td>GeneralTraceExtParamExact</td><td>20</td><td>2</td><td>382</td>
+        <td><div class="bar small"><span style="width:17.5%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2Div</td><td>19</td><td>12</td><td>590</td>
+        <td><div class="bar small"><span style="width:16.7%"></span></div></td></tr>
+<tr><td>SeedBound</td><td>19</td><td>7</td><td>458</td>
+        <td><div class="bar small"><span style="width:16.7%"></span></div></td></tr>
+<tr><td>NTRUSolveWordStage</td><td>19</td><td>4</td><td>361</td>
+        <td><div class="bar small"><span style="width:16.7%"></span></div></td></tr>
+<tr><td>ValidatorGSRootLink</td><td>19</td><td>10</td><td>325</td>
+        <td><div class="bar small"><span style="width:16.7%"></span></div></td></tr>
+<tr><td>NewtonRecip</td><td>18</td><td>6</td><td>523</td>
+        <td><div class="bar small"><span style="width:15.8%"></span></div></td></tr>
+<tr><td>LimbOps</td><td>18</td><td>11</td><td>486</td>
+        <td><div class="bar small"><span style="width:15.8%"></span></div></td></tr>
+<tr><td>NTRUSolveCompiled</td><td>18</td><td>4</td><td>332</td>
+        <td><div class="bar small"><span style="width:15.8%"></span></div></td></tr>
+<tr><td>ValidatorRootBound</td><td>18</td><td>0</td><td>260</td>
+        <td><div class="bar small"><span style="width:15.8%"></span></div></td></tr>
+<tr><td>A2CompiledSqrt</td><td>17</td><td>4</td><td>632</td>
+        <td><div class="bar small"><span style="width:14.9%"></span></div></td></tr>
+<tr><td>FipsHashToPoint</td><td>17</td><td>12</td><td>226</td>
+        <td><div class="bar small"><span style="width:14.9%"></span></div></td></tr>
+<tr><td>ValidatorDjjGS</td><td>17</td><td>1</td><td>215</td>
+        <td><div class="bar small"><span style="width:14.9%"></span></div></td></tr>
+<tr><td>TraceCheck</td><td>17</td><td>8</td><td>130</td>
+        <td><div class="bar small"><span style="width:14.9%"></span></div></td></tr>
+<tr><td>NTRUSolveNTTSchedule</td><td>16</td><td>10</td><td>347</td>
+        <td><div class="bar small"><span style="width:14.0%"></span></div></td></tr>
+<tr><td>FFTCauchy</td><td>16</td><td>5</td><td>290</td>
+        <td><div class="bar small"><span style="width:14.0%"></span></div></td></tr>
+<tr><td>NTRUFFTIdentity</td><td>16</td><td>16</td><td>212</td>
+        <td><div class="bar small"><span style="width:14.0%"></span></div></td></tr>
+<tr><td>RatSqrt2TowerSecond</td><td>16</td><td>9</td><td>205</td>
+        <td><div class="bar small"><span style="width:14.0%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2FFTFull</td><td>15</td><td>20</td><td>746</td>
+        <td><div class="bar small"><span style="width:13.2%"></span></div></td></tr>
+<tr><td>GeneralTraceExt</td><td>15</td><td>2</td><td>584</td>
+        <td><div class="bar small"><span style="width:13.2%"></span></div></td></tr>
+<tr><td>GeneralTraceExtParamScale120</td><td>15</td><td>1</td><td>444</td>
+        <td><div class="bar small"><span style="width:13.2%"></span></div></td></tr>
+<tr><td>GeneralTraceExtParamScale12</td><td>15</td><td>1</td><td>441</td>
+        <td><div class="bar small"><span style="width:13.2%"></span></div></td></tr>
+<tr><td>ThirdTowerField</td><td>15</td><td>10</td><td>190</td>
+        <td><div class="bar small"><span style="width:13.2%"></span></div></td></tr>
+<tr><td>CorrectionScan</td><td>14</td><td>4</td><td>509</td>
+        <td><div class="bar small"><span style="width:12.3%"></span></div></td></tr>
+<tr><td>GeneralTraceExtParamWider</td><td>14</td><td>1</td><td>406</td>
+        <td><div class="bar small"><span style="width:12.3%"></span></div></td></tr>
+<tr><td>GeneralTraceTwiddle</td><td>14</td><td>10</td><td>341</td>
+        <td><div class="bar small"><span style="width:12.3%"></span></div></td></tr>
+<tr><td>NTRUSolveRevNTT</td><td>14</td><td>9</td><td>321</td>
+        <td><div class="bar small"><span style="width:12.3%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2NTT</td><td>14</td><td>9</td><td>266</td>
+        <td><div class="bar small"><span style="width:12.3%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2Reg</td><td>14</td><td>11</td><td>166</td>
+        <td><div class="bar small"><span style="width:12.3%"></span></div></td></tr>
+<tr><td>GeneralTraceExtParamWide</td><td>13</td><td>1</td><td>400</td>
+        <td><div class="bar small"><span style="width:11.4%"></span></div></td></tr>
+<tr><td>GeneralTraceExtParamScale4</td><td>13</td><td>1</td><td>397</td>
+        <td><div class="bar small"><span style="width:11.4%"></span></div></td></tr>
+<tr><td>NTRUSolveTower</td><td>13</td><td>21</td><td>324</td>
+        <td><div class="bar small"><span style="width:11.4%"></span></div></td></tr>
+<tr><td>GeneralTrace</td><td>13</td><td>16</td><td>311</td>
+        <td><div class="bar small"><span style="width:11.4%"></span></div></td></tr>
+<tr><td>TowerRealBridge</td><td>13</td><td>1</td><td>294</td>
+        <td><div class="bar small"><span style="width:11.4%"></span></div></td></tr>
+<tr><td>SecondTowerRealModel</td><td>13</td><td>4</td><td>187</td>
+        <td><div class="bar small"><span style="width:11.4%"></span></div></td></tr>
+<tr><td>SqrtNewtonExec</td><td>13</td><td>4</td><td>147</td>
+        <td><div class="bar small"><span style="width:11.4%"></span></div></td></tr>
+<tr><td>GeneralTraceExtWide</td><td>12</td><td>2</td><td>490</td>
+        <td><div class="bar small"><span style="width:10.5%"></span></div></td></tr>
+<tr><td>ShrRn96</td><td>12</td><td>3</td><td>389</td>
+        <td><div class="bar small"><span style="width:10.5%"></span></div></td></tr>
+<tr><td>GeneralTraceArbitrary</td><td>12</td><td>12</td><td>280</td>
+        <td><div class="bar small"><span style="width:10.5%"></span></div></td></tr>
+<tr><td>RejectionDistribution</td><td>12</td><td>4</td><td>259</td>
+        <td><div class="bar small"><span style="width:10.5%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2Sqr</td><td>12</td><td>2</td><td>153</td>
+        <td><div class="bar small"><span style="width:10.5%"></span></div></td></tr>
+<tr><td>BitStep32</td><td>11</td><td>4</td><td>619</td>
+        <td><div class="bar small"><span style="width:9.6%"></span></div></td></tr>
+<tr><td>GeneralTraceMax</td><td>11</td><td>0</td><td>341</td>
+        <td><div class="bar small"><span style="width:9.6%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2InvTail</td><td>11</td><td>9</td><td>339</td>
+        <td><div class="bar small"><span style="width:9.6%"></span></div></td></tr>
+<tr><td>GeneralTraceWide</td><td>11</td><td>2</td><td>336</td>
+        <td><div class="bar small"><span style="width:9.6%"></span></div></td></tr>
+<tr><td>GeneralTraceNewton</td><td>11</td><td>0</td><td>287</td>
+        <td><div class="bar small"><span style="width:9.6%"></span></div></td></tr>
+<tr><td>NTRUSolveFxrMulBounds</td><td>11</td><td>0</td><td>181</td>
+        <td><div class="bar small"><span style="width:9.6%"></span></div></td></tr>
+<tr><td>Target</td><td>11</td><td>2</td><td>112</td>
+        <td><div class="bar small"><span style="width:9.6%"></span></div></td></tr>
+<tr><td>CorrectionLoop</td><td>10</td><td>2</td><td>304</td>
+        <td><div class="bar small"><span style="width:8.8%"></span></div></td></tr>
+<tr><td>NTRUSolveWordArith</td><td>10</td><td>6</td><td>196</td>
+        <td><div class="bar small"><span style="width:8.8%"></span></div></td></tr>
+<tr><td>RatSqrt2Order</td><td>10</td><td>1</td><td>166</td>
+        <td><div class="bar small"><span style="width:8.8%"></span></div></td></tr>
+<tr><td>OrderedQuadQ2</td><td>10</td><td>4</td><td>148</td>
+        <td><div class="bar small"><span style="width:8.8%"></span></div></td></tr>
+<tr><td>A2SqrtContract</td><td>9</td><td>2</td><td>741</td>
+        <td><div class="bar small"><span style="width:7.9%"></span></div></td></tr>
+<tr><td>GeneralTraceMax2</td><td>9</td><td>0</td><td>301</td>
+        <td><div class="bar small"><span style="width:7.9%"></span></div></td></tr>
+<tr><td>GeneralTraceParams</td><td>9</td><td>4</td><td>232</td>
+        <td><div class="bar small"><span style="width:7.9%"></span></div></td></tr>
+<tr><td>Chain</td><td>9</td><td>20</td><td>212</td>
+        <td><div class="bar small"><span style="width:7.9%"></span></div></td></tr>
+<tr><td>NTRUSolveNTTArray</td><td>9</td><td>4</td><td>207</td>
+        <td><div class="bar small"><span style="width:7.9%"></span></div></td></tr>
+<tr><td>ValidatorDjjReduced</td><td>9</td><td>2</td><td>163</td>
+        <td><div class="bar small"><span style="width:7.9%"></span></div></td></tr>
+<tr><td>ValidatorReduceVec</td><td>9</td><td>4</td><td>153</td>
+        <td><div class="bar small"><span style="width:7.9%"></span></div></td></tr>
+<tr><td>A3CompiledFinal</td><td>8</td><td>1</td><td>433</td>
+        <td><div class="bar small"><span style="width:7.0%"></span></div></td></tr>
+<tr><td>A3CompiledEntry</td><td>8</td><td>3</td><td>335</td>
+        <td><div class="bar small"><span style="width:7.0%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2FFT4</td><td>8</td><td>20</td><td>298</td>
+        <td><div class="bar small"><span style="width:7.0%"></span></div></td></tr>
+<tr><td>GeneralTraceFrontier</td><td>8</td><td>0</td><td>287</td>
+        <td><div class="bar small"><span style="width:7.0%"></span></div></td></tr>
+<tr><td>NTRUSolveFXR</td><td>8</td><td>4</td><td>253</td>
+        <td><div class="bar small"><span style="width:7.0%"></span></div></td></tr>
+<tr><td>OrderedTowerInduction</td><td>8</td><td>4</td><td>238</td>
+        <td><div class="bar small"><span style="width:7.0%"></span></div></td></tr>
+<tr><td>GeneralTraceExtParamAll</td><td>8</td><td>2</td><td>229</td>
+        <td><div class="bar small"><span style="width:7.0%"></span></div></td></tr>
+<tr><td>ValidatorReduceAgreement</td><td>8</td><td>3</td><td>195</td>
+        <td><div class="bar small"><span style="width:7.0%"></span></div></td></tr>
+<tr><td>Basic</td><td>8</td><td>4</td><td>159</td>
+        <td><div class="bar small"><span style="width:7.0%"></span></div></td></tr>
+<tr><td>A2ErrorBound</td><td>7</td><td>2</td><td>667</td>
+        <td><div class="bar small"><span style="width:6.1%"></span></div></td></tr>
+<tr><td>A3CompiledTiesUp</td><td>7</td><td>5</td><td>382</td>
+        <td><div class="bar small"><span style="width:6.1%"></span></div></td></tr>
+<tr><td>NTRUSolveFFTLimbs</td><td>7</td><td>22</td><td>233</td>
+        <td><div class="bar small"><span style="width:6.1%"></span></div></td></tr>
+<tr><td>NTRUSolveFxrWrap</td><td>7</td><td>1</td><td>150</td>
+        <td><div class="bar small"><span style="width:6.1%"></span></div></td></tr>
+<tr><td>NTRUSolveWordG</td><td>7</td><td>6</td><td>130</td>
+        <td><div class="bar small"><span style="width:6.1%"></span></div></td></tr>
+<tr><td>NTRUSolveFxrBounds</td><td>7</td><td>0</td><td>123</td>
+        <td><div class="bar small"><span style="width:6.1%"></span></div></td></tr>
+<tr><td>A3MulRecip</td><td>6</td><td>2</td><td>504</td>
+        <td><div class="bar small"><span style="width:5.3%"></span></div></td></tr>
+<tr><td>FprInvModel</td><td>6</td><td>3</td><td>305</td>
+        <td><div class="bar small"><span style="width:5.3%"></span></div></td></tr>
+<tr><td>NTRUSolveWordDiv</td><td>6</td><td>5</td><td>208</td>
+        <td><div class="bar small"><span style="width:5.3%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2Tail</td><td>6</td><td>9</td><td>201</td>
+        <td><div class="bar small"><span style="width:5.3%"></span></div></td></tr>
+<tr><td>FFTBound</td><td>6</td><td>1</td><td>112</td>
+        <td><div class="bar small"><span style="width:5.3%"></span></div></td></tr>
+<tr><td>ThirdTowerCoords</td><td>6</td><td>2</td><td>111</td>
+        <td><div class="bar small"><span style="width:5.3%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2HalfFixed</td><td>6</td><td>2</td><td>55</td>
+        <td><div class="bar small"><span style="width:5.3%"></span></div></td></tr>
+<tr><td>A1Bounds</td><td>5</td><td>0</td><td>199</td>
+        <td><div class="bar small"><span style="width:4.4%"></span></div></td></tr>
+<tr><td>Contracts</td><td>5</td><td>5</td><td>162</td>
+        <td><div class="bar small"><span style="width:4.4%"></span></div></td></tr>
+<tr><td>DoubleC</td><td>5</td><td>2</td><td>155</td>
+        <td><div class="bar small"><span style="width:4.4%"></span></div></td></tr>
+<tr><td>ValidatorNTRUVec</td><td>5</td><td>3</td><td>90</td>
+        <td><div class="bar small"><span style="width:4.4%"></span></div></td></tr>
+<tr><td>NTRUSolvePipeline</td><td>5</td><td>1</td><td>89</td>
+        <td><div class="bar small"><span style="width:4.4%"></span></div></td></tr>
+<tr><td>A1Bridge</td><td>4</td><td>0</td><td>201</td>
+        <td><div class="bar small"><span style="width:3.5%"></span></div></td></tr>
+<tr><td>RatSqrt2Field</td><td>4</td><td>9</td><td>191</td>
+        <td><div class="bar small"><span style="width:3.5%"></span></div></td></tr>
+<tr><td>CorrectionClosed</td><td>4</td><td>0</td><td>188</td>
+        <td><div class="bar small"><span style="width:3.5%"></span></div></td></tr>
+<tr><td>NTRUSolveRecursion</td><td>4</td><td>6</td><td>147</td>
+        <td><div class="bar small"><span style="width:3.5%"></span></div></td></tr>
+<tr><td>SqrtCore</td><td>4</td><td>0</td><td>121</td>
+        <td><div class="bar small"><span style="width:3.5%"></span></div></td></tr>
+<tr><td>RatSqrt2Tower</td><td>4</td><td>4</td><td>103</td>
+        <td><div class="bar small"><span style="width:3.5%"></span></div></td></tr>
+<tr><td>NTRUSolveNTT</td><td>4</td><td>3</td><td>82</td>
+        <td><div class="bar small"><span style="width:3.5%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2FxcMul</td><td>4</td><td>1</td><td>49</td>
+        <td><div class="bar small"><span style="width:3.5%"></span></div></td></tr>
+<tr><td>NTRUSolveFFTTable</td><td>3</td><td>10</td><td>1075</td>
+        <td><div class="bar small"><span style="width:2.6%"></span></div></td></tr>
+<tr><td>A3CompiledRange</td><td>3</td><td>0</td><td>706</td>
+        <td><div class="bar small"><span style="width:2.6%"></span></div></td></tr>
+<tr><td>NTRUSolveCombined</td><td>3</td><td>8</td><td>210</td>
+        <td><div class="bar small"><span style="width:2.6%"></span></div></td></tr>
+<tr><td>Sampler</td><td>3</td><td>2</td><td>55</td>
+        <td><div class="bar small"><span style="width:2.6%"></span></div></td></tr>
+<tr><td>Ops</td><td>3</td><td>3</td><td>48</td>
+        <td><div class="bar small"><span style="width:2.6%"></span></div></td></tr>
+<tr><td>FFT</td><td>2</td><td>5</td><td>85</td>
+        <td><div class="bar small"><span style="width:1.8%"></span></div></td></tr>
+<tr><td>MulShift</td><td>2</td><td>0</td><td>83</td>
+        <td><div class="bar small"><span style="width:1.8%"></span></div></td></tr>
+<tr><td>A2Bridge</td><td>2</td><td>2</td><td>61</td>
+        <td><div class="bar small"><span style="width:1.8%"></span></div></td></tr>
+<tr><td>Trace</td><td>2</td><td>2</td><td>57</td>
+        <td><div class="bar small"><span style="width:1.8%"></span></div></td></tr>
+<tr><td>NTRUSolveModular</td><td>2</td><td>0</td><td>40</td>
+        <td><div class="bar small"><span style="width:1.8%"></span></div></td></tr>
+<tr><td>A1CompiledFinal</td><td>1</td><td>1</td><td>252</td>
+        <td><div class="bar small"><span style="width:0.9%"></span></div></td></tr>
+<tr><td>RatOrderedReal</td><td>1</td><td>2</td><td>107</td>
+        <td><div class="bar small"><span style="width:0.9%"></span></div></td></tr>
+<tr><td>InvCorrection</td><td>1</td><td>1</td><td>84</td>
+        <td><div class="bar small"><span style="width:0.9%"></span></div></td></tr>
+<tr><td>NTRUSolveAVX2Pipeline</td><td>1</td><td>0</td><td>66</td>
+        <td><div class="bar small"><span style="width:0.9%"></span></div></td></tr>
+<tr><td>A1Compiled</td><td>1</td><td>1</td><td>64</td>
+        <td><div class="bar small"><span style="width:0.9%"></span></div></td></tr>
+<tr><td>A2Scaling</td><td>1</td><td>3</td><td>52</td>
+        <td><div class="bar small"><span style="width:0.9%"></span></div></td></tr>
+<tr><td>CorrectionFlags</td><td>1</td><td>3</td><td>44</td>
+        <td><div class="bar small"><span style="width:0.9%"></span></div></td></tr>
+<tr><td>Recip</td><td>1</td><td>2</td><td>36</td>
+        <td><div class="bar small"><span style="width:0.9%"></span></div></td></tr></tbody>
+    </table>
+    <div class="muted smalltext" style="margin-top:8px">Total: 2629 theorems and lemmas, 1071 definitions, 65590 lines across 150 modules.</div>
+  </section>
+
+  <section class="grid two" style="margin-top:14px">
+    <div class="card">
+      <h2>Continuous box traces</h2>
+      <table>
+        <thead><tr><th>File</th><th>Parameters</th><th>Theorem</th><th>Status</th></tr></thead>
+        <tbody><tr><td>IntervalBridge.lean</td><td>F = 2^64, b = false</td><td><code>full_chain_step_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>SecondTrace.lean</td><td>F = 3500 * 2^64, b = false</td><td><code>second_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>ThirdTrace.lean</td><td>F = 7365 * 2^64, b = true</td><td><code>third_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>GeneralTrace.lean</td><td>F = f*2^64, 3f &lt;= 2^62, any b</td><td><code>general_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>GeneralTraceArbitrary.lean</td><td>F &gt;= 0, mulQ64 3 F &lt;= 2^62</td><td><code>arbitrary_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>GeneralTraceParams.lean</td><td>+ invSigma &lt;= 2^58, z0 in [0,18]</td><td><code>param_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>GeneralTraceTwiddle.lean</td><td>+ |wr|, |wi| &lt;= 2^64</td><td><code>twiddle_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>GeneralTraceNewton.lean</td><td>+ x in [2^64, 2^67+1]</td><td><code>newton_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>GeneralTraceWide.lean</td><td>mulQ64 3 F &lt;= 2^63, x in [2^64,2^66]</td><td><code>wide_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>GeneralTraceMax.lean</td><td>mulQ64 3 F &lt;= 2^64, x in [2^64,2^65]</td><td><code>max_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>GeneralTraceMax2.lean</td><td>mulQ64 3 F &lt;= 2^65, x = 2^64</td><td><code>max2_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr>
+<tr><td>GeneralTraceFrontier.lean</td><td>Xmax,Ymax with mulQ64 Xmax Ymax &lt;= twoRaw</td><td><code>frontier_trace_safe5_96/128</code></td>
+        <td><span class="chip ok">proved</span></td></tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Gamma validation-gap experiment</h2>
+      <table>
+        <thead><tr><th>Set</th><th>Keys</th><th>All gamma pass</th><th>Gamma fail</th><th>NTRU fail</th><th>Verify fail</th></tr></thead>
+        <tbody><tr><td>Falcon-512</td><td>50,000</td><td>66.01%</td>
+        <td>16,995</td><td>0</td><td>0</td></tr>
+<tr><td>Falcon-1024</td><td>10,000</td><td>71.94%</td>
+        <td>2,806</td><td>0</td><td>0</td></tr></tbody>
+      </table>
+      <div class="muted smalltext" style="margin-top:8px">Sampled keys show no actual 32.64 wrap. This is a conformance and assurance gap, not an observed overflow.</div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h2>Artifact and certificate status</h2>
+    <table>
+      <thead><tr><th>Artifact</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody><tr><td>bridge_numbers.json</td><td><span class="chip open">unknown</span></td><td class="muted"></td></tr>
+<tr><td>djj_gs_bound_check.json</td><td><span class="chip open">unknown</span></td><td class="muted"></td></tr>
+<tr><td>djj_witness_candidate.json</td><td><span class="chip open">unknown</span></td><td class="muted"></td></tr>
+<tr><td>djj_witness_nearmiss.json</td><td><span class="chip open">unknown</span></td><td class="muted"></td></tr>
+<tr><td>newton_counterexamples.json</td><td><span class="chip open">unknown</span></td><td class="muted"></td></tr>
+<tr><td>precision_audit.json</td><td><span class="chip open">unknown</span></td><td class="muted"></td></tr>
+<tr><td>range_audit.json</td><td><span class="chip open">unknown</span></td><td class="muted"></td></tr>
+<tr><td>range_certificate_components.json</td><td><span class="chip ok">pass</span></td><td class="muted"></td></tr>
+<tr><td>range_certificate_full.json</td><td><span class="chip ok">pass</span></td><td class="muted">explicit_assumptions: [{&#x27;id&#x27;: &#x27;A1-newton-recip&#x27;, &#x27;statement&#x27;: &#x27;For raw Q64 x in [2^64, 2^95) (real [1, 2^31)), the Falcon-FxP-M4 Newton reciprocal kernel returns an unrounded mantissa whose rounded reciprocal lies within 1 raw Q64 ULP of 2^128/x_raw.&#x27;, &#x27;source&#x27;: &#x27;fpr/fxp32.64/ops_c.c fxp_recip_fast / fndsa_fxp96_recip_x&#x27;, &#x27;status&#x27;: &#x27;range contract; sampled bit-level check passed on 14,145 domain inputs; domain refined to [2^64,2^95) after counterexample at raw x=1; universal proof not formalized&#x27;}, {&#x27;id&#x27;: &#x27;A2-newton-rsqrt-sqrt&#x27;, &#x27;statement&#x27;: &#x27;For raw Q64 x in [2^64, 2^95) (real [1, 2^31)), the Newton rsqrt/sqrt kernel returns raw values within 2 raw Q64 ULPs of sqrt(x_raw)*2^32.&#x27;, &#x27;source&#x27;: &#x27;fpr/fxp32.64/ops_c.c fxp_rsqrt_fast / fpr_sqrt&#x27;, &#x27;status&#x27;: &#x27;range contract; sampled bit-level check passed on 14,145 domain inputs; domain [2^64,2^95); universal proof not formalized&#x27;}, {&#x27;id&#x27;: &#x27;A3-fused-mul-recip&#x27;, &#x27;statement&#x27;: &quot;The fused a*(1/x) multiplication has relative error at most 2^-63 (conservative vs the paper&#x27;s 2^-65.3) plus one rounding ULP; for quotient magnitude below 1 this is within 1 raw Q64 ULP.&quot;, &#x27;source&#x27;: &#x27;fpr/fxp32.64/ops_c.c fndsa_fxp96_mul_recip&#x27;, &#x27;status&#x27;: &#x27;range contract; sampled bit-level check passed on 241,158 (a,x) pairs (0 failures), including arbitrary signed 96-bit numerators&#x27;}, {&#x27;id&#x27;: &#x27;A4-fft-multistage&#x27;, &#x27;statement&#x27;: &#x27;The multi-stage FFT range bound is taken from the checked-key analysis in ePrint 2026/2431; only one butterfly stage is certified independently here.&#x27;, &#x27;source&#x27;: &#x27;ePrint 2026/2431 Section 3.1 and Table 1&#x27;, &#x27;status&#x27;: &#x27;external theorem assumption; single-stage certificate is independent&#x27;}, {&#x27;id&#x27;: &#x27;A5-gamma-invariant&#x27;, &#x27;statement&#x27;: &#x27;The tree recursive contract relies on the checked-key diagonal invariant q/gamma_hybrid^2 &lt;= D_jj &lt;= q*gamma_hybrid^2 from ePrint 2026/1531 Eq. (2).&#x27;, &#x27;source&#x27;: &#x27;ePrint 2026/1531 Lemma 8 / Eq. (2)&#x27;, &#x27;status&#x27;: &#x27;external theorem assumption; recursion certificate is independent given it&#x27;}]</td></tr>
+<tr><td>range_certificate_target.json</td><td><span class="chip ok">pass</span></td><td class="muted"></td></tr></tbody>
+    </table>
+  </section>
+
+  <footer>
+    Generated by <code>src/progress_visualizer.py</code>. Re-run with <code>make visualize</code>.
+    Newton checks: 14,145 x values, 241,158 (a, x) pairs, plus 512,431 boundary pairs.
+  </footer>
+</main>
+<script>
+(function() {
+  const version = "24b73dce7270";
+  async function poll() {
+    try {
+      const r = await fetch("/version", {cache: "no-store"});
+      if (r.ok && (await r.text()).trim() !== version) location.reload();
+    } catch (e) {}
+  }
+  setInterval(poll, 2000);
+})();
+</script>
+</body>
+</html>

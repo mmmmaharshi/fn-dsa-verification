@@ -1,0 +1,145 @@
+{
+  "file": "gamma_gap_512_50000.csv",
+  "keys": 50000,
+  "all_gamma_pass": 33005,
+  "all_gamma_pass_pct": 66.01,
+  "any_gamma_fail": 16995,
+  "ntru_fail": 0,
+  "verify_fail": 0,
+  "fail_by_threshold": {
+    "fg": 6688,
+    "alpha_hybrid": 11299,
+    "FG": 694,
+    "root": 12
+  },
+  "maxima": {
+    "max_fg": 347.3537,
+    "alpha_ratio": 54.455067,
+    "max_FG": 5576.985021,
+    "max_root": 25.496747,
+    "max_absFG": 127.0
+  },
+  "observed_budget_bits": {
+    "fg_norm_m": 9,
+    "Djj_m": 20,
+    "FG_norm_m": 13,
+    "root_m": 5,
+    "note": "all observed gamma violations stay far below the 31-bit signed 32.64 range limit"
+  },
+  "observed_max_raw_32_64": {
+    "fg_norm_raw": {
+      "seed": "gap-9-10862",
+      "log2_raw": 72.44,
+      "margin_bits_to_2_95": 22.56,
+      "fits_96_bit_signed": true
+    },
+    "FG_norm_raw": {
+      "seed": "gap-9-13186",
+      "log2_raw": 76.445,
+      "margin_bits_to_2_95": 18.555,
+      "fits_96_bit_signed": true
+    },
+    "Djj_raw": {
+      "seed": "gap-9-11690",
+      "log2_raw": 83.352,
+      "margin_bits_to_2_95": 11.648,
+      "fits_96_bit_signed": true
+    },
+    "target_scale_first_raw": {
+      "seed": "gap-9-13186",
+      "log2_raw": 85.445,
+      "margin_bits_to_2_95": 9.555,
+      "fits_96_bit_signed": true
+    },
+    "G10_root_raw": {
+      "seed": "gap-9-13186",
+      "log2_raw": 85.62,
+      "margin_bits_to_2_95": 9.38,
+      "fits_96_bit_signed": true
+    }
+  },
+  "any_observed_32_64_overflow": false,
+  "validator_implied_bounds": {
+    "infinity_norm_FG_limit": 127,
+    "observed_max_absFG": 127.0,
+    "all_keys_within_infinity_norm": true,
+    "Fhat_component_bound": 65024,
+    "scale_first_target_bound": 33292288,
+    "scale_first_target_fits_32_64": true,
+    "multiply_first_bound": 409095634944,
+    "multiply_first_overflows_32_64": true
+  }
+}
+{
+  "file": "gamma_gap_1024_10000.csv",
+  "keys": 10000,
+  "all_gamma_pass": 7194,
+  "all_gamma_pass_pct": 71.94,
+  "any_gamma_fail": 2806,
+  "ntru_fail": 0,
+  "verify_fail": 0,
+  "fail_by_threshold": {
+    "fg": 2714,
+    "alpha_hybrid": 98,
+    "FG": 4,
+    "root": 29
+  },
+  "maxima": {
+    "max_fg": 388.034136,
+    "alpha_ratio": 75.102627,
+    "max_FG": 8263.194376,
+    "max_root": 36.314914,
+    "max_absFG": 127.0
+  },
+  "observed_budget_bits": {
+    "fg_norm_m": 9,
+    "Djj_m": 20,
+    "FG_norm_m": 14,
+    "root_m": 6,
+    "note": "all observed gamma violations stay far below the 31-bit signed 32.64 range limit"
+  },
+  "observed_max_raw_32_64": {
+    "fg_norm_raw": {
+      "seed": "gap-10-9279",
+      "log2_raw": 72.6,
+      "margin_bits_to_2_95": 22.4,
+      "fits_96_bit_signed": true
+    },
+    "FG_norm_raw": {
+      "seed": "gap-10-9074",
+      "log2_raw": 77.012,
+      "margin_bits_to_2_95": 17.988,
+      "fits_96_bit_signed": true
+    },
+    "Djj_raw": {
+      "seed": "gap-10-752",
+      "log2_raw": 83.816,
+      "margin_bits_to_2_95": 11.184,
+      "fits_96_bit_signed": true
+    },
+    "target_scale_first_raw": {
+      "seed": "gap-10-9074",
+      "log2_raw": 87.012,
+      "margin_bits_to_2_95": 7.988,
+      "fits_96_bit_signed": true
+    },
+    "G10_root_raw": {
+      "seed": "gap-10-3803",
+      "log2_raw": 86.096,
+      "margin_bits_to_2_95": 8.904,
+      "fits_96_bit_signed": true
+    }
+  },
+  "any_observed_32_64_overflow": false,
+  "validator_implied_bounds": {
+    "infinity_norm_FG_limit": 127,
+    "observed_max_absFG": 127.0,
+    "all_keys_within_infinity_norm": true,
+    "Fhat_component_bound": 130048,
+    "scale_first_target_bound": 133169152,
+    "scale_first_target_fits_32_64": true,
+    "multiply_first_bound": 1636382539776,
+    "multiply_first_overflows_32_64": true
+  }
+}
+wrote /home/maharshi/Desktop/fn-dsa-verification/artifacts/gamma_gap_summary.json

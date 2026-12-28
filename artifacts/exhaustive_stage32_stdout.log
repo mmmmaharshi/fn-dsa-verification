@@ -1,0 +1,26 @@
+gcc -O3 -march=native experiments/newton_check/exhaustive_stage32.c -o experiments/newton_check/exhaustive_stage32
+experiments/newton_check/exhaustive_stage32.c: In function ‘main’:
+experiments/newton_check/exhaustive_stage32.c:35:12: warning: format ‘%lu’ expects argument of type ‘long unsigned int’, but argument 3 has type ‘long long unsigned int’ [-Wformat=]
+   35 |     printf("max seed residual=%" PRIu64 " (2^59=%" PRIu64 ", arg d=0x%08x)\n",
+      |            ^~~~~~~~~~~~~~~~~~~~~
+   36 |            seed_res_max, 1ull << 59, arg_seed);
+      |                          ~~~~~~~~~~
+      |                          |
+      |                          long long unsigned int
+In file included from experiments/newton_check/exhaustive_stage32.c:3:
+/usr/include/inttypes.h:110:41: note: format string is defined here
+  110 | # define PRIu64         __PRI64_PREFIX "u"
+experiments/newton_check/exhaustive_stage32.c:37:12: warning: format ‘%lu’ expects argument of type ‘long unsigned int’, but argument 3 has type ‘long long unsigned int’ [-Wformat=]
+   37 |     printf("max stage residual=%" PRIu64 " (2^50=%" PRIu64 ", arg d=0x%08x)\n",
+      |            ^~~~~~~~~~~~~~~~~~~~~~
+   38 |            max_res, 1ull << 50, arg_res);
+      |                     ~~~~~~~~~~
+      |                     |
+      |                     long long unsigned int
+/usr/include/inttypes.h:110:41: note: format string is defined here
+  110 | # define PRIu64         __PRI64_PREFIX "u"
+./experiments/newton_check/exhaustive_stage32 | tee artifacts/exhaustive_stage32.log
+domain=2^31 inputs wrap_count=0
+max 8v=4294915872 < 2^32 (arg d=0x80000000)
+max seed residual=542551300454219526 (2^59=576460752303423488, arg d=0xc0000011)
+max stage residual=110464389148352 (2^50=1125899906842624, arg d=0xfffffc91)

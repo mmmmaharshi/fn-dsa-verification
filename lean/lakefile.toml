@@ -1,0 +1,5 @@
+name = "fndsa-fixedpoint"
+version = "0.1.0"
+defaultTargets = ["FixedPoint"]
+[[lean_lib]]
+name = "FixedPoint"

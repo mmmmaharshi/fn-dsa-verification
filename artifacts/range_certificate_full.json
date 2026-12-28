@@ -1,0 +1,1101 @@
+{
+  "format": "Q64 raw integers, signed 96-bit 32.64 word",
+  "newton_bit_check": {
+    "tool": "experiments/newton_check/check_newton.py + newton_check.c",
+    "x_inputs": 14145,
+    "a_x_pairs": 241158,
+    "reciprocal_contract_failures": 0,
+    "sqrt_contract_failures": 0,
+    "fused_mul_recip_contract_failures": 0,
+    "boundary_sweep_pairs": 512431,
+    "boundary_sweep_failures": 0,
+    "scope": "raw x in [2^64, 2^95), checked diagonal domains for n=512 and n=1024, wider positive domain [4,2^31), dense endpoint neighborhoods (200k each), power-of-two neighborhoods, and 100k random points; inner/root quotient and arbitrary signed 96-bit numerators"
+  },
+  "contracts": {
+    "newton_recip": "envelope round(2^128/x_raw) +/- 1 raw ULP, x>0",
+    "newton_sqrt": "envelope round(sqrt(x_raw)*2^32) +/- 2 raw ULP, x>=0",
+    "mul_recip": "envelope round(a_raw*2^64/x_raw) +/- 1 raw ULP"
+  },
+  "explicit_assumptions": [
+    {
+      "id": "A1-newton-recip",
+      "statement": "For raw Q64 x in [2^64, 2^95) (real [1, 2^31)), the Falcon-FxP-M4 Newton reciprocal kernel returns an unrounded mantissa whose rounded reciprocal lies within 1 raw Q64 ULP of 2^128/x_raw.",
+      "source": "fpr/fxp32.64/ops_c.c fxp_recip_fast / fndsa_fxp96_recip_x",
+      "status": "range contract; sampled bit-level check passed on 14,145 domain inputs; domain refined to [2^64,2^95) after counterexample at raw x=1; universal proof not formalized"
+    },
+    {
+      "id": "A2-newton-rsqrt-sqrt",
+      "statement": "For raw Q64 x in [2^64, 2^95) (real [1, 2^31)), the Newton rsqrt/sqrt kernel returns raw values within 2 raw Q64 ULPs of sqrt(x_raw)*2^32.",
+      "source": "fpr/fxp32.64/ops_c.c fxp_rsqrt_fast / fpr_sqrt",
+      "status": "range contract; sampled bit-level check passed on 14,145 domain inputs; domain [2^64,2^95); universal proof not formalized"
+    },
+    {
+      "id": "A3-fused-mul-recip",
+      "statement": "The fused a*(1/x) multiplication has relative error at most 2^-63 (conservative vs the paper's 2^-65.3) plus one rounding ULP; for quotient magnitude below 1 this is within 1 raw Q64 ULP.",
+      "source": "fpr/fxp32.64/ops_c.c fndsa_fxp96_mul_recip",
+      "status": "range contract; sampled bit-level check passed on 241,158 (a,x) pairs (0 failures), including arbitrary signed 96-bit numerators"
+    },
+    {
+      "id": "A4-fft-multistage",
+      "statement": "The multi-stage FFT range bound is taken from the checked-key analysis in ePrint 2026/2431; only one butterfly stage is certified independently here.",
+      "source": "ePrint 2026/2431 Section 3.1 and Table 1",
+      "status": "external theorem assumption; single-stage certificate is independent"
+    },
+    {
+      "id": "A5-gamma-invariant",
+      "statement": "The tree recursive contract relies on the checked-key diagonal invariant q/gamma_hybrid^2 <= D_jj <= q*gamma_hybrid^2 from ePrint 2026/1531 Eq. (2).",
+      "source": "ePrint 2026/1531 Lemma 8 / Eq. (2)",
+      "status": "external theorem assumption; recursion certificate is independent given it"
+    }
+  ],
+  "target": {
+    "512_multiply_first": {
+      "fits_32_64": false,
+      "max_needed_bits": 101,
+      "nodes": 8
+    },
+    "512_scale_first": {
+      "fits_32_64": true,
+      "max_needed_bits": 87,
+      "nodes": 8
+    },
+    "512_coefficient_domain": {
+      "fits_32_64": true,
+      "max_needed_bits": 87,
+      "nodes": 6
+    },
+    "1024_multiply_first": {
+      "fits_32_64": false,
+      "max_needed_bits": 103,
+      "nodes": 8
+    },
+    "1024_scale_first": {
+      "fits_32_64": true,
+      "max_needed_bits": 89,
+      "nodes": 8
+    },
+    "1024_coefficient_domain": {
+      "fits_32_64": true,
+      "max_needed_bits": 89,
+      "nodes": 6
+    }
+  },
+  "tree": {
+    "512_gamma_hybrid_4": {
+      "D_raw": {
+        "interval": [
+          14168252370113542488064,
+          3627072606749066876944384
+        ],
+        "fits_32_64": true,
+        "needed_bits": 83
+      },
+      "newton_recip_1_over_D_raw": {
+        "interval": [
+          93817357360797,
+          24017243484364297
+        ],
+        "fits_32_64": true,
+        "needed_bits": 56
+      },
+      "newton_sqrt_D_raw": {
+        "interval": [
+          511231968330632956900,
+          8179711493290127310422
+        ],
+        "fits_32_64": true,
+        "needed_bits": 74
+      },
+      "G10_budget_raw": {
+        "interval": [
+          -38685626227668133590597632,
+          38685626227668133590597632
+        ],
+        "fits_32_64": true,
+        "needed_bits": 87
+      },
+      "L10_root_upper_raw": {
+        "interval": [
+          -50367810207721550778476,
+          50367810207721550778476
+        ],
+        "fits_32_64": true,
+        "needed_bits": 77
+      },
+      "fits_32_64": true
+    },
+    "1024_tupleB_6.53": {
+      "D_raw": {
+        "interval": [
+          5316305188722955655463,
+          9666352519820392862068612
+        ],
+        "fits_32_64": true,
+        "needed_bits": 84
+      },
+      "newton_recip_1_over_D_raw": {
+        "interval": [
+          35202768182020,
+          64007304855776844
+        ],
+        "fits_32_64": true,
+        "needed_bits": 57
+      },
+      "newton_sqrt_D_raw": {
+        "interval": [
+          313158939253067661194,
+          13353379012796132834262
+        ],
+        "fits_32_64": true,
+        "needed_bits": 75
+      },
+      "G10_budget_raw": {
+        "interval": [
+          -77371252455336267181195264,
+          77371252455336267181195264
+        ],
+        "fits_32_64": true,
+        "needed_bits": 88
+      },
+      "L10_root_upper_raw": {
+        "interval": [
+          -268466094785804234323723,
+          268466094785804234323723
+        ],
+        "fits_32_64": true,
+        "needed_bits": 79
+      },
+      "fits_32_64": true
+    }
+  },
+  "tree_recursion": {
+    "512": {
+      "n": 512,
+      "depth": 9,
+      "D_min_raw": 14168252370113542488064,
+      "D_max_raw": 3627072606749066876944384,
+      "D_interval": [
+        14168252370113542488064,
+        3627072606749066876944384
+      ],
+      "levels": [
+        {
+          "level": 0,
+          "nodes": 1,
+          "L_bound_real": "24",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 14168252370113542488064,
+              "G10_envelope_raw": [
+                -340038056882725019713537,
+                340038056882725019713537
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -442721857769029238835,
+                  442721857769029238835
+                ],
+                "fits_32_64": true,
+                "needed_bits": 70
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 3627072606749066876944384,
+              "G10_envelope_raw": [
+                -87049742561977605046665217,
+                87049742561977605046665217
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -442721857769029238835,
+                  442721857769029238835
+                ],
+                "fits_32_64": true,
+                "needed_bits": 70
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 70,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 1,
+          "nodes": 2,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 14168252370113542488064,
+              "G10_envelope_raw": [
+                -14168252370113542488065,
+                14168252370113542488065
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 3627072606749066876944384,
+              "G10_envelope_raw": [
+                -3627072606749066876944385,
+                3627072606749066876944385
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 2,
+          "nodes": 4,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 14168252370113542488064,
+              "G10_envelope_raw": [
+                -14168252370113542488065,
+                14168252370113542488065
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 3627072606749066876944384,
+              "G10_envelope_raw": [
+                -3627072606749066876944385,
+                3627072606749066876944385
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 3,
+          "nodes": 8,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 14168252370113542488064,
+              "G10_envelope_raw": [
+                -14168252370113542488065,
+                14168252370113542488065
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 3627072606749066876944384,
+              "G10_envelope_raw": [
+                -3627072606749066876944385,
+                3627072606749066876944385
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 4,
+          "nodes": 16,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 14168252370113542488064,
+              "G10_envelope_raw": [
+                -14168252370113542488065,
+                14168252370113542488065
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 3627072606749066876944384,
+              "G10_envelope_raw": [
+                -3627072606749066876944385,
+                3627072606749066876944385
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 5,
+          "nodes": 32,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 14168252370113542488064,
+              "G10_envelope_raw": [
+                -14168252370113542488065,
+                14168252370113542488065
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 3627072606749066876944384,
+              "G10_envelope_raw": [
+                -3627072606749066876944385,
+                3627072606749066876944385
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 6,
+          "nodes": 64,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 14168252370113542488064,
+              "G10_envelope_raw": [
+                -14168252370113542488065,
+                14168252370113542488065
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 3627072606749066876944384,
+              "G10_envelope_raw": [
+                -3627072606749066876944385,
+                3627072606749066876944385
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 7,
+          "nodes": 128,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 14168252370113542488064,
+              "G10_envelope_raw": [
+                -14168252370113542488065,
+                14168252370113542488065
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 3627072606749066876944384,
+              "G10_envelope_raw": [
+                -3627072606749066876944385,
+                3627072606749066876944385
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 8,
+          "nodes": 256,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 14168252370113542488064,
+              "G10_envelope_raw": [
+                -14168252370113542488065,
+                14168252370113542488065
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 3627072606749066876944384,
+              "G10_envelope_raw": [
+                -3627072606749066876944385,
+                3627072606749066876944385
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        }
+      ],
+      "all_level_contracts_hold": true,
+      "leaf_sqrt_D_raw": {
+        "interval": [
+          511231968330632956900,
+          8179711493290127310422
+        ],
+        "fits_32_64": true,
+        "needed_bits": 74
+      },
+      "leaf_inv_sqrt_D_raw": {
+        "interval": [
+          41600778609376917,
+          665612457750030705
+        ],
+        "fits_32_64": true,
+        "needed_bits": 61
+      },
+      "leaf_std_interval_raw": [
+        0,
+        170396789184007860480
+      ],
+      "leaf_std_fits_32_64": true
+    },
+    "1024_tupleB": {
+      "n": 1024,
+      "depth": 10,
+      "D_min_raw": 5316305188722955655463,
+      "D_max_raw": 9666352519820392862068612,
+      "D_interval": [
+        5316305188722955655463,
+        9666352519820392862068612
+      ],
+      "levels": [
+        {
+          "level": 0,
+          "nodes": 1,
+          "L_bound_real": "32",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 5316305188722955655463,
+              "G10_envelope_raw": [
+                -170121766039134580974817,
+                170121766039134580974817
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -590295810358705651779,
+                  590295810358705651779
+                ],
+                "fits_32_64": true,
+                "needed_bits": 71
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 9666352519820392862068612,
+              "G10_envelope_raw": [
+                -309323280634252571586195585,
+                309323280634252571586195585
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -590295810358705651779,
+                  590295810358705651779
+                ],
+                "fits_32_64": true,
+                "needed_bits": 71
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 71,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 1,
+          "nodes": 2,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 5316305188722955655463,
+              "G10_envelope_raw": [
+                -5316305188722955655464,
+                5316305188722955655464
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 9666352519820392862068612,
+              "G10_envelope_raw": [
+                -9666352519820392862068613,
+                9666352519820392862068613
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 2,
+          "nodes": 4,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 5316305188722955655463,
+              "G10_envelope_raw": [
+                -5316305188722955655464,
+                5316305188722955655464
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 9666352519820392862068612,
+              "G10_envelope_raw": [
+                -9666352519820392862068613,
+                9666352519820392862068613
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 3,
+          "nodes": 8,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 5316305188722955655463,
+              "G10_envelope_raw": [
+                -5316305188722955655464,
+                5316305188722955655464
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 9666352519820392862068612,
+              "G10_envelope_raw": [
+                -9666352519820392862068613,
+                9666352519820392862068613
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 4,
+          "nodes": 16,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 5316305188722955655463,
+              "G10_envelope_raw": [
+                -5316305188722955655464,
+                5316305188722955655464
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 9666352519820392862068612,
+              "G10_envelope_raw": [
+                -9666352519820392862068613,
+                9666352519820392862068613
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 5,
+          "nodes": 32,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 5316305188722955655463,
+              "G10_envelope_raw": [
+                -5316305188722955655464,
+                5316305188722955655464
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 9666352519820392862068612,
+              "G10_envelope_raw": [
+                -9666352519820392862068613,
+                9666352519820392862068613
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 6,
+          "nodes": 64,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 5316305188722955655463,
+              "G10_envelope_raw": [
+                -5316305188722955655464,
+                5316305188722955655464
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 9666352519820392862068612,
+              "G10_envelope_raw": [
+                -9666352519820392862068613,
+                9666352519820392862068613
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 7,
+          "nodes": 128,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 5316305188722955655463,
+              "G10_envelope_raw": [
+                -5316305188722955655464,
+                5316305188722955655464
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 9666352519820392862068612,
+              "G10_envelope_raw": [
+                -9666352519820392862068613,
+                9666352519820392862068613
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 8,
+          "nodes": 256,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 5316305188722955655463,
+              "G10_envelope_raw": [
+                -5316305188722955655464,
+                5316305188722955655464
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 9666352519820392862068612,
+              "G10_envelope_raw": [
+                -9666352519820392862068613,
+                9666352519820392862068613
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        },
+        {
+          "level": 9,
+          "nodes": 512,
+          "L_bound_real": "1",
+          "ratio_endpoint_checks": [
+            {
+              "D_raw_endpoint": 5316305188722955655463,
+              "G10_envelope_raw": [
+                -5316305188722955655464,
+                5316305188722955655464
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            },
+            {
+              "D_raw_endpoint": 9666352519820392862068612,
+              "G10_envelope_raw": [
+                -9666352519820392862068613,
+                9666352519820392862068613
+              ],
+              "ratio_envelope": {
+                "interval": [
+                  -18446744073709551621,
+                  18446744073709551621
+                ],
+                "fits_32_64": true,
+                "needed_bits": 66
+              },
+              "within_L_bound": true
+            }
+          ],
+          "L10_bound_raw_bits": 66,
+          "L10_contract_holds": true,
+          "D_fits_32_64": true
+        }
+      ],
+      "all_level_contracts_hold": true,
+      "leaf_sqrt_D_raw": {
+        "interval": [
+          313158939253067661194,
+          13353379012796132834262
+        ],
+        "fits_32_64": true,
+        "needed_bits": 75
+      },
+      "leaf_inv_sqrt_D_raw": {
+        "interval": [
+          25482865916923073,
+          1086612337276925124
+        ],
+        "fits_32_64": true,
+        "needed_bits": 61
+      },
+      "leaf_std_interval_raw": [
+        0,
+        278172758342892831744
+      ],
+      "leaf_std_fits_32_64": true
+    }
+  },
+  "fft": {
+    "butterfly_at_m23": {
+      "outputs": {
+        "y0_re": {
+          "interval": [
+            -309485009821345068724781056,
+            309485009821345068724781056
+          ],
+          "fits_32_64": true,
+          "needed_bits": 90
+        },
+        "y0_im": {
+          "interval": [
+            -309485009821345068724781056,
+            309485009821345068724781056
+          ],
+          "fits_32_64": true,
+          "needed_bits": 90
+        },
+        "y1_re": {
+          "interval": [
+            -618970019642690137449562112,
+            618970019642690137449562112
+          ],
+          "fits_32_64": true,
+          "needed_bits": 91
+        },
+        "y1_im": {
+          "interval": [
+            -618970019642690137449562112,
+            618970019642690137449562112
+          ],
+          "fits_32_64": true,
+          "needed_bits": 91
+        }
+      },
+      "fits_32_64": true
+    },
+    "multi_stage_fft": {
+      "status": "delegated to target certificate coefficient-domain bound",
+      "reason": "Target certificate assumes |FFT(c/q)| <= n, the bound proved in ePrint 2026/2431 Section 3.1; per-stage box intervals alone would overestimate."
+    }
+  },
+  "sampler": {
+    "center_interval": [
+      -8388608,
+      8388608
+    ],
+    "base_sample_support": [
+      -18,
+      19
+    ],
+    "output_interval": [
+      -8388626,
+      8388627
+    ],
+    "fits_signed_32": true
+  },
+  "component_stages_fit": true,
+  "recommended_target_orders_fit": true,
+  "multiply_first_overflows": true,
+  "checker_ok": true
+}

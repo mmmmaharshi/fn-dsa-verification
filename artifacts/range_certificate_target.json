@@ -1,0 +1,554 @@
+{
+  "format": "32.64 signed 96-bit Q64 intervals",
+  "rounding": "ties-up floor((n + 2^(shift-1))/2^shift)",
+  "assumptions": {
+    "c_hat components": "|c_hat_re/im| <= n(q-1) real bound -> conservative raw interval",
+    "F_hat components": "|F_hat_re/im| < gamma_FG from key check",
+    "coefficient-domain": "FFT of coefficients in [0,1): |component| <= n"
+  },
+  "orders": [
+    {
+      "order": "multiply_first",
+      "fits_32_64": false,
+      "max_needed_bits": 101,
+      "nodes": [
+        {
+          "name": "c_re",
+          "op": "leaf",
+          "interval": [
+            -116056878683004400771792896,
+            116056878683004400771792896
+          ]
+        },
+        {
+          "name": "c_im",
+          "op": "leaf",
+          "interval": [
+            -116056878683004400771792896,
+            116056878683004400771792896
+          ]
+        },
+        {
+          "name": "F_re",
+          "op": "leaf",
+          "interval": [
+            -64563604257983430656000,
+            64563604257983430656000
+          ]
+        },
+        {
+          "name": "F_im",
+          "op": "leaf",
+          "interval": [
+            -64563604257983430656000,
+            64563604257983430656000
+          ]
+        },
+        {
+          "name": "prod_re",
+          "op": "cmul64_re",
+          "inputs": [
+            "c_re",
+            "c_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -812398150781030805402550272000,
+            812398150781030805402550272000
+          ],
+          "fits_32_64": false,
+          "needed_bits": 101
+        },
+        {
+          "name": "prod_im",
+          "op": "cmul64_im",
+          "inputs": [
+            "c_re",
+            "c_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -812398150781030805402550272000,
+            812398150781030805402550272000
+          ],
+          "fits_32_64": false,
+          "needed_bits": 101
+        },
+        {
+          "name": "t_re",
+          "op": "divq64",
+          "inputs": [
+            "prod_re"
+          ],
+          "interval": [
+            -66107750897634535391232000,
+            66107750897634535391232000
+          ],
+          "fits_32_64": true,
+          "needed_bits": 87
+        },
+        {
+          "name": "t_im",
+          "op": "divq64",
+          "inputs": [
+            "prod_im"
+          ],
+          "interval": [
+            -66107750897634535391232000,
+            66107750897634535391232000
+          ],
+          "fits_32_64": true,
+          "needed_bits": 87
+        }
+      ],
+      "n": 512,
+      "gamma_FG": 3500
+    },
+    {
+      "order": "scale_first",
+      "fits_32_64": true,
+      "max_needed_bits": 87,
+      "nodes": [
+        {
+          "name": "c_re",
+          "op": "leaf",
+          "interval": [
+            -116056878683004400771792896,
+            116056878683004400771792896
+          ]
+        },
+        {
+          "name": "c_im",
+          "op": "leaf",
+          "interval": [
+            -116056878683004400771792896,
+            116056878683004400771792896
+          ]
+        },
+        {
+          "name": "F_re",
+          "op": "leaf",
+          "interval": [
+            -64563604257983430656000,
+            64563604257983430656000
+          ]
+        },
+        {
+          "name": "F_im",
+          "op": "leaf",
+          "interval": [
+            -64563604257983430656000,
+            64563604257983430656000
+          ]
+        },
+        {
+          "name": "cq_re",
+          "op": "divq64",
+          "inputs": [
+            "c_re"
+          ],
+          "interval": [
+            -9443964413947790770176,
+            9443964413947790770176
+          ],
+          "fits_32_64": true,
+          "needed_bits": 74
+        },
+        {
+          "name": "cq_im",
+          "op": "divq64",
+          "inputs": [
+            "c_im"
+          ],
+          "interval": [
+            -9443964413947790770176,
+            9443964413947790770176
+          ],
+          "fits_32_64": true,
+          "needed_bits": 74
+        },
+        {
+          "name": "t_re",
+          "op": "cmul64_re",
+          "inputs": [
+            "cq_re",
+            "cq_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -66107750897634535391232000,
+            66107750897634535391232000
+          ],
+          "fits_32_64": true,
+          "needed_bits": 87
+        },
+        {
+          "name": "t_im",
+          "op": "cmul64_im",
+          "inputs": [
+            "cq_re",
+            "cq_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -66107750897634535391232000,
+            66107750897634535391232000
+          ],
+          "fits_32_64": true,
+          "needed_bits": 87
+        }
+      ],
+      "n": 512,
+      "gamma_FG": 3500
+    },
+    {
+      "order": "coefficient_domain",
+      "fits_32_64": true,
+      "max_needed_bits": 87,
+      "nodes": [
+        {
+          "name": "cqhat_re",
+          "op": "leaf",
+          "interval": [
+            -9444732965739290427392,
+            9444732965739290427392
+          ]
+        },
+        {
+          "name": "cqhat_im",
+          "op": "leaf",
+          "interval": [
+            -9444732965739290427392,
+            9444732965739290427392
+          ]
+        },
+        {
+          "name": "F_re",
+          "op": "leaf",
+          "interval": [
+            -64563604257983430656000,
+            64563604257983430656000
+          ]
+        },
+        {
+          "name": "F_im",
+          "op": "leaf",
+          "interval": [
+            -64563604257983430656000,
+            64563604257983430656000
+          ]
+        },
+        {
+          "name": "t_re",
+          "op": "cmul64_re",
+          "inputs": [
+            "cqhat_re",
+            "cqhat_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -66113130760175032991744000,
+            66113130760175032991744000
+          ],
+          "fits_32_64": true,
+          "needed_bits": 87
+        },
+        {
+          "name": "t_im",
+          "op": "cmul64_im",
+          "inputs": [
+            "cqhat_re",
+            "cqhat_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -66113130760175032991744000,
+            66113130760175032991744000
+          ],
+          "fits_32_64": true,
+          "needed_bits": 87
+        }
+      ],
+      "n": 512,
+      "gamma_FG": 3500
+    },
+    {
+      "order": "multiply_first",
+      "fits_32_64": false,
+      "max_needed_bits": 103,
+      "nodes": [
+        {
+          "name": "c_re",
+          "op": "leaf",
+          "interval": [
+            -232113757366008801543585792,
+            232113757366008801543585792
+          ]
+        },
+        {
+          "name": "c_im",
+          "op": "leaf",
+          "interval": [
+            -232113757366008801543585792,
+            232113757366008801543585792
+          ]
+        },
+        {
+          "name": "F_re",
+          "op": "leaf",
+          "interval": [
+            -135860270102870847651840,
+            135860270102870847651840
+          ]
+        },
+        {
+          "name": "F_im",
+          "op": "leaf",
+          "interval": [
+            -135860270102870847651840,
+            135860270102870847651840
+          ]
+        },
+        {
+          "name": "prod_re",
+          "op": "cmul64_re",
+          "inputs": [
+            "c_re",
+            "c_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -3419035646001309646737018716160,
+            3419035646001309646737018716160
+          ],
+          "fits_32_64": false,
+          "needed_bits": 103
+        },
+        {
+          "name": "prod_im",
+          "op": "cmul64_im",
+          "inputs": [
+            "c_re",
+            "c_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -3419035646001309646737018716160,
+            3419035646001309646737018716160
+          ],
+          "fits_32_64": false,
+          "needed_bits": 103
+        },
+        {
+          "name": "t_re",
+          "op": "divq64",
+          "inputs": [
+            "prod_re"
+          ],
+          "interval": [
+            -278219191634901916089384960,
+            278219191634901916089384960
+          ],
+          "fits_32_64": true,
+          "needed_bits": 89
+        },
+        {
+          "name": "t_im",
+          "op": "divq64",
+          "inputs": [
+            "prod_im"
+          ],
+          "interval": [
+            -278219191634901916089384960,
+            278219191634901916089384960
+          ],
+          "fits_32_64": true,
+          "needed_bits": 89
+        }
+      ],
+      "n": 1024,
+      "gamma_FG": 7365
+    },
+    {
+      "order": "scale_first",
+      "fits_32_64": true,
+      "max_needed_bits": 89,
+      "nodes": [
+        {
+          "name": "c_re",
+          "op": "leaf",
+          "interval": [
+            -232113757366008801543585792,
+            232113757366008801543585792
+          ]
+        },
+        {
+          "name": "c_im",
+          "op": "leaf",
+          "interval": [
+            -232113757366008801543585792,
+            232113757366008801543585792
+          ]
+        },
+        {
+          "name": "F_re",
+          "op": "leaf",
+          "interval": [
+            -135860270102870847651840,
+            135860270102870847651840
+          ]
+        },
+        {
+          "name": "F_im",
+          "op": "leaf",
+          "interval": [
+            -135860270102870847651840,
+            135860270102870847651840
+          ]
+        },
+        {
+          "name": "cq_re",
+          "op": "divq64",
+          "inputs": [
+            "c_re"
+          ],
+          "interval": [
+            -18887928827895581540352,
+            18887928827895581540352
+          ],
+          "fits_32_64": true,
+          "needed_bits": 75
+        },
+        {
+          "name": "cq_im",
+          "op": "divq64",
+          "inputs": [
+            "c_im"
+          ],
+          "interval": [
+            -18887928827895581540352,
+            18887928827895581540352
+          ],
+          "fits_32_64": true,
+          "needed_bits": 75
+        },
+        {
+          "name": "t_re",
+          "op": "cmul64_re",
+          "inputs": [
+            "cq_re",
+            "cq_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -278219191634901916089384960,
+            278219191634901916089384960
+          ],
+          "fits_32_64": true,
+          "needed_bits": 89
+        },
+        {
+          "name": "t_im",
+          "op": "cmul64_im",
+          "inputs": [
+            "cq_re",
+            "cq_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -278219191634901916089384960,
+            278219191634901916089384960
+          ],
+          "fits_32_64": true,
+          "needed_bits": 89
+        }
+      ],
+      "n": 1024,
+      "gamma_FG": 7365
+    },
+    {
+      "order": "coefficient_domain",
+      "fits_32_64": true,
+      "max_needed_bits": 89,
+      "nodes": [
+        {
+          "name": "cqhat_re",
+          "op": "leaf",
+          "interval": [
+            -18889465931478580854784,
+            18889465931478580854784
+          ]
+        },
+        {
+          "name": "cqhat_im",
+          "op": "leaf",
+          "interval": [
+            -18889465931478580854784,
+            18889465931478580854784
+          ]
+        },
+        {
+          "name": "F_re",
+          "op": "leaf",
+          "interval": [
+            -135860270102870847651840,
+            135860270102870847651840
+          ]
+        },
+        {
+          "name": "F_im",
+          "op": "leaf",
+          "interval": [
+            -135860270102870847651840,
+            135860270102870847651840
+          ]
+        },
+        {
+          "name": "t_re",
+          "op": "cmul64_re",
+          "inputs": [
+            "cqhat_re",
+            "cqhat_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -278241833170679495990968320,
+            278241833170679495990968320
+          ],
+          "fits_32_64": true,
+          "needed_bits": 89
+        },
+        {
+          "name": "t_im",
+          "op": "cmul64_im",
+          "inputs": [
+            "cqhat_re",
+            "cqhat_im",
+            "F_re",
+            "F_im"
+          ],
+          "interval": [
+            -278241833170679495990968320,
+            278241833170679495990968320
+          ],
+          "fits_32_64": true,
+          "needed_bits": 89
+        }
+      ],
+      "n": 1024,
+      "gamma_FG": 7365
+    }
+  ],
+  "checker_ok": true
+}

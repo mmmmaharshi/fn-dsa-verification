@@ -1,0 +1,21 @@
+Gamma-induced variable budgets (m with |x| < 2^m)
+==============================================================================
+Falcon-512 [DFLP26a]     f/g=8 F/G=12 G00=17(aligned 18) G10=21 L10root=5 Djj=18
+Falcon-1024 same         f/g=8 F/G=12 G00=17(aligned 18) G10=21 L10root=5 Djj=18
+Falcon-1024 B            f/g=8 F/G=13 G00=17(aligned 19) G10=22 L10root=5 Djj=19
+Falcon-1024 A            f/g=8 F/G=13 G00=17(aligned 19) G10=22 L10root=5 Djj=19
+Falcon-1024 C            f/g=9 F/G=13 G00=19(aligned 19) G10=23 L10root=5 Djj=19
+
+Target-order maximal intermediate budgets (Section 3.1)
+==============================================================================
+Falcon-512, gamma_FG=3500:
+  multiply_first       max m = 35
+  scale_first          max m = 23
+  coefficient_domain   max m = 21
+Falcon-1024, gamma_FG=7365 (tuple B):
+  multiply_first       max m = 37
+  scale_first          max m = 24
+  coefficient_domain   max m = 23
+
+wrote /home/maharshi/Desktop/fn-dsa-verification/artifacts/range_audit.json
+All checks against printed Table 1/Table 2 and Section 3.1 values passed.

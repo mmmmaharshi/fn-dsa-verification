@@ -1,0 +1,21 @@
+Reproduction of Garg ePrint 2026/3113 Lemma 9 / Table 4
+==============================================================================
+n= 512 Qs=2^64 delta_c=2^-42.5  pred= 56.7/92.2/73.5  paper=56.7/92.2/73.5  maxdiff=0.00
+n= 512 Qs=2^58 delta_c=2^-41.0  pred= 55.2/90.7/72.0  paper=55.2/90.7/72.0  maxdiff=0.00
+n=1024 Qs=2^64 delta_c=2^-43.9  pred= 59.1/97.6/77.9  paper=59.1/97.6/77.9  maxdiff=0.00
+n=1024 Qs=2^58 delta_c=2^-42.0  pred= 57.2/95.7/76.0  paper=57.3/95.7/76.1  maxdiff=0.10
+
+Coefficients and predictions for uniform fractional precision
+==============================================================================
+n=512: c_t=6.4e+03 (log2 12.644), c_z=3.035e+14 (log2 48.109), c_l=7.286e+08 (log2 29.4406)
+  all stored errors = 2^-53: delta_c <= 2^-4.891
+  all stored errors = 2^-64: delta_c <= 2^-15.891
+  all stored errors = 2^-93: delta_c <= 2^-44.891
+  all stored errors = 2^-98: delta_c <= 2^-49.891
+n=1024: c_t=1.28e+04 (log2 13.644), c_z=4.856e+15 (log2 52.109), c_l=5.829e+09 (log2 32.4406)
+  all stored errors = 2^-53: delta_c <= 2^-0.891
+  all stored errors = 2^-64: delta_c <= 2^-11.891
+  all stored errors = 2^-93: delta_c <= 2^-40.891
+  all stored errors = 2^-98: delta_c <= 2^-45.891
+
+wrote /home/maharshi/Desktop/fn-dsa-verification/artifacts/precision_audit.json

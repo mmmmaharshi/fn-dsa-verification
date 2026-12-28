@@ -1,0 +1,24 @@
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o codec.o codec.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o mq.o mq.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o sha3.o sha3.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o sysrng.o sysrng.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o util.o util.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o kgen.o kgen.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o kgen_fxp.o kgen_fxp.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o kgen_gauss.o kgen_gauss.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o kgen_mp31.o kgen_mp31.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o kgen_ntru.o kgen_ntru.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o kgen_poly.o kgen_poly.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o kgen_zint31.o kgen_zint31.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o sign.o sign.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o sign_core.o sign_core.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o sign_fpoly.o sign_fpoly.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o sign_mq2.o sign_mq2.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o sign_sampler.o sign_sampler.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o vrfy.o vrfy.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o fpr/fxp32.64/fpr_const_fxp.o fpr/fxp32.64/fpr_const_fxp.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o fpr/fxp32.64/ops_c.o fpr/fxp32.64/ops_c.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o test_fndsa.o test_fndsa.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o test_sampler.o test_sampler.c
+gcc -W -Wextra -Wundef -Wshadow -O2 -I. -DFNDSA_FPR_REP=FNDSA_FPR_REP_FXP3264   -c -o test_sign.o test_sign.c
+gcc  -o test_fndsa codec.o mq.o sha3.o sysrng.o util.o kgen.o kgen_fxp.o kgen_gauss.o kgen_mp31.o kgen_ntru.o kgen_poly.o kgen_zint31.o sign.o sign_core.o sign_fpoly.o sign_mq2.o sign_sampler.o vrfy.o fpr/fxp32.64/fpr_const_fxp.o fpr/fxp32.64/ops_c.o test_fndsa.o test_sampler.o test_sign.o 
