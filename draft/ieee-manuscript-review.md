@@ -17,7 +17,7 @@ research-paper-writing workflow. It is not part of the submitted manuscript.
 - IV. Formal model and proof architecture: concrete model, two theorems,
   five-link proof chain (Fig. 1), supporting components (Table I).
 - V. Evaluation: artifact size, commands, results (Table II).
-- VI. Limitations: three blocked exact-FIPS items, scope limits.
+- VI. Limitations: FIPS-206 boundary, coarse cut bracket vs. tight partial-sum bound, scope limits.
 - VII. Conclusion: scope limit and next step after FIPS 206.
 - Data availability: public repository URL.
 - Ethics, conflict of interest, and funding statements.
@@ -40,6 +40,7 @@ research-paper-writing workflow. It is not part of the submitted manuscript.
 | Alternating tail ≤ `(7/10)^49/49! < 2^-233` for all `M ≥ 49` | `expPartial_tail_bound`, `expPartial_tail_bound_const` | Supported |
 | `E_48 ≥ 3/10` and uniform partial-sum bound | `expPartial48_ge`, `approxExpP63_close_seriesM` | Supported |
 | Kernel-checked integer interval certificate wired into main bound (~20 s) | `poly_qList48_bound_kernel`, `checkAllK_true`, `make test-kernel-approx-exp` | Supported |
+| Scaled limit cut bracketed by `a/2` and `2a` | `ExpNegScaledCut`, `approxExpP63_cut_bracket`, `approxExpP63_closeM_half` | Supported |
 | Any positive-acceptance rejection predicate terminates/decays | `FipsSamplerSpec`, `FipsSamplerSpec_almostSureTermination` | Supported |
 | Black-box keygen check equivalent to keygen model | `FipsKeyGenCheckModel`, `fipsKeyGenCheckModel_iff` | Supported |
 | Theorem/line/build counts | `grep` scan, line count, and build logs | Supported |

@@ -61,7 +61,10 @@ See `notes/falcon-round3-reference.md`. FIPS 206 remains pending.
      (7/10)^49/49! < 2^-233` for every `M >= 49`; `expPartial48_ge` derives
      the lower bound `E_48 >= 3/10`; and `approxExpP63_close_seriesM` bounds
      the output against every partial sum `M >= 49`. The identification of
-     the limit with `exp(-z)` remains the standard analytic final step.
+     the scaled limit is formalized as the rational lower-cut predicate
+     `ExpNegScaledCut`; `approxExpP63_cut_bracket` proves the cut lies between
+     `a/2` and `2a` for the scaled output `a`. This cut bracket is coarse; the
+     tight `2^-43` bound remains against the finite partial sums `M >= 49`.
    - The rational interval check is now replaced by a kernel-checked
      integer certificate wired into the main polynomial bound
      (`poly_qList48_bound_kernel`, `checkAllK_true` in `ApproxExpError.lean`);

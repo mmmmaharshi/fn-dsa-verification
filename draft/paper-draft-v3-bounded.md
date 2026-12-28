@@ -86,11 +86,14 @@ Round-by-round bridge:
    48-term alternating expansion (`approxExpP63_relative_error_E`, bound
    `2^-43`), and `ExpTail.lean` proves the tail bound
    `(7/10)^49/49! < 2^-233` for all partial sums `M >= 49` plus the uniform
-   bound `approxExpP63_close_seriesM`. A real-valued `exp` type is not
-   defined in Lean core, so the final limit identification remains standard
-   analytic prose. The interval certificate is kernel-checked as an integer
-   certificate (`poly_qList48_bound_kernel`, `checkAllK_true`) and wired into
-   the main polynomial bound; it passes in about 20 s
+   bound `approxExpP63_close_seriesM`. The scaled limit is represented by the
+   rational lower-cut predicate `ExpNegScaledCut` over large odd partial sums,
+   and `approxExpP63_cut_bracket` proves the cut lies between `a/2` and `2a`
+   for the scaled output `a`. This cut bracket is coarse; the tight `2^-43`
+   bound is against the finite partial sums, and no real-exponential type is
+   defined in Lean core. The interval certificate is kernel-checked as an
+   integer certificate (`poly_qList48_bound_kernel`, `checkAllK_true`) and
+   wired into the main polynomial bound; it passes in about 20 s
    (`make test-kernel-approx-exp`).
 3. **FIPS keygen seed/distribution checking.** The validation model is now the
    black-box output check (`FipsKeyGenCheckModel`), equivalent to the keygen

@@ -37,7 +37,8 @@ Remaining model boundary:
   most `(7/10)^49/49! < 2^-233`, and the scaled limit is represented by the
   rational lower-cut predicate `ExpNegScaledCut`; the bracket theorem
   `approxExpP63_cut_bracket` proves the cut lies between `a/2` and `2a`
-  for the scaled output `a`;
+  for the scaled output `a` (coarse 4x bracket; the tight `2^-43` bound is
+  against finite partial sums);
 - full FIPS keygen seed/distribution model: replaced by the black-box
   output-check model `FipsKeyGenCheckModel`, proved equivalent to
   `FipsKeyGenModel` (`fipsKeyGenCheckModel_iff`); exact FIPS seed expansion
