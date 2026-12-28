@@ -141,16 +141,9 @@ zlibrarypositioning.code.tex)
 [Loading MPS to PDF converter (version 2006.09.02).]
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
-Underfull \hbox (badness 7451) in paragraph at lines 34--35
-[]\OT1/ptm/m/n/10 This pa-per an-swers that ques-tion for the rou-tine
-
-Underfull \hbox (badness 4416) in paragraph at lines 52--53
-[]\OT1/ptm/m/n/10 The model uses three 32-bit limbs, writ-ten $\OML/cmm/m/it/10
- a \OT1/cmr/m/n/10 =
-[1{/home/maharshi/.texlive2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd) [1{/home/maharshi/.t
+exlive2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map
 
 pdfTeX warning: pdflatex (file /home/maharshi/.texlive2025/texmf-var/fonts/map/
 pdftex/updmap/pdftex.map): fontmap entry for `cmb10' already exists, duplicates
@@ -530,116 +523,13 @@ pdftex/updmap/pdftex.map): fontmap entry for `cmu10' already exists, duplicates
 pdfTeX warning: pdflatex (file /home/maharshi/.texlive2025/texmf-var/fonts/map/
 pdftex/updmap/pdftex.map): fontmap entry for `cmvtt10' already exists, duplicat
 es ignored
-}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
-[]\OT1/ptm/b/n/10 Theorem 1 \OT1/ptm/m/n/10 (Eight-step lower bound,
+}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}] [2] [3]
+Underfull \hbox (badness 5667) in paragraph at lines 238--239
+[]\OT1/ptm/m/n/10 The for-mal de-vel-op-ment, ar-ti-fact map, check logs,
 
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
-\OT1/pcr/m/n/10 rxSqrtIter8_lower\OT1/ptm/m/n/10 )\OT1/ptm/b/n/10 . []\OT1/ptm/
-m/it/10 For ev-ery nor-mal-ized \OT1/pcr/m/sl/10 Rx
-
-Underfull \hbox (badness 1990) in paragraph at lines 96--97
-\OT1/ptm/m/it/10 value $\OML/cmm/m/it/10 b$ \OT1/ptm/m/it/10 with $\OT1/cmr/m/n
-/10 2[] \OMS/cmsy/m/n/10 ^^T []\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 b\OT1/cmr/m/n/
-10 ) \OML/cmm/m/it/10 < \OT1/cmr/m/n/10 5 \OMS/cmsy/m/n/10 ^^A \OT1/cmr/m/n/10 
-2[]$ \OT1/ptm/m/it/10 and
-
-Underfull \hbox (badness 10000) in paragraph at lines 103--104
-[]\OT1/ptm/b/n/10 Theorem 2 \OT1/ptm/m/n/10 (Un-con-di-tional high--limb bound,
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 103--104
-\OT1/pcr/m/n/10 rxSqrtSpec_fips_hi_bounds_unconditional\OT1/ptm/m/n/10 )\OT1/pt
-m/b/n/10 .
-
-Underfull \hbox (badness 10000) in paragraph at lines 109--110
-\OT1/ptm/m/n/10 which sat-is-fies the in-ter-val hy-pothe-ses by
-
-Underfull \hbox (badness 10000) in paragraph at lines 109--110
-\OT1/pcr/m/n/10 rxShr12_fips_signed_bounds\OT1/ptm/m/n/10 , and then uses
-
-Underfull \hbox (badness 10000) in paragraph at lines 109--110
-\OT1/pcr/m/n/10 rxSqrtSpec_fips_hi_bounds_of_iter_low \OT1/ptm/m/n/10 to
-[2]
-Underfull \hbox (badness 10000) in paragraph at lines 158--159
-[]\OT1/ptm/m/it/10 Rejection weights and sam-pler.
-
-Underfull \hbox (badness 10000) in paragraph at lines 158--159
-\OT1/pcr/m/n/10 FipsRejectionWeights.lean \OT1/ptm/m/n/10 for-mal-izes the
-
-Underfull \hbox (badness 2626) in paragraph at lines 158--159
-\OT1/ptm/m/n/10 Ta-ble 5 base-sampler weights with ex-act sum $\OT1/cmr/m/n/10 
-2[]$\OT1/ptm/m/n/10 . It
-
-Underfull \hbox (badness 4582) in paragraph at lines 158--159
-\OT1/ptm/m/n/10 over an ex-tended \OT1/pcr/m/n/10 RejectionCandidate\OT1/ptm/m/
-n/10 . For these
-
-Underfull \hbox (badness 4726) in paragraph at lines 158--159
-\OT1/ptm/m/n/10 pred-i-cates it proves pos-i-tive ac-cepted weight, almost-
-
-Underfull \hbox (badness 2326) in paragraph at lines 158--159
-\OT1/ptm/m/n/10 sure ter-mi-na-tion, and tail de-cay. For the arith-metic it
-
-Underfull \hbox (badness 10000) in paragraph at lines 160--161
-[]\OT1/ptm/m/it/10 Verifier. \OT1/pcr/m/n/10 FipsHashToPoint.lean \OT1/ptm/m/n/
-10 de-fines full-
-
-Underfull \hbox (badness 10000) in paragraph at lines 160--161
-\OT1/ptm/m/n/10 hash ver-i-fier mod-els \OT1/pcr/m/n/10 fipsVerify512Full \OT1/
-ptm/m/n/10 and
-
-Underfull \hbox (badness 10000) in paragraph at lines 160--161
-\OT1/pcr/m/n/10 fipsVerify1024Full \OT1/ptm/m/n/10 and proves sound-ness,
-
-Underfull \hbox (badness 10000) in paragraph at lines 160--161
-\OT1/ptm/m/n/10 com-plete-ness, and ex-act ac-cep-tance char-ac-ter-i-za-tions.
-
-
-Underfull \hbox (badness 4531) in paragraph at lines 160--161
-\OT1/pcr/m/n/10 fipsVerify1024Canonical \OT1/ptm/m/n/10 re-fer to these mod-els
-.
-
-Underfull \hbox (badness 3138) in paragraph at lines 160--161
-\OT1/ptm/m/n/10 The legacy single-coefficient ver-i-fier is not equiv-a-lent:
-
-Underfull \hbox (badness 10000) in paragraph at lines 160--161
-\OT1/pcr/m/n/10 hashNtruS2Full_ne_hashNtruS2_witness
-
-Underfull \hbox (badness 10000) in paragraph at lines 160--161
-\OT1/ptm/m/n/10 proves the hash mod-els dif-fer. The checked-in file
-
-Underfull \hbox (badness 10000) in paragraph at lines 160--161
-\OT1/pcr/m/n/10 lean/Checks/VerifierSupersession.lean \OT1/ptm/m/n/10 adds
-
-Underfull \hbox (badness 10000) in paragraph at lines 162--163
-[]\OT1/ptm/m/it/10 Keygen. \OT1/pcr/m/n/10 NTRUSolveEndToEnd.lean \OT1/ptm/m/n/
-10 de-fines
-
-Underfull \hbox (badness 2932) in paragraph at lines 162--163
-\OT1/pcr/m/n/10 KeyGenOutput \OT1/ptm/m/n/10 and \OT1/pcr/m/n/10 FipsKeyGenMode
-l\OT1/ptm/m/n/10 . The model
-
-Underfull \hbox (badness 3271) in paragraph at lines 196--197
-\OT1/ptm/m/n/10 with max-i-mum dif-fer-ence 0.10 in one row and 0.00
-
-Underfull \hbox (badness 3386) in paragraph at lines 196--197
-\OT1/ptm/m/n/10 in the other three. \OT1/pcr/m/n/10 make test-c \OT1/ptm/m/n/10
- runs the three C
-
-Underfull \hbox (badness 3746) in paragraph at lines 196--197
-\OT1/ptm/m/n/10 self-tests and ex-its with code 0. The op-tional tar-get
-
-Underfull \hbox (badness 4416) in paragraph at lines 196--197
-\OT1/ptm/m/n/10 sec-onds, re-plac-ing an evaluation-based check that did
-[3]
-Underfull \vbox (badness 7814) has occurred while \output is active
-Underfull \hbox (badness 10000) in paragraph at lines 238--239
-[]\OT1/ptm/m/n/10 The Lean sources, check scripts, logs, and the
-
-Underfull \hbox (badness 6032) in paragraph at lines 238--239
-\OT1/ptm/m/n/10 re-lease archive are at $https : / / github . com / mmmmaharshi
- /
+Underfull \hbox (badness 3428) in paragraph at lines 238--239
+\OT1/ptm/m/n/10 and re-lease archive are avail-able at $https : / / github . co
+m /
 [4]
 
 ** Conference Paper **
@@ -666,14 +556,8 @@ exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
-lic/amsfonts/cm/cmti8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
-fonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrb8
-a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/s
-hare/texlive/texmf-dist/fonts/type1/urw/courier/ucrro8a.pfb></usr/share/texlive
-/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fon
-ts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/t
-imes/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pf
-b>
-Output written on ieee-manuscript.pdf (5 pages, 272597 bytes).
+e1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/ut
+mbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on ieee-manuscript.pdf (5 pages, 209044 bytes).
 Transcript written on ieee-manuscript.log.

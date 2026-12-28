@@ -2478,3 +2478,9 @@ Last updated: 2026-12-26
   `artifacts/ieee_manuscript_build.log`. The manuscript covers the
   unconditional high-limb theorem, proof architecture, supporting models,
   evaluation, and the explicit Falcon Round 3 v1.2 / FIPS 206 boundary.
+
+- Revised the IEEE manuscript to academic-prose-only style: removed all file
+  and module paths, commands, flags, harness names, source-level identifiers,
+  and own-tool version numbers. Added `artifacts/ARTIFACT_MAP.md` as the
+  traceability layer from each manuscript claim to Lean declarations, files,
+  and logs. Recompiled to 5 pages with no LaTeX warnings.

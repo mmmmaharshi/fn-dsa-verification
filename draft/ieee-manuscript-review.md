@@ -76,3 +76,20 @@ research-paper-writing workflow. It is not part of the submitted manuscript.
 `pdflatex` (two passes), IEEEtran conference template, 5 pages, exit code 0,
 no errors, no overfull boxes, no undefined references. Log is stored at
 `artifacts/ieee_manuscript_build.log`.
+
+## Manuscript rule compliance
+
+- Academic prose only: no file paths, module paths, crate names, or directory
+  names appear in `draft/ieee-manuscript.tex`.
+- No commands, flags, or harness names appear in the manuscript. Section V
+  describes the checks and their observed behaviour in prose, and Table II
+  lists check scopes without command lines.
+- No source-level identifiers (function, type, field, or test names) appear in
+  the manuscript. The routine, state, and theorems are written in mathematical
+  notation. The mapping from each claim to Lean declarations and files lives
+  in `artifacts/ARTIFACT_MAP.md`.
+- No version numbers of our own tools appear. External specifications keep
+  their names and versions (for example Falcon specification v1.2).
+- URLs remain in citations and in the Data Availability statement.
+- The Data Availability statement points to the artifact map and archived
+  files for traceability.

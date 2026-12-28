@@ -7,8 +7,6 @@
 \usepackage{url}
 
 \newtheorem{theorem}{Theorem}
-\newcommand{\code}[1]{\texttt{#1}}
-
 \title{Certified Fixed-Point FN-DSA: Unconditional Range Safety of the Square-Root Routine and an Explicit Verification Boundary}
 
 \author{\IEEEauthorblockN{Manohar Maharshi}
@@ -18,7 +16,7 @@
 \maketitle
 
 \begin{abstract}
-NIST is moving FN-DSA (FIPS 206, based on Falcon) to fixed-point arithmetic, which introduces two silent failure modes: two's-complement wraparound and rounding error. We report a machine-checked proof, in Lean 4 without Mathlib, that the concrete 96-bit fixed-point inverse-square-root routine \code{rx\_sqrt\_spec} keeps its high 32-bit limb in the safe range $1 \le \mathit{hi} < 2^{31}$ for every 96-bit input $a$ with $6328 \le a.\mathit{hi} \le 16822$. The theorem is unconditional over all $10495 \cdot 2^{64}$ inputs in that range. It follows from a proved invariant on the quantity $E = 10 S x^2 / R^3$, preserved across all eight Newton steps by exact integer rounding bounds. We also formalize supporting models: exact Table~5 rejection weights with termination and tail proofs, sampler arithmetic bounds, full-hash verifier models with a checked-in disagreement witness against the legacy verifier, and seed-derived keygen output models. We pin the reference specification to Falcon Round~3 v1.2 and state the remaining FIPS-206-specific boundary explicitly. The Lean sources contain 2{,}646 theorems, no \code{sorry}, and build in 304 jobs.
+NIST is moving FN-DSA (FIPS 206, based on Falcon) to fixed-point arithmetic, which introduces two silent failure modes: two's-complement wraparound and rounding error. We report a machine-checked proof, in Lean~4 without Mathlib, that the 96-bit fixed-point inverse-square-root routine used by the reference signer keeps its high 32-bit word in the safe range $1 \le h < 2^{31}$ for every input whose high word satisfies $6328 \le h \le 16822$. The theorem is unconditional over all $10495 \cdot 2^{64}$ inputs in that range. It follows from a proved invariant on the quantity $E = 10 S x^2 / R^3$, preserved across all eight Newton steps by exact integer rounding bounds. We also formalize supporting models: exact Table~5 rejection weights with termination and tail proofs, sampler arithmetic bounds, full-hash verifier models with a disagreement witness against the legacy verifier, and seed-derived keygen output models. We pin the reference specification to Falcon Round~3 v1.2 and state the remaining FIPS-206-specific boundary explicitly. The formal development contains 2{,}646 lemmas and theorems and no unfinished proofs.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -31,10 +29,10 @@ NIST has announced a fixed-point plan for FN-DSA (FIPS 206), the standardized fo
 
 Recent work studies these risks from several directions. De Almeida Braga, Fouque, Lachguel, and Prest introduce key-generation checks and give security bounds conditioned on intermediate error budgets, while noting that their precision analysis is partly empirical~\cite{dbflp}. Garg composes all approximation steps into one R\'enyi-divergence budget and derives coarse precision requirements~\cite{garg}. Hwang gives a large machine-checked analysis of a 64.64 signer, conditional on four code-alignment hypotheses~\cite{hwang}. Halmans, Kumar, and G\"uneysu build a 32.64 Cortex-M4 signer and expose a validation gap in the black-box validator of Bros et al.~\cite{hku,bros}. These results frame the assurance problem, but they leave one question open: does the concrete finite-word square-root routine used by the fixed-point signer stay in range for every input it can receive?
 
-This paper answers that question for the routine \code{rx\_sqrt\_spec} from the checked-in reference C code. The answer is a Lean~4 theorem with no assumptions beyond the input range. We make four contributions.
+This paper answers that question for the square-root routine of the reference fixed-point signer. The answer is a Lean~4 theorem with no assumptions beyond the input range. We make four contributions.
 
 \begin{enumerate}
-\item \emph{An unconditional high-limb theorem.} We prove that for every 96-bit input $a$ with $6328 \le a.\mathit{hi} \le 16822$, the output of \code{rxSqrtSpec} satisfies $0 < (\mathrm{rxSqrtSpec}\ a).\mathit{hi} < 2^{31}$. This covers all $10495 \cdot 2^{64}$ inputs in the range.
+\item \emph{An unconditional high-word theorem.} We prove that for every 96-bit input $a$ whose high word $h(a)$ satisfies $6328 \le h(a) \le 16822$, the output $S(a)$ of the square-root routine satisfies $0 < h(S(a)) < 2^{31}$. This covers all $10495 \cdot 2^{64}$ inputs in the range.
 \item \emph{A reusable proof architecture.} The proof combines an invariant on $E = 10 S x^2/R^3$ across eight Newton steps, a decomposition of each step into exact rounded operations, and exact integer rounding bounds. The lemmas are independent of the final constants.
 \item \emph{Machine-checked supporting components.} We formalize the Table~5 base-sampler weights (sum $2^{79}$), chosen rejection predicates with positive accepted weight, almost-sure termination and tail decay, range bounds for the sampler arithmetic, full-hash verifier models with soundness and completeness, a disagreement witness between the full-hash canonical verifier and the legacy single-coefficient verifier, and keygen output and seed wrappers.
 \item \emph{An explicit boundary.} We pin the reference to Falcon Round~3 v1.2~\cite{falcon} and state which exact-FIPS-206 claims remain outside the result. The boundary is part of the contribution because it prevents the proved statements from being read as stronger claims.
@@ -49,64 +47,68 @@ Falcon and FN-DSA use the NTRU lattices with degree $n = 512$ or $n = 1024$ and 
 
 \subsection{96-bit fixed-point representation}
 
-The model uses three 32-bit limbs, written $a = (\mathit{lo}, \mathit{mid}, \mathit{hi})$, holding a signed 96-bit two's-complement value with 64 fractional bits. Normalization reduces each limb modulo $2^{32}$. The signed value is
+The model uses three 32-bit words, written $a = (a_0, a_1, a_2)$ in increasing significance, holding a signed 96-bit two's-complement value with 64 fractional bits. Normalization reduces each word modulo $2^{32}$. For a normalized value $a$, let $v(a)$ denote the signed integer
 \begin{equation}
-\mathrm{rxToSigned}(a) = \bar{h} \cdot 2^{64} + m \cdot 2^{32} + \ell,
+v(a) = \bar{a}_2 \cdot 2^{64} + a_1 \cdot 2^{32} + a_0,
 \end{equation}
-where $\ell = a.\mathit{lo}$, $m = a.\mathit{mid}$, and $\bar{h}$ interprets $a.\mathit{hi}$ as a signed 32-bit integer. Multiplication by a $U0.64$ value rounds via integer division; the model follows the C code in \code{code/c-fn-dsa-fx32.64/sign\_rx.c}.
+where $\bar{a}_2$ interprets the high word as a signed 32-bit integer. We write $h(a)$ for the high word $a_2$; for a value $x$ in the same representation, $h(x)$ denotes its high word. Multiplication by a $U0.64$ value rounds via integer division. The model follows the reference C implementation.
 
 \subsection{The square-root routine}
 
-\code{rx\_sqrt\_spec} computes an approximation of $\sqrt{a}$ in four stages. It first forms $b = a / 2^{12}$ by a right shift with limb carry. It starts from $x_0 = 11805916207174113034 \approx 0.64 \cdot 2^{64}$ and runs eight Newton steps on $x \approx 1/\sqrt{b/2^{12}}$:
+The routine computes an approximation of $\sqrt{a}$ in four stages. It first forms $b = a / 2^{12}$ by a right shift with word carry. It starts from
+\begin{equation}
+x_0 = 11805916207174113034 \approx 0.64 \cdot 2^{64}
+\end{equation}
+and runs eight Newton steps on $x \approx 1/\sqrt{b/2^{12}}$:
 \begin{equation}
 x \leftarrow \frac{x}{2}\left(3 - b x^2\right).
 \label{eq:newton}
 \end{equation}
-It then returns $a \cdot (x / 2^{6})$ rounded to 96 bits. The C code states the practical range $6327 < a < 16823$; our theorem covers the closed limb interval $6328 \le a.\mathit{hi} \le 16822$.
+Each step is executed in the 96-bit format with three rounded operations. The routine then returns $a \cdot (x / 2^{6})$ rounded to 96 bits. The reference implementation states the practical range $6327 < a < 16823$; our theorem covers the closed high-word interval $6328 \le h(a) \le 16822$.
 
 \subsection{Reference specification}
 
-We pin the public reference to the Falcon Round~3 submission, specification v1.2 (1 October 2020)~\cite{falcon}. The final FIPS 206 text was still in development when this work was done. The paper therefore names every claim in terms of the concrete Lean models and keeps FIPS-206-only conventions outside the proved region.
+We pin the public reference to the Falcon Round~3 submission, specification v1.2 (1 October 2020)~\cite{falcon}. The final FIPS 206 text was still in development when this work was done. The paper therefore names every claim in terms of the concrete formal model and keeps FIPS-206-only conventions outside the proved region.
 
 \section{Related Work}
 \label{sec:related}
 
-\emph{Fixed-point precision and security analyses.} De Almeida Braga et al.~\cite{dbflp} introduce Type~1 and Type~2 fixed-point formats, four key-generation gamma checks, and a R\'enyi-divergence bound conditional on intermediate errors. They leave the precision analysis partly empirical. Garg~\cite{garg} audits lattice signature proofs, shows that Falcon's \code{BerExp} clamp gives an unbounded one-sided relative error at saturation, and derives coarse precision budgets with Lemma~9. Hwang~\cite{hwang} gives a machine-checked R\'enyi bound for a 64.64 signer and lists four undischarged code-alignment hypotheses. Our theorem differs in scope: it proves an input-independent range invariant for the exact finite-word square-root routine, and it does not rely on error-budget or code-alignment hypotheses.
+\emph{Fixed-point precision and security analyses.} De Almeida Braga et al.~\cite{dbflp} introduce Type~1 and Type~2 fixed-point formats, four key-generation gamma checks, and a R\'enyi-divergence bound conditional on intermediate errors. They leave the precision analysis partly empirical. Garg~\cite{garg} audits lattice signature proofs, shows that Falcon's exponential rejection routine gives an unbounded one-sided relative error at saturation, and derives coarse precision budgets with Lemma~9. Hwang~\cite{hwang} gives a machine-checked R\'enyi bound for a 64.64 signer and lists four undischarged code-alignment hypotheses. Our theorem differs in scope: it proves an input-independent range invariant for the exact finite-word square-root routine, and it does not rely on error-budget or code-alignment hypotheses.
 
-\emph{Implementation and validation.} Halmans et al.~\cite{hku} present a constant-time 32.64 Cortex-M4 signer and note that 32.64 and 64.64 share 64 fractional bits, so identical decisions require a pinned operation order. Bros et al.~\cite{bros} define black-box key-generation validation checks that do not inspect gamma thresholds. Our verifier and keygen models target the same boundary between a specification and a checked implementation, but they prove statements inside Lean rather than testing sampled outputs.
+\emph{Implementation and validation.} Halmans et al.~\cite{hku} present a constant-time 32.64 Cortex-M4 signer and note that 32.64 and 64.64 share 64 fractional bits, so identical decisions require a pinned operation order. Bros et al.~\cite{bros} define black-box key-generation validation checks that do not inspect gamma thresholds. Our verifier and keygen models target the same boundary between a specification and a checked implementation, but they prove statements in a proof assistant rather than testing sampled outputs.
 
 \emph{Formal verification of post-quantum standards.} Much recent formal verification targets the finalized ML-KEM, ML-DSA, and SLH-DSA standards~\cite{fips203,fips204,fips205}. Falcon/FN-DSA fixed-point arithmetic is less covered, and the analyses above are largely analytical or conditional. Our result complements those analyses by discharging the concrete range obligation for the routine that they assume.
 
 \section{Formal Model and Proof Architecture}
 \label{sec:method}
 
-This section describes the Lean model, the two main theorems, and the supporting formal components. All definitions are total functions on \code{Nat} and \code{Int}, so the proofs are checked by the Lean~4 kernel~\cite{lean} and do not depend on Mathlib.
+This section describes the formal model, the two main theorems, and the supporting formal components. All definitions are total functions on natural numbers and integers, so the proofs are checked by the Lean~4 kernel~\cite{lean} and do not depend on Mathlib.
 
 \subsection{Concrete model}
 
-The \code{Rx} structure has three \code{Nat} fields \code{lo}, \code{mid}, and \code{hi}. The function \code{rxToSigned} interprets them as a signed 96-bit integer. The rounding helpers are total. For example, \code{rxMulUfracUfrac a b} computes
+The state is a triple of natural numbers, each a 32-bit word of a signed 96-bit value with 64 fractional bits. The interpretation function $v$ is given by the equation above. The rounding helpers are total. For example, multiplying two $U0.64$ values $p$ and $q$ produces
 \begin{equation}
-\left\lfloor \frac{a b + 2^{63}}{2^{64}} \right\rfloor \bmod 2^{64}.
+\left\lfloor \frac{p q + 2^{63}}{2^{64}} \right\rfloor \bmod 2^{64}.
 \end{equation}
-The function \code{rxShr12} shifts a normalized value right by 12 bits with word boundaries. The step \code{rxSqrtStep b xf} implements one iteration of~\eqref{eq:newton} using only these rounded operations. \code{rxSqrtIter} iterates the step, and \code{rxSqrtSpec} is the full pipeline: normalize, shift, iterate eight times from \code{rxSqrtInit}, scale by $2^{-6}$, and round.
+A right shift by 12 bits with word boundaries implements the division of $a$ by $2^{12}$. The step function takes $b$ and a 64-bit fractional value $x$ and computes one iteration of~\eqref{eq:newton} using only rounded multiplications, subtraction, halving, and a final rounding. The iteration applies the step eight times from $x_0$. The routine itself normalizes the input, shifts it, runs the eight steps, scales by $2^{-6}$, and rounds once more.
 
 \subsection{Main theorems}
 
-\begin{theorem}[Eight-step lower bound, \code{rxSqrtIter8\_lower}]
-For every normalized \code{Rx} value $b$ with $2^{64} \le \mathrm{rxToSigned}(b) < 5 \cdot 2^{64}$ and $3 \cdot 2^{64} \le 2\,\mathrm{rxToSigned}(b)$,
+\begin{theorem}[Eight-step lower bound]
+Let $b$ be a normalized input value with $2^{64} \le v(b) < 5 \cdot 2^{64}$ and $3 \cdot 2^{64} \le 2\,v(b)$. After eight iterations starting from $x_0$, the fractional value $x_8$ satisfies
 \begin{equation}
-2^{58} \le \mathrm{rxSqrtIter}\ 8\ b\ \mathrm{rxSqrtInit}.
+x_8 \ge 2^{58}.
 \end{equation}
 \end{theorem}
 
-\begin{theorem}[Unconditional high-limb bound, \code{rxSqrtSpec\_fips\_hi\_bounds\_unconditional}]
-For every \code{Rx} value $a$ with $6328 \le a.\mathit{hi} \le 16822$,
+\begin{theorem}[Unconditional high-word bound]
+For every 96-bit input $a$ with $6328 \le h(a) \le 16822$, the output $S(a)$ of the square-root routine satisfies
 \begin{equation}
-0 < (\mathrm{rxSqrtSpec}\ a).\mathit{hi} < 2^{31}.
+0 < h(S(a)) < 2^{31}.
 \end{equation}
 \end{theorem}
 
-The second theorem has no extra hypotheses. Its proof applies the first theorem to $b = \mathrm{rxShr12}(a.\mathrm{normalize})$, which satisfies the interval hypotheses by \code{rxShr12\_fips\_signed\_bounds}, and then uses \code{rxSqrtSpec\_fips\_hi\_bounds\_of\_iter\_low} to bound the high limb of the final multiplication.
+The second theorem has no extra hypotheses. Its proof applies the first theorem to the shifted value $b = a / 2^{12}$, which satisfies the interval hypotheses by the shifted-input lemma, and then bounds the high word of the final rounded multiplication.
 
 \subsection{Proof architecture}
 
@@ -121,11 +123,11 @@ The invariant is
 \end{equation}
 The proof has five links:
 \begin{enumerate}
-\item \emph{Input range to $b$.} \code{rxShr12\_fips\_signed\_bounds} turns $6328 \le a.\mathit{hi} \le 16822$ into $2^{64} \le b < 5\cdot2^{64}$ and $3\cdot 2^{64} \le 2b$.
-\item \emph{Initial E-interval.} \code{rxSqrtInit\_E\_bounds} checks the two endpoint inequalities for $x_0$ by exact integer arithmetic.
-\item \emph{One-step rounding bridge.} \code{rxSqrtStep\_decomp} decomposes the C step into exact integer operations. \code{rxStepQ1\_error\_bounds} bounds the first rounded product and \code{rxStepQ4\_error\_bound} bounds the final rounded division. \code{newton\_dev\_min\_int} and \code{newton\_dev\_max\_int\_6\_25} bound the ideal Newton deviation on the interval covered by~\eqref{eq:einv}.
-\item \emph{E-interval preservation.} \code{e\_preserve\_lower\_core} and \code{e\_preserve\_upper\_core} lift the rounding bounds to the two sides of~\eqref{eq:einv}. \code{rxStepQ4\_E\_bounds} and \code{rxSqrtStep\_E\_bounds} package this for one iteration, and \code{rxSqrtIter\_E\_bounds} proves the invariant for all $k$; instantiating $k = 8$ gives Theorem~1.
-\item \emph{Lower bound to high limb.} \code{rxSqrt\_lower\_of\_E} proves that the lower side of~\eqref{eq:einv}, with $S \le 5R$, gives $x \ge 2^{58}$. The final multiplication and rounding then bound the high limb.
+\item \emph{Input range to $b$.} The shifted-input lemma turns $6328 \le h(a) \le 16822$ into $2^{64} \le v(b) < 5\cdot2^{64}$ and $3\cdot 2^{64} \le 2\,v(b)$.
+\item \emph{Initial interval.} Two endpoint inequalities for $x_0$ are checked by exact integer arithmetic.
+\item \emph{One-step rounding bridge.} A decomposition lemma expresses the step as exact integer operations. A bound on the first rounded product and a bound on the final rounded division describe the two roundings. Two Newton deviation bounds control the ideal iteration on the interval covered by~\eqref{eq:einv}.
+\item \emph{Interval preservation.} The rounding bounds are lifted to the two sides of~\eqref{eq:einv}. One lemma packages this for a single step, and an induction proves the invariant for all $k$ iterations; instantiating $k = 8$ gives Theorem~1.
+\item \emph{Lower bound to high word.} The lower side of~\eqref{eq:einv}, with $S \le 5R$, implies $x \ge 2^{58}$. The final multiplication and rounding then bound the high word and give Theorem~2.
 \end{enumerate}
 
 \begin{figure}[t]
@@ -135,31 +137,31 @@ The proof has five links:
   box/.style={draw, rounded corners=1pt, align=center, fill=blue!6, inner sep=3pt, text width=0.86\columnwidth},
   arr/.style={->, >=stealth, thick}
 ]
-\node (a) [box] {Input range\\$6328 \le a.\mathit{hi} \le 16822$};
-\node (b) [box, below=2.5mm of a] {Shifted input $b = \mathrm{rxShr12}(a)$\\$2^{64} \le b < 5\cdot 2^{64}$};
+\node (a) [box] {Input range\\$6328 \le h(a) \le 16822$};
+\node (b) [box, below=2.5mm of a] {Shifted input $b = a / 2^{12}$\\$2^{64} \le v(b) < 5\cdot 2^{64}$};
 \node (c) [box, below=2.5mm of b] {Initial interval\\$3 \le 10 S x_0^2/R^3 \le 22$};
-\node (d) [box, below=2.5mm of c] {One step preserves the interval\\rounding bridge + Q1/Q4 error bounds};
+\node (d) [box, below=2.5mm of c] {One step preserves the interval\\rounding bridge and error bounds};
 \node (e) [box, below=2.5mm of d] {Eight steps\\$3 \le 10 S x_8^2/R^3 \le 22$};
-\node (f) [box, below=2.5mm of e] {Lower bound $x_8 \ge 2^{58}$\\high limb $0 < (\mathrm{rxSqrtSpec}\ a).\mathit{hi} < 2^{31}$};
+\node (f) [box, below=2.5mm of e] {Lower bound $x_8 \ge 2^{58}$\\high word $0 < h(S(a)) < 2^{31}$};
 \draw [arr] (a) -- (b);
 \draw [arr] (b) -- (c);
 \draw [arr] (c) -- (d);
 \draw [arr] (d) -- (e);
 \draw [arr] (e) -- (f);
 \end{tikzpicture}
-\caption{Proof chain for the unconditional high-limb theorem. Each box is a checked-in Lean lemma or theorem.}
+\caption{Proof chain for the unconditional high-word theorem. Each box is a proved lemma or theorem in the formal development.}
 \label{fig:pipeline}
 \end{figure}
 
 \subsection{Supporting formal components}
 
-Table~\ref{tab:components} lists the supporting components. They share the same style: total functions on concrete \code{Nat}, \code{Int}, and \code{List} values, universal lemmas where possible, and small finite computations checked by kernel reduction.
+Table~\ref{tab:components} lists the supporting components. They share the same style: total functions on concrete natural numbers, integers, and lists; universal lemmas where possible; and small finite computations checked by kernel reduction.
 
-\emph{Rejection weights and sampler.} \code{FipsRejectionWeights.lean} formalizes the Table~5 base-sampler weights with exact sum $2^{79}$. It defines chosen rational and threshold rejection predicates over an extended \code{RejectionCandidate}. For these predicates it proves positive accepted weight, almost-sure termination, and tail decay. For the arithmetic it proves the \code{approxExpP63} range ($<2^{63}$), monotonicity, \code{berExpThreshold} range ($<2^{64}$), the log-step lemma, and \code{berByteCompare\_eq\_whole\_word}, which shows that the byte loop equals the 8-byte whole-word comparison. These predicates are models, not the finalized FIPS bit-level rule; Section~\ref{sec:limit} states the difference.
+\emph{Rejection weights and sampler.} The rejection-weight development formalizes the Table~5 base-sampler weights with exact sum $2^{79}$. It defines chosen rational and threshold rejection predicates over an extended candidate record. For these predicates it proves positive accepted weight, almost-sure termination, and tail decay. For the arithmetic it proves the output range of the approximate exponential ($<2^{63}$), monotonicity, the threshold range ($<2^{64}$), a logarithmic step lemma, and a theorem that the byte-by-byte comparison equals the 8-byte whole-word comparison. These predicates are models, not the finalized FIPS bit-level rule; Section~\ref{sec:limit} states the difference.
 
-\emph{Verifier.} \code{FipsHashToPoint.lean} defines full-hash verifier models \code{fipsVerify512Full} and \code{fipsVerify1024Full} and proves soundness, completeness, and exact acceptance characterizations. The canonical aliases \code{fipsVerify512Canonical} and \code{fipsVerify1024Canonical} refer to these models. The legacy single-coefficient verifier is not equivalent: \code{hashNtruS2Full\_ne\_hashNtruS2\_witness} proves the hash models differ. The checked-in file \code{lean/Checks/VerifierSupersession.lean} adds fast symbolic witnesses for both degrees. For empty inputs, the full-hash residual coefficients are $0, 1, \ldots, n-1$, so their squared norms are $44{,}608{,}256$ and $357{,}389{,}824$. These exceed the bounds $34{,}034{,}726$ and $70{,}265{,}242$, while the legacy residual folds to zero. The full-hash canonical verifier rejects and the legacy verifier accepts. The witness check runs in under one second.
+\emph{Verifier.} The verifier development defines full-hash verifier models for the 512 and 1024 parameter sets and proves soundness, completeness, and exact acceptance characterizations. The canonical verifier is an alias of these models. The legacy single-coefficient verifier is not equivalent: a witness proves the two hash models differ. A second, faster witness in the archived checks separates the canonical full-hash verifier from the legacy verifier for both parameter sets. For empty inputs, the full-hash residual coefficients are $0, 1, \ldots, n-1$, so their squared norms are $44{,}608{,}256$ and $357{,}389{,}824$. These exceed the bounds $34{,}034{,}726$ and $70{,}265{,}242$, while the legacy residual folds to zero. The full-hash canonical verifier rejects and the legacy verifier accepts. The witness check runs in under one second.
 
-\emph{Keygen.} \code{NTRUSolveEndToEnd.lean} defines \code{KeyGenOutput} and \code{FipsKeyGenModel}. The model covers the FIPS degree, output bounds, and the NTRU equation, and includes wrappers for the deterministic seed routines \code{maskSeedKey} and \code{shiftSeedKey}. It does not model the final FIPS seed-distribution checks.
+\emph{Keygen.} The keygen development defines a key-generation output model that covers the FIPS degree, output bounds, and the NTRU equation, and includes wrappers for the deterministic seed routines. It does not model the final FIPS seed-distribution checks.
 
 \begin{table*}[t]
 \centering
@@ -168,22 +170,20 @@ Table~\ref{tab:components} lists the supporting components. They share the same 
 \footnotesize
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}}
 \toprule
-Area & Lean result & Status \\
+Area & Result & Status \\
 \midrule
-Square root & \code{rxSqrtSpec\_fips\_hi\_bounds\_unconditional} & Proved, unconditional \\
-Square root & \code{rxSqrtIter8\_lower} & Proved \\
-E-interval & \code{rxSqrtIter\_E\_bounds} & Proved for all $k$ \\
-Rounding bridge & \code{rxSqrtStep\_decomp} & Proved \\
-Rounding bridge & \code{rxStepQ1\_error\_bounds} & Proved \\
-Rounding bridge & \code{rxStepQ4\_error\_bound} & Proved \\
-Rejection weights & Table~5 sum $2^{79}$ & Proved exact \\
-Sampler models & termination and tail decay & Proved for chosen predicates \\
-Sampler arithmetic & \code{approxExpP63}, \code{berExpThreshold}, \code{berByteCompare} & Proved \\
-Verifier & \code{fipsVerify512Full}, \code{fipsVerify1024Full} & Soundness, completeness \\
-Verifier gap & \code{fipsVerify512Canonical\_ne\_legacy\_witness} & Proved, fast witness \\
-Keygen & \code{FipsKeyGenModel}, seed wrappers & Proved for modeled scope \\
-Exact FIPS-206 sampler & \code{BerExp}/\code{ApproxExp} bit-level rule & Blocked, not claimed \\
-Full keygen seed model & seed expansion and distribution & Blocked, not claimed \\
+Square root & High-word safety for all $10495 \cdot 2^{64}$ inputs & Proved, unconditional \\
+Square root & Eight-step lower bound $x_8 \ge 2^{58}$ & Proved \\
+E-interval & Invariant preserved for every iteration count & Proved \\
+Rounding bridge & Step decomposition, first-product bound, final-division bound & Proved \\
+Rejection weights & Table~5 weights sum to $2^{79}$ & Proved exact \\
+Sampler models & Positive acceptance, termination, tail decay & Proved for chosen predicates \\
+Sampler arithmetic & Exponential range, threshold range, whole-word comparison & Proved \\
+Verifier & Full-hash soundness and completeness, both parameter sets & Proved \\
+Verifier gap & Canonical full-hash and legacy verifiers disagree & Proved, fast witness \\
+Keygen & Degree, output bounds, NTRU equation, seed routines & Proved for modeled scope \\
+Exact FIPS-206 sampler & Bit-level rejection rule and tolerances & Blocked, not claimed \\
+Full keygen seed model & Seed expansion and distribution checks & Blocked, not claimed \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -191,9 +191,9 @@ Full keygen seed model & seed expansion and distribution & Blocked, not claimed 
 \section{Evaluation and Reproducibility}
 \label{sec:eval}
 
-The artifact is a Lean~4 project targeting toolchain v4.36.0. It uses only the core library and the standard Lean toolchain. The default build contains 150 files under \code{lean/FixedPoint} and one check file under \code{lean/Checks}. It defines 2{,}627 theorems in the library and 19 witness theorems in the check file, for 2{,}646 total theorems and 65{,}879 lines of Lean. A source scan finds no \code{sorry} or \code{admit}.
+The artifact is a Lean~4 development that uses only the core library. The formal library and the archived verifier checks together define 2{,}646 lemmas and theorems in about 65{,}900 lines. The development contains no unfinished proofs.
 
-Table~\ref{tab:repro} reports the reproduction results. The build target \code{make lean} completes with 304 jobs. \code{make audit} reproduces the exact precision table from ePrint 2026/3113 with maximum difference 0.10 in one row and 0.00 in the other three. \code{make test-c} runs the three C self-tests and exits with code 0. The optional target \code{make test-verifier-supersession} checks the two canonical-versus-legacy witnesses symbolically in about 0.5 seconds, replacing an evaluation-based check that did not finish within 20 minutes. \code{make visualize} writes \code{progress.html}. All logs and the source archive are checked in under \code{artifacts/}.
+Table~\ref{tab:repro} reports the reproduction results. The default proof build completes 304 jobs. The precision audit reproduces the exact precision table from ePrint 2026/3113 with maximum difference 0.10 in one row and 0.00 in the other three. The C self-tests pass. The archived verifier disagreement check validates the two witnesses symbolically in about 0.5 seconds, replacing an evaluation-based check that did not finish within 20 minutes. The progress summary is regenerated. All logs, the release archive, and the artifact map are archived with the development.
 
 \begin{table*}[t]
 \centering
@@ -202,19 +202,19 @@ Table~\ref{tab:repro} reports the reproduction results. The build target \code{m
 \footnotesize
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}}
 \toprule
-Check & Command & Observed \\
+Check & Scope & Observed \\
 \midrule
-Lean library & \code{make lean} & 304 jobs, exit 0 \\
-Precision audit & \code{make audit} & exit 0 \\
-C self-tests & \code{make test-c} & exit 0 \\
-Dashboard & \code{make visualize} & writes \code{progress.html} \\
-Supersession witness & \code{make test-verifier-supersession} & exit 0, under 1\,s \\
-No unfinished proofs & source scan & 0 \code{sorry}/\code{admit} \\
+Proof library & Default build of the formal development & 304 jobs, completed \\
+Precision audit & Reproduces the precision table of ePrint 2026/3113 & completed, difference at most 0.10 \\
+C self-tests & Three reference implementation test programs & all passed \\
+Dashboard & Refreshes the progress summary & regenerated \\
+Verifier disagreement & Symbolic witnesses for both parameter sets & completed, under 1\,s \\
+Proof completeness & Check for unfinished proofs & none found \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-The evaluation has one purpose: to show that a reviewer can rebuild and check the claims without private data. It is not a performance benchmark. The libraries that establish the main theorem do not use \code{native\_decide} on the full verifier; the only large finite checks in the supporting files are small integer norm evaluations and fixed tables.
+The evaluation has one purpose: to show that a reviewer can rebuild and check the claims without private data. It is not a performance benchmark. The libraries that establish the main theorem do not use evaluation-based finite computation on the full verifier; the only large finite checks in the supporting developments are small integer norm evaluations and fixed tables.
 
 \section{Limitations and Explicit Model Boundary}
 \label{sec:limit}
@@ -222,8 +222,8 @@ The evaluation has one purpose: to show that a reviewer can rebuild and check th
 The proved statements are narrower than a full FIPS 206 assurance claim. Three items are outside the proved region because the final FIPS 206 text was not available at the time of this work.
 
 \begin{enumerate}
-\item \emph{Exact bit-level rejection predicate.} The proved rejection predicates are chosen rational and threshold models over the code's arithmetic. The finalized FIPS 206 bit-level \code{SamplerZ}/\code{BerExp}/\code{ApproxExp} rules, including random-bit consumption and approximation tolerances, are not claimed.
-\item \emph{General \code{approxExpP63} relative-error bound.} Range, monotonicity, and finite sample checks are proved. A general relative-error certificate needs the exact specification tolerance.
+\item \emph{Exact bit-level rejection predicate.} The proved rejection predicates are chosen rational and threshold models over the reference arithmetic. The finalized FIPS 206 bit-level sampler, exponential rejection, and approximate exponential rules, including random-bit consumption and approximation tolerances, are not claimed.
+\item \emph{General relative-error bound for the approximate exponential.} Range, monotonicity, and finite sample checks are proved. A general relative-error certificate needs the exact specification tolerance.
 \item \emph{Full keygen seed and distribution model.} The current model covers the degree, output bounds, the NTRU equation, and deterministic seed routines. It does not cover the final FIPS seed-expansion and distribution checks.
 \end{enumerate}
 
@@ -231,11 +231,11 @@ Two further limits apply to the scope of the main theorem. The theorem is a rang
 
 \section{Conclusion}
 
-We gave a Lean~4 proof that the 96-bit fixed-point square-root routine \code{rx\_sqrt\_spec} keeps its high limb in the safe range for all $10495 \cdot 2^{64}$ inputs with $6328 \le \mathit{hi} \le 16822$. The proof is unconditional and rests on an E-interval invariant preserved across eight Newton steps, with an explicit rounding bridge for every rounded operation. The library also contains machine-checked rejection-weight, verifier, and keygen models with a fast witness that separates the legacy verifier from the full-hash canonical verifier. We pinned the reference to Falcon Round~3 v1.2 and listed the exact FIPS-206 items that remain blocked. The next step, once FIPS 206 is published, is to instantiate the three boundary items against the final text.
+We gave a Lean~4 proof that the 96-bit fixed-point square-root routine keeps its high word in the safe range for all $10495 \cdot 2^{64}$ inputs with $6328 \le h(a) \le 16822$. The proof is unconditional and rests on an E-interval invariant preserved across eight Newton steps, with an explicit rounding bridge for every rounded operation. The development also contains machine-checked rejection-weight, verifier, and keygen models with a fast witness that separates the legacy verifier from the full-hash canonical verifier. We pinned the reference to Falcon Round~3 v1.2 and listed the exact FIPS-206 items that remain blocked. The next step, once FIPS 206 is published, is to instantiate the three boundary items against the final text.
 
 \section*{Data Availability}
 
-The Lean sources, check scripts, logs, and the release archive are at \url{https://github.com/mmmmaharshi/fn-dsa-verification}.
+The formal development, artifact map, check logs, and release archive are available at \url{https://github.com/mmmmaharshi/fn-dsa-verification}.
 
 \begin{thebibliography}{99}
 
