@@ -20,6 +20,7 @@ research-paper-writing workflow. It is not part of the submitted manuscript.
 - VI. Limitations: three blocked exact-FIPS items, scope limits.
 - VII. Conclusion: theorem, invariant, artifacts, next step after FIPS 206.
 - Data availability: public repository URL.
+- Ethics, conflict of interest, and funding statements.
 - References: 13 entries, all cited in the text.
 
 ## Claim-evidence map
@@ -93,3 +94,19 @@ no errors, no overfull boxes, no undefined references. Log is stored at
 - URLs remain in citations and in the Data Availability statement.
 - The Data Availability statement points to the artifact map and archived
   files for traceability.
+
+## Post-review correction sweep (2026-12-28)
+
+- Corrected the Newton convergence target from `1/sqrt(b/2^12)` to
+  `1/sqrt(b)` and clarified the practical range in value units.
+- Defined `S = v(b)` in the E-interval equation and figure caption, and added
+  the second shifted-input hypothesis to Fig. 1.
+- Reconciled the proof check wording with the artifact: the two main theorems
+  were re-checked with kernel `decide` and now depend only on
+  `propext`, `Classical.choice`, and `Quot.sound`; remaining supporting
+  native-evaluation checks are disclosed in Section VI.
+- Verified ePrint reference metadata against the local copies; added missing
+  URLs, DOIs, and NIST IR 8547 authors.
+- Added the Ethics Statement, Conflict of Interest, and Funding sections.
+- Rebuilt: 304 jobs, 2,646 theorems and lemmas, 65,879 lines, 5 pages,
+  no compile errors.

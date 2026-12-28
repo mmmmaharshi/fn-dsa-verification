@@ -4,6 +4,11 @@ This map connects each claim in the manuscript to the checkable artifact. The
 manuscript itself avoids file, module, command, and source identifiers by
 design; this file is the traceability layer.
 
+`#print axioms FixedPoint.rxSqrtSpec_fips_hi_bounds_unconditional` lists only
+`propext`, `Classical.choice`, and `Quot.sound`. A few supporting finite
+sweeps and witness norms still use `native_decide`; they are not dependencies
+of the two main theorems.
+
 ## Main theorem and proof chain
 
 | Manuscript claim | Lean declaration | File |
