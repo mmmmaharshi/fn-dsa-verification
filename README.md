@@ -27,9 +27,12 @@ Remaining model boundary:
 - `approxExpP63` relative-error certificate: proved against the 48-term
   alternating expansion with rational interval certificates
   (`approxExpP63_relative_error_E`, relative error at most `2^-43` for
-  `x <= 0.7 * 2^64` and `2^62 <= ccs < 2^64`); the alternating tail is at most
-  `(7/10)^49/49! < 2^-233`, so the same bound holds against `exp(-z)` by the
-  standard alternating-series remainder estimate;
+  `x <= 0.7 * 2^64` and `2^62 <= ccs < 2^64`); the alternating tail is now
+  proved in Lean (`ExpTail.lean`: `expPartial_tail_bound`,
+  `expPartial_tail_bound_const`, `approxExpP63_close_seriesM`) with tail at
+  most `(7/10)^49/49! < 2^-233`, so the bounds hold uniformly for every
+  partial sum `M >= 49`; identification of the limit with `exp(-z)` remains
+  the standard analytic step;
 - full FIPS keygen seed/distribution model: replaced by the black-box
   output-check model `FipsKeyGenCheckModel`, proved equivalent to
   `FipsKeyGenModel` (`fipsKeyGenCheckModel_iff`); exact FIPS seed expansion
@@ -43,9 +46,11 @@ What is **not** blocked and is already done:
 - Table 5 weights/termination/tail, full-hash verifier models, canonical
   verifier aliases, and seed-derived keygen output models;
 - certified relative-error bound for `approxExpP63`
-  (`approxExpP63_relative_error_E` in `lean/FixedPoint/ApproxExpError.lean`)
-  and the FIPS-ready model interfaces in
-  `lean/FixedPoint/FipsParametricModels.lean`.
+  (`approxExpP63_relative_error_E` in `lean/FixedPoint/ApproxExpError.lean`),
+  alternating-tail bounds (`lean/FixedPoint/ExpTail.lean`), a standalone
+  kernel-checked integer certificate (`lean/Checks/KernelApproxExpCheck.lean`,
+  run with `make test-kernel-approx-exp`, about 20 s), and the FIPS-ready
+  model interfaces in `lean/FixedPoint/FipsParametricModels.lean`.
 
 Details: `notes/fips-model-scope.md` and
 `draft/paper-draft-v3-bounded.md`.

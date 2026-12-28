@@ -2516,3 +2516,24 @@ Last updated: 2026-12-26
 
 - `make lean`: 308 jobs, build completed successfully.
   2,690 theorems/lemmas in 66,884 lines; zero `sorry`.
+
+## Alternating-tail theorem and kernel integer check (2026-12-28)
+
+- Added `lean/FixedPoint/ExpTail.lean`:
+  - general alternating partial-sum bounds (`altSum_bounds`),
+  - `expPartial_tail_bound` / `expPartial_tail_bound_const`: for every
+    `M >= 49` and `0 <= z <= 7/10`, `|E_M(z) - E_48(z)| <= z^49/49! <=
+    (7/10)^49/49! < 2^-233`,
+  - `expPartial48_ge`: `E_48(z) >= 3/10` proved from the alternating lower
+    bound rather than finite checks,
+  - `approxExpP63_close_seriesM`: uniform bound against every partial sum
+    `M >= 49`.
+- Added standalone kernel-checked integer certificate
+  `lean/Checks/KernelApproxExpCheck.lean` (`make test-kernel-approx-exp`):
+  the coefficients are rounded to 64 fractional bits, shifted at rational
+  midpoints with pure integer arithmetic, and checked by kernel `decide`;
+  it passes in about 20 s (exit 0, `#eval` prints `true`). The main theorem
+  still uses the existing `native_decide` interval check; wiring the kernel
+  certificate into it is the next cleanup.
+- `make lean`: 310 jobs, build successful; 2,711 theorems/lemmas in 67,307
+  lines; zero `sorry`.

@@ -56,10 +56,19 @@ See `notes/falcon-round3-reference.md`. FIPS 206 remains pending.
      error bound `10/3` and gives
      `|approxExpP63 x ccs - (ccs/2) E_48(z)| <= (ccs/2) E_48(z) / 2^43`
      for `10 x <= 7 * 2^64`, `2^62 <= ccs < 2^64`, `z = x / 2^64`.
-   - The alternating remainder of `exp(-z)` after 48 terms is at most
-     `(7/10)^49/49! < 2^-233`, so the certificate transfers to `exp(-z)` by
-     the standard alternating-series remainder estimate (prose step in the
-     paper; the Lean theorem is stated against `E_48`).
+   - The alternating remainder is proved in Lean core (`ExpTail.lean`):
+     `expPartial_tail_bound` gives `|E_M - E_48| <= z^49/49! <=
+     (7/10)^49/49! < 2^-233` for every `M >= 49`; `expPartial48_ge` derives
+     the lower bound `E_48 >= 3/10`; and `approxExpP63_close_seriesM` bounds
+     the output against every partial sum `M >= 49`. The identification of
+     the limit with `exp(-z)` remains the standard analytic final step.
+   - A standalone kernel-checked integer certificate
+     (`lean/Checks/KernelApproxExpCheck.lean`) replaces the rational
+     interval check with 64-bit-scaled integer arithmetic; it passes
+     kernel `decide` in about 20 seconds (`make test-kernel-approx-exp`).
+     Wiring this certificate into the main theorem is the next cleanup step
+     (the current theorem still uses `native_decide` for its rational
+     interval check).
 
 3. **Full FIPS keygen seed/distribution model** (recast by the NIST plan):
    - NIST's 28 Sep 2026 plan validates keygen black-box (ePrint 2026/954).

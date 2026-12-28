@@ -82,11 +82,14 @@ Round-by-round bridge:
    parameterized (`FipsSamplerSpec`), so the final predicate only needs to
    instantiate the contract with positive accepted weight; the concrete
    bit-level predicate still awaits the final text.
-2. **`approxExpP63` relative-error certificate.** This is now proved against
-   the 48-term alternating expansion (`approxExpP63_relative_error_E`, bound
-   `2^-43`). Transfer to `exp(-z)` uses the standard alternating remainder
-   `(7/10)^49/49! < 2^-233`; the formal statement is against `E_48`, not a
-   real-valued `exp`.
+2. **`approxExpP63` relative-error certificate.** This is proved against the
+   48-term alternating expansion (`approxExpP63_relative_error_E`, bound
+   `2^-43`), and `ExpTail.lean` proves the tail bound
+   `(7/10)^49/49! < 2^-233` for all partial sums `M >= 49` plus the uniform
+   bound `approxExpP63_close_seriesM`. A real-valued `exp` type is not
+   defined in Lean core, so the final limit identification remains standard
+   analytic prose. A standalone kernel-checked integer version of the
+   interval certificate passes in about 20 s (`make test-kernel-approx-exp`).
 3. **FIPS keygen seed/distribution checking.** The validation model is now the
    black-box output check (`FipsKeyGenCheckModel`), equivalent to the keygen
    model; exact seed expansion and distribution matching remain outside the
@@ -106,7 +109,7 @@ PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin:$PATH make audit
 PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin:$PATH make visualize
 ```
 
-`make lean` builds 308 jobs successfully; `make audit` exits 0; the progress
+`make lean` builds 310 jobs successfully; `make audit` exits 0; the progress
 dashboard is at `progress.html` and served at `http://127.0.0.1:8765/`.
 `make test-verifier-supersession` checks the fast checked-in
 canonical-vs-legacy disagreement witnesses (`lean/Checks/VerifierSupersession.lean`).
