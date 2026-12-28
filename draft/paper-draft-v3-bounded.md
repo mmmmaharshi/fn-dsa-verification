@@ -88,8 +88,10 @@ Round-by-round bridge:
    `(7/10)^49/49! < 2^-233` for all partial sums `M >= 49` plus the uniform
    bound `approxExpP63_close_seriesM`. A real-valued `exp` type is not
    defined in Lean core, so the final limit identification remains standard
-   analytic prose. A standalone kernel-checked integer version of the
-   interval certificate passes in about 20 s (`make test-kernel-approx-exp`).
+   analytic prose. The interval certificate is kernel-checked as an integer
+   certificate (`poly_qList48_bound_kernel`, `checkAllK_true`) and wired into
+   the main polynomial bound; it passes in about 20 s
+   (`make test-kernel-approx-exp`).
 3. **FIPS keygen seed/distribution checking.** The validation model is now the
    black-box output check (`FipsKeyGenCheckModel`), equivalent to the keygen
    model; exact seed expansion and distribution matching remain outside the

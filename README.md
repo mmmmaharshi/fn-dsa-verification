@@ -25,6 +25,10 @@ Remaining model boundary:
   (`FipsSamplerSpec`), so the final FIPS predicate only needs to supply that
   positive-acceptance fact; the final text is still pending;
 - `approxExpP63` relative-error certificate: proved against the 48-term
+  alternating expansion with a kernel-checked integer interval certificate in
+  the main polynomial bound chain (the remaining `native_decide` uses are
+  concrete coefficient-closeness/constant checks and the `eList48` lower-bound
+  check, not the interval certificate); originally stated against the 48-term
   alternating expansion with rational interval certificates
   (`approxExpP63_relative_error_E`, relative error at most `2^-43` for
   `x <= 0.7 * 2^64` and `2^62 <= ccs < 2^64`); the alternating tail is now
@@ -47,10 +51,11 @@ What is **not** blocked and is already done:
   verifier aliases, and seed-derived keygen output models;
 - certified relative-error bound for `approxExpP63`
   (`approxExpP63_relative_error_E` in `lean/FixedPoint/ApproxExpError.lean`),
-  alternating-tail bounds (`lean/FixedPoint/ExpTail.lean`), a standalone
-  kernel-checked integer certificate (`lean/Checks/KernelApproxExpCheck.lean`,
-  run with `make test-kernel-approx-exp`, about 20 s), and the FIPS-ready
-  model interfaces in `lean/FixedPoint/FipsParametricModels.lean`.
+  alternating-tail bounds (`lean/FixedPoint/ExpTail.lean`), a kernel-checked
+  integer interval certificate wired into the main polynomial bound
+  (`poly_qList48_bound_kernel`, `checkAllK_true`; also runnable with
+  `make test-kernel-approx-exp`, about 20 s), and the FIPS-ready model
+  interfaces in `lean/FixedPoint/FipsParametricModels.lean`.
 
 Details: `notes/fips-model-scope.md` and
 `draft/paper-draft-v3-bounded.md`.

@@ -195,7 +195,7 @@ Full keygen seed distribution & Validation by output check per NIST plan & Out o
 \section{Evaluation and Reproducibility}
 \label{sec:eval}
 
-The artifact is a Lean~4 development that uses only the core library. The formal library and the archived verifier checks together define 2{,}711 lemmas and theorems in about 67{,}300 lines. The development contains no unfinished proofs.
+The artifact is a Lean~4 development that uses only the core library. The formal library and the archived verifier checks together define 2{,}732 lemmas and theorems in about 67{,}800 lines. The development contains no unfinished proofs.
 
 Table~\ref{tab:repro} reports the reproduction results. The default proof build completes 310 jobs. The precision audit reproduces the precision table of ePrint 2026/3113 with maximum difference 0.10 in one row and 0.00 in the other three. The C self-tests pass. The archived verifier disagreement check validates the two witnesses in about 0.5 seconds, replacing an evaluation-based check that did not finish within 20 minutes. All logs, the release archive, and the artifact map are archived with the development.
 
@@ -226,7 +226,7 @@ The proved statements are narrower than a full FIPS 206 assurance claim. The fin
 
 \begin{enumerate}
 \item \emph{Exact bit-level rejection predicate.} The proved rejection predicates are chosen rational and threshold models over the reference arithmetic. The termination and tail-decay theorems are parameterized over any predicate with positive accepted weight, so the finalized FIPS 206 sampler rules can be instantiated once published; the exact bit-level random-bit consumption and tolerances are not claimed.
-\item \emph{Relative-error bound for the approximate exponential.} We certify a relative error of at most $2^{-43}$ for $\mathrm{approxExpP63}$ against the 48-term alternating expansion of $e^{-z}$ on $0 \le z \le 0.7$ and $2^{62} \le ccs < 2^{64}$. The alternating tail is proved in Lean core to be at most $(0.7)^{49}/49! < 2^{-233}$ for every partial sum $M \ge 49$, and the bound is uniform over those partial sums; a real-valued exponential type is not part of the core library, so the final limit identification remains the standard analytic step. A standalone kernel-checked integer certificate for the interval bound runs in about 20 seconds.
+\item \emph{Relative-error bound for the approximate exponential.} We certify a relative error of at most $2^{-43}$ for $\mathrm{approxExpP63}$ against the 48-term alternating expansion of $e^{-z}$ on $0 \le z \le 0.7$ and $2^{62} \le ccs < 2^{64}$. The alternating tail is proved in Lean core to be at most $(0.7)^{49}/49! < 2^{-233}$ for every partial sum $M \ge 49$, and the bound is uniform over those partial sums; a real-valued exponential type is not part of the core library, so the final limit identification remains the standard analytic step. The interval bound is certified by a kernel-checked integer certificate wired into the main polynomial bound; the check runs in about 20 seconds.
 \item \emph{Keygen seed and distribution model.} The keygen validation model is the black-box output check (degree, bounds, NTRU equation), and it is proved equivalent to the keygen model. This matches NIST's direction of validating key generation without exact known-answer matching; exact seed expansion and distribution matching are outside the validation boundary.
 \end{enumerate}
 

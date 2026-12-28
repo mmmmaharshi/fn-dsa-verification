@@ -62,13 +62,13 @@ See `notes/falcon-round3-reference.md`. FIPS 206 remains pending.
      the lower bound `E_48 >= 3/10`; and `approxExpP63_close_seriesM` bounds
      the output against every partial sum `M >= 49`. The identification of
      the limit with `exp(-z)` remains the standard analytic final step.
-   - A standalone kernel-checked integer certificate
-     (`lean/Checks/KernelApproxExpCheck.lean`) replaces the rational
-     interval check with 64-bit-scaled integer arithmetic; it passes
-     kernel `decide` in about 20 seconds (`make test-kernel-approx-exp`).
-     Wiring this certificate into the main theorem is the next cleanup step
-     (the current theorem still uses `native_decide` for its rational
-     interval check).
+   - The rational interval check is now replaced by a kernel-checked
+     integer certificate wired into the main polynomial bound
+     (`poly_qList48_bound_kernel`, `checkAllK_true` in `ApproxExpError.lean`);
+     it passes kernel `decide` in about 20 seconds (`make
+     test-kernel-approx-exp`). Remaining `native_decide` uses in the support
+     chain are the concrete coefficient-closeness check, closed rational
+     constant comparisons, and the `eList48` lower-bound finite check.
 
 3. **Full FIPS keygen seed/distribution model** (recast by the NIST plan):
    - NIST's 28 Sep 2026 plan validates keygen black-box (ePrint 2026/954).

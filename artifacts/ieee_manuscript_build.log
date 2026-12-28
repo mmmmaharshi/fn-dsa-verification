@@ -527,7 +527,8 @@ es ignored
 }{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}] [2] [3]
 Underfull \hbox (badness 1371) in paragraph at lines 229--230
 []\OT1/ptm/m/it/10 Relative-error bound for the ap-prox-i-mate ex-po-nen-
-[4]
+
+Underfull \vbox (badness 10000) has occurred while \output is active [4]
 Underfull \hbox (badness 5667) in paragraph at lines 243--244
 []\OT1/ptm/m/n/10 The for-mal de-vel-op-ment, ar-ti-fact map, check logs,
 
@@ -564,5 +565,5 @@ ic/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/u
 tmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on ieee-manuscript.pdf (5 pages, 231106 bytes).
+Output written on ieee-manuscript.pdf (5 pages, 231195 bytes).
 Transcript written on ieee-manuscript.log.

@@ -283,45 +283,526 @@ def qList48 : List Rat :=
 
 def intervalMid (i : Nat) : Rat := ((2*i+1 : Nat) : Rat) / 40
 
-def intervalBoundOk (coeffs : List Rat) (i : Nat) : Bool :=
-  decide (evalBound (shiftPoly coeffs (intervalMid i)) ((1 : Rat) / 40) ≤
-    (1 : Rat) / (2^48 : Nat))
 
-def approxExpCheck (coeffs : List Rat) : Bool :=
-  (List.range 14).all (intervalBoundOk coeffs)
 
-theorem intervalBoundOk_sound {coeffs : List Rat} {i : Nat}
-    (h : intervalBoundOk coeffs i = true) :
-    evalBound (shiftPoly coeffs (intervalMid i)) ((1 : Rat)/40) ≤
-      (1 : Rat) / (2^48 : Nat) := by
-  unfold intervalBoundOk at h
-  exact of_decide_eq_true h
+def QInt64 : List Int := [0, 94208, 354304, -5854037, -10259627, 102056578, 95448953, -753819065, -377567994, 2685332740, 630213100, -4563687479, -256471222, 2962370717, -211597908, 14106527, -881658, 51862, -2881, 152, -8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
-theorem approxExpCheck_true : approxExpCheck qList48 = true := by native_decide
+def DInt64 : Nat := 18446744073709551616
 
-theorem poly_bound_of_check (coeffs : List Rat)
-    (hall : approxExpCheck coeffs = true)
-    (z : Rat) (h0 : 0 ≤ z) (hL : z ≤ 7/10) :
-    (polyEval coeffs z).abs ≤ (1 : Rat) / (2^48 : Nat) := by
-  obtain ⟨i, hi, hzi⟩ := exists_interval z h0 hL
-  unfold approxExpCheck at hall
-  have hmem : i ∈ List.range 14 := List.mem_range.mpr hi
-  have hcheck : intervalBoundOk coeffs i = true :=
-    (List.all_eq_true.mp hall) i hmem
-  have hbound : evalBound (shiftPoly coeffs (intervalMid i)) ((1 : Rat)/40) ≤
-      (1 : Rat) / (2^48 : Nat) := intervalBoundOk_sound hcheck
-  have heval : polyEval coeffs z =
-      polyEval (shiftPoly coeffs (intervalMid i)) (z - intervalMid i) := by
-    rw [polyEval_shiftPoly]
-    congr 1
+
+def toR (l : List Int) : List Rat := l.map (fun (a : Int) => (a : Rat))
+
+def mulLinearInt (R : List Int) (p : Int) : List Int :=
+  List.zipWith (· + ·) ((R.map (fun a => p * a)) ++ [0])
+    (0 :: R.map (fun a => 40 * a))
+
+def addToHeadInt (d : Int) : List Int → List Int
+  | [] => [d]
+  | a :: as => (a + d) :: as
+
+def shiftScaleInt (p : Int) : List Int → List Int
+  | [] => []
+  | q :: rest =>
+      addToHeadInt (q * (40 ^ rest.length)) (mulLinearInt (shiftScaleInt p rest) p)
+
+theorem polyEval_zipWith_add (a b : List Rat) (w : Rat)
+    (hlen : a.length = b.length) :
+    polyEval (List.zipWith (· + ·) a b) w = polyEval a w + polyEval b w := by
+  induction a generalizing b with
+  | nil =>
+      cases b with
+      | nil => simp [polyEval]; grind
+      | cons y ys => simp at hlen
+  | cons x xs ih =>
+      cases b with
+      | nil => simp at hlen
+      | cons y ys =>
+          simp only [List.zipWith, polyEval]
+          have hlen' : xs.length = ys.length := by simpa using hlen
+          rw [ih ys hlen']
+          grind
+
+theorem polyEval_scale_map (c w : Rat) (l : List Rat) :
+    polyEval (l.map (fun a => c * a)) w = c * polyEval l w := by
+  induction l with
+  | nil => simp [polyEval]
+  | cons a rest ih =>
+      simp only [List.map_cons, polyEval, ih]
+      grind
+
+theorem polyEval_append_zero (l : List Rat) (w : Rat) :
+    polyEval (l ++ [0]) w = polyEval l w := by
+  induction l with
+  | nil => simp [polyEval]; grind
+  | cons a rest ih =>
+      simp only [List.cons_append, polyEval]
+      rw [ih]
+
+theorem toR_map_intMul (l : List Int) (p : Int) :
+    toR (l.map (fun a => p * a)) = (toR l).map (fun a => (p : Rat) * a) := by
+  unfold toR
+  induction l with
+  | nil => simp
+  | cons a rest ih =>
+      simp only [List.map_cons]
+      rw [Rat.intCast_mul, ih]
+
+theorem toR_zipWith_addInt (l1 l2 : List Int) :
+    toR (List.zipWith (· + ·) l1 l2) =
+      List.zipWith (· + ·) (toR l1) (toR l2) := by
+  unfold toR
+  rw [List.map_zipWith]
+  have h : List.zipWith (fun x y : Int => ((x + y : Int) : Rat)) l1 l2 =
+      List.zipWith (fun x y : Int => (x : Rat) + (y : Rat)) l1 l2 := by
+    revert l2
+    induction l1 with
+    | nil => intro l2; cases l2 <;> simp
+    | cons x xs ih =>
+        intro l2
+        cases l2 with
+        | nil => simp
+        | cons y ys =>
+            simp only [List.zipWith]
+            rw [Rat.intCast_add, ih ys]
+  rw [h]
+  rw [List.zipWith_map]
+
+theorem polyEval_toR_mulLinearInt (R : List Int) (p : Int) (w : Rat) :
+    polyEval (toR (mulLinearInt R p)) w =
+      ((p : Rat) + 40 * w) * polyEval (toR R) w := by
+  unfold mulLinearInt
+  rw [toR_zipWith_addInt]
+  have hlen : (toR ((R.map (fun a => p * a)) ++ [0])).length =
+      (toR (0 :: R.map (fun a => 40 * a))).length := by
+    simp [toR]
+  rw [polyEval_zipWith_add _ _ w hlen]
+  -- eval first component
+  have hfirst : polyEval (toR ((R.map (fun a => p * a)) ++ [0])) w =
+      (p : Rat) * polyEval (toR R) w := by
+    have h1 : toR ((R.map (fun a => p * a)) ++ [0]) =
+        (toR (R.map (fun a => p * a))) ++ [(0 : Rat)] := by
+      unfold toR
+      simp [List.map_append]
+    rw [h1, polyEval_append_zero, toR_map_intMul, polyEval_scale_map]
+  have hsecond : polyEval (toR (0 :: R.map (fun a => 40 * a))) w =
+      (40 : Rat) * w * polyEval (toR R) w := by
+    have h2 : toR (0 :: R.map (fun a => 40 * a)) =
+        (0 : Rat) :: toR (R.map (fun a => 40 * a)) := by simp [toR]
+    rw [h2]
+    simp only [polyEval, Rat.zero_add]
+    rw [toR_map_intMul, polyEval_scale_map]
     grind
-  rw [heval]
-  have hh : (0 : Rat) ≤ (1 : Rat)/40 := by grind
-  exact Rat.le_trans (polyEval_abs_le_bound (shiftPoly coeffs (intervalMid i)) (z - intervalMid i) ((1:Rat)/40) hh hzi) hbound
+  rw [hfirst, hsecond]
+  grind
 
-theorem poly_qList48_bound (z : Rat) (h0 : 0 ≤ z) (hL : z ≤ 7/10) :
-    (polyEval qList48 z).abs ≤ (1 : Rat) / (2^48 : Nat) :=
-  poly_bound_of_check qList48 approxExpCheck_true z h0 hL
+theorem rat_natCast_pow (a n : Nat) : ((a ^ n : Nat) : Rat) = (a : Rat)^n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      rw [Nat.pow_succ, Rat.natCast_mul, ih, Rat.pow_succ]
+
+theorem polyEval_toR_addToHeadInt (d : Int) (R : List Int) (w : Rat) :
+    polyEval (toR (addToHeadInt d R)) w = (d : Rat) + polyEval (toR R) w := by
+  cases R with
+  | nil => simp [addToHeadInt, toR, polyEval]
+  | cons a as =>
+      simp only [addToHeadInt, toR, List.map_cons, polyEval]
+      rw [Rat.intCast_add]
+      grind
+
+theorem polyEval_toR_shiftScaleInt (Q : List Int) (p : Int) (w : Rat) :
+    polyEval (toR (shiftScaleInt p Q)) w =
+      (40 : Rat)^(Q.length - 1) *
+        polyEval (toR Q) (((p : Rat) + 40 * w) / 40) := by
+  induction Q with
+  | nil => simp [shiftScaleInt, toR, polyEval]
+  | cons q rest ih =>
+      cases rest with
+      | nil =>
+          simp [shiftScaleInt, addToHeadInt, mulLinearInt, toR, polyEval]
+      | cons a as =>
+          have hrest := ih
+          have hexp : (a :: as).length - 1 = as.length := rfl
+          simp only [hexp] at hrest
+          change polyEval (toR (addToHeadInt (q * (40 ^ (a :: as).length))
+            (mulLinearInt (shiftScaleInt p (a :: as)) p))) w = _
+          rw [polyEval_toR_addToHeadInt, polyEval_toR_mulLinearInt]
+          rw [hrest]
+          have hqcast : ((q * (40 ^ (a :: as).length) : Int) : Rat) =
+              (q : Rat) * (40 : Rat)^(a :: as).length := by
+            rw [Rat.intCast_mul]
+            exact congrArg (fun t : Rat => (q : Rat) * t)
+              (rat_natCast_pow (40 : Nat) (a :: as).length)
+          rw [hqcast]
+          have hpoly : polyEval (toR (q :: a :: as)) (((p : Rat) + 40 * w) / 40) =
+              (q : Rat) + (((p : Rat) + 40 * w) / 40) *
+                polyEval (toR (a :: as)) (((p : Rat) + 40 * w) / 40) := rfl
+          rw [hpoly]
+          have hqa : (40 : Rat)^((a :: as).length) =
+              (40 : Rat) * (40 : Rat)^as.length := by
+            have hlen1 : (a :: as).length = as.length + 1 := by simp
+            rw [hlen1, Rat.pow_succ, Rat.mul_comm]
+          rw [hqa]
+          have hlenq : (q :: a :: as).length - 1 = as.length + 1 := by simp
+          rw [hlenq, Rat.pow_succ]
+          grind
+
+
+
+def absBoundPoly : List Int → Nat
+  | [] => 0
+  | a :: rest => a.natAbs * 40^rest.length + absBoundPoly rest
+
+theorem rat_abs_intCast (a : Int) : ((a : Rat)).abs = (a.natAbs : Rat) := by
+  cases a with
+  | ofNat n =>
+      have h : ((Int.ofNat n : Int) : Rat) = (n : Rat) := rfl
+      rw [h]
+      have hnn : (0 : Rat) ≤ (n : Rat) := Rat.natCast_nonneg
+      rw [Rat.abs_of_nonneg hnn]
+      rfl
+  | negSucc n =>
+      have h : ((Int.negSucc n : Int) : Rat) = -((n+1 : Nat) : Rat) := by
+        rw [show Int.negSucc n = -(Int.ofNat (n+1)) by rfl]
+        rfl
+      rw [h, Rat.abs_neg]
+      have hnn : (0 : Rat) ≤ ((n+1 : Nat) : Rat) := Rat.natCast_nonneg
+      rw [Rat.abs_of_nonneg hnn]
+      rfl
+
+theorem evalBound_toR (S : List Int) :
+    evalBound (toR S) ((1 : Rat)/40) =
+      (absBoundPoly S : Rat) / (40 : Rat)^(S.length - 1) := by
+  induction S with
+  | nil => simp [toR, absBoundPoly, evalBound]; grind
+  | cons a rest ih =>
+      cases rest with
+      | nil =>
+          simp [toR, absBoundPoly, evalBound]
+          rw [rat_abs_intCast]
+          grind
+      | cons b rs =>
+          change ((a : Rat)).abs + ((1 : Rat)/40) *
+              evalBound (toR (b :: rs)) ((1 : Rat)/40) =
+            (absBoundPoly (a :: b :: rs) : Rat) /
+              (40 : Rat)^((a :: b :: rs).length - 1)
+          rw [rat_abs_intCast, ih]
+          have hB : absBoundPoly (a :: b :: rs) =
+              a.natAbs * 40^((b :: rs).length) + absBoundPoly (b :: rs) := rfl
+          have hlen : (a :: b :: rs).length - 1 = (b :: rs).length := by simp
+          rw [hB, hlen]
+          have hlenRest : (b :: rs).length = rs.length + 1 := rfl
+          have hlenSub : (b :: rs).length - 1 = rs.length := by simp
+          have hpow : (40 : Rat)^((b :: rs).length) =
+              (40 : Rat) * (40 : Rat)^((b :: rs).length - 1) := by
+            rw [hlenSub, hlenRest, Rat.pow_succ, Rat.mul_comm]
+          rw [hpow]
+          have hcast : ((a.natAbs * 40 ^ (b :: rs).length : Nat) : Rat) =
+              (a.natAbs : Rat) *
+                ((40 : Rat) * (40 : Rat)^((b :: rs).length - 1)) := by
+            rw [Rat.natCast_mul, rat_natCast_pow]
+            change (a.natAbs : Rat) * (40 : Rat)^((b :: rs).length) = _
+            rw [hpow]
+          rw [Rat.natCast_add, hcast]
+          have hpowpos : (0 : Rat) < (40 : Rat)^((b :: rs).length - 1) :=
+            Rat.pow_pos (by grind : (0 : Rat) < 40)
+          have hne : (40 : Rat)^((b :: rs).length - 1) ≠ 0 := Rat.ne_of_gt hpowpos
+          have h40ne : (40 : Rat) ≠ 0 := by grind
+          simp only [Rat.div_def]
+          grind
+
+
+def intervalCheckK (i : Nat) : Bool :=
+  let p : Int := (2 * i + 1 : Nat)
+  let S := shiftScaleInt p QInt64
+  decide (absBoundPoly S * 2^49 ≤ DInt64 * 40^(2*48))
+
+def checkAllK : Bool := (List.range 14).all intervalCheckK
+
+set_option maxRecDepth 100000 in
+theorem checkAllK_true : checkAllK = true := by decide
+
+
+theorem polyEval_toR_abs_le (S : List Int) (w : Rat) (hw : w.abs ≤ (1 : Rat)/40) :
+    (polyEval (toR S) w).abs ≤
+      (absBoundPoly S : Rat) / (40 : Rat)^(S.length - 1) := by
+  have hh : (0 : Rat) ≤ (1 : Rat)/40 := by grind
+  have h := polyEval_abs_le_bound (toR S) w ((1 : Rat)/40) hh hw
+  rwa [evalBound_toR S] at h
+
+def Qrat64 : List Rat := QInt64.map (fun (a : Int) => (a : Rat) / (2^64 : Nat))
+
+theorem qrat_eq_scaled (z : Rat) :
+    polyEval Qrat64 z = polyEval (toR QInt64) z / (2^64 : Nat) := by
+  have hlist : Qrat64 =
+      (toR QInt64).map (fun a => ((1 : Rat)/(2^64 : Nat)) * a) := by
+    unfold Qrat64 toR
+    induction QInt64 with
+    | nil => rfl
+    | cons a as ih =>
+        simp only [List.map_cons]
+        have e : ((a : Rat) / (2^64 : Nat)) =
+            ((1 : Rat)/(2^64 : Nat)) * (a : Rat) := by grind
+        rw [e, ih]
+  rw [hlist, polyEval_scale_map, Rat.div_def]
+  grind
+
+def closeCheckK : Bool :=
+  (List.range 49).all (fun k =>
+    decide ((qList48.getD k 0 - ((QInt64.getD k 0 : Rat) / (2^64 : Nat))).abs ≤
+      (1 : Rat)/(2^64 : Nat)))
+
+theorem closeCheckK_true : closeCheckK = true := by native_decide
+
+theorem polyEval_sub_abs_le (l1 l2 : List Rat) (eps z : Rat)
+    (hlen : l1.length = l2.length) (heps : 0 ≤ eps) (hz : z.abs ≤ 1)
+    (h : ∀ i (hi : i < l1.length), (l1.getD i 0 - l2.getD i 0).abs ≤ eps) :
+    (polyEval l1 z - polyEval l2 z).abs ≤ (l1.length : Rat) * eps := by
+  induction l1 generalizing l2 with
+  | nil =>
+      cases l2 with
+      | nil => simp [polyEval]; grind
+      | cons b bs => simp at hlen
+  | cons a as ih =>
+      cases l2 with
+      | nil => simp at hlen
+      | cons b bs =>
+          have hlen' : as.length = bs.length := by simpa using hlen
+          have hstep : (a - b).abs ≤ eps := by
+            have := h 0 (by simp)
+            simpa using this
+          have htail : ∀ i (hi : i < as.length),
+              (as.getD i 0 - bs.getD i 0).abs ≤ eps := by
+            intro i hi
+            have := h (i+1) (by simp [hi])
+            simpa using this
+          have hih : (polyEval as z - polyEval bs z).abs ≤ (as.length : Rat) * eps := by
+            exact ih bs hlen' htail
+          have hprod : (z * (polyEval as z - polyEval bs z)).abs ≤
+              (as.length : Rat) * eps := by
+            rw [rat_abs_mul]
+            have h1 : z.abs * (polyEval as z - polyEval bs z).abs ≤
+                1 * (polyEval as z - polyEval bs z).abs :=
+              Rat.mul_le_mul_of_nonneg_right hz Rat.abs_nonneg
+            have h2 : 1 * (polyEval as z - polyEval bs z).abs ≤
+                1 * ((as.length : Rat) * eps) :=
+              Rat.mul_le_mul_of_nonneg_left hih (by grind)
+            have h3 : 1 * ((as.length : Rat) * eps) = (as.length : Rat) * eps := Rat.one_mul _
+            rw [h3] at h2
+            exact Rat.le_trans h1 h2
+          have heval : polyEval (a :: as) z - polyEval (b :: bs) z =
+              (a - b) + z * (polyEval as z - polyEval bs z) := by
+            simp only [polyEval]; grind
+          rw [heval]
+          have htri := rat_abs_add_le (a - b) (z * (polyEval as z - polyEval bs z))
+          have hsum : eps + (as.length : Rat) * eps = ((a :: as).length : Rat) * eps := by
+            rw [show (a :: as).length = as.length + 1 by simp]
+            have hcast : ((as.length + 1 : Nat) : Rat) = (as.length : Rat) + 1 := by
+              rw [Rat.natCast_add]; rfl
+            rw [hcast, Rat.add_mul, Rat.one_mul]
+            grind
+          have h1 := Rat.add_le_add_right (c := (z * (polyEval as z - polyEval bs z)).abs) |>.mpr hstep
+          have h2 := Rat.add_le_add_left (c := eps) |>.mpr hprod
+          have h3 := Rat.le_trans htri (Rat.le_trans h1 h2)
+          rw [hsum] at h3
+          exact h3
+
+theorem mulLinearInt_length (R : List Int) (p : Int) :
+    (mulLinearInt R p).length = R.length + 1 := by
+  unfold mulLinearInt
+  rw [List.length_zipWith]
+  simp
+
+theorem addToHeadInt_length (d : Int) (R : List Int) :
+    (addToHeadInt d R).length = if R.length = 0 then 1 else R.length := by
+  cases R with
+  | nil => simp [addToHeadInt]
+  | cons a as => simp [addToHeadInt]
+
+theorem shiftScaleInt_length (p : Int) (Q : List Int) :
+    (shiftScaleInt p Q).length = Q.length := by
+  induction Q with
+  | nil => simp [shiftScaleInt]
+  | cons q rest ih =>
+      simp only [shiftScaleInt]
+      rw [addToHeadInt_length]
+      by_cases h : (mulLinearInt (shiftScaleInt p rest) p).length = 0
+      · -- length never 0
+        exfalso
+        rw [mulLinearInt_length] at h
+        omega
+      · simp only [h, ite_false]
+        rw [mulLinearInt_length, ih]
+        simp [List.length_cons]
+
+theorem rat_pow_add (a : Rat) (m n : Nat) : a^(m+n) = a^m * a^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [← Nat.add_assoc, Rat.pow_succ, ih, Rat.pow_succ]
+      grind
+
+theorem poly_qList_Qrat_bound (z : Rat) (hz0 : 0 ≤ z) (hzL : z ≤ (7:Rat)/10) :
+    (polyEval Qrat64 z).abs ≤ (1 : Rat)/(2^49 : Nat) := by
+  -- 1. interval selection
+  obtain ⟨i, hi, hzi⟩ := exists_interval z hz0 hzL
+  let p : Int := (2 * i + 1 : Nat)
+  let w : Rat := z - intervalMid i
+  have hw : w.abs ≤ (1 : Rat)/40 := hzi
+  have hS : shiftScaleInt p QInt64 = shiftScaleInt p QInt64 := rfl
+  have hcheck : intervalCheckK i = true := by
+    have hall := checkAllK_true
+    unfold checkAllK at hall
+    exact (List.all_eq_true.mp hall) i (List.mem_range.mpr hi)
+  unfold intervalCheckK at hcheck
+  have hboundNat : absBoundPoly (shiftScaleInt p QInt64) * 2^49 ≤
+      DInt64 * 40^(2*48) := of_decide_eq_true hcheck
+  have hlenQ : QInt64.length = 49 := by decide
+  have hshift := polyEval_toR_shiftScaleInt QInt64 p w
+  have hpw : ((p : Rat) + 40 * w) / 40 = z := by
+    dsimp [p, w]
+    change ((((2 * i + 1 : Nat) : Int) : Rat) + 40 *
+      (z - ((2 * i + 1 : Nat) : Rat) / 40)) / 40 = z
+    have hcast : (((2 * i + 1 : Nat) : Int) : Rat) =
+        ((2 * i + 1 : Nat) : Rat) := by rfl
+    rw [hcast]
+    grind
+  rw [hpw, hlenQ] at hshift
+  have habsS := polyEval_toR_abs_le (shiftScaleInt p QInt64) w hw
+  -- combine
+  have hpowpos : (0 : Rat) < (40 : Rat)^48 := Rat.pow_pos (by grind : (0:Rat)<40)
+  have hevalq : (polyEval (toR QInt64) z).abs =
+      (polyEval (toR (shiftScaleInt p QInt64)) w).abs / (40 : Rat)^48 := by
+    rw [hshift, rat_abs_mul]
+    have h40 : ((40 : Rat)^48).abs = (40 : Rat)^48 := Rat.abs_of_nonneg (Rat.le_of_lt hpowpos)
+    rw [h40]
+    have hne40 : (40 : Rat)^48 ≠ 0 := Rat.ne_of_gt hpowpos
+    rw [Rat.div_def]
+    have hc := Rat.mul_inv_cancel ((40 : Rat)^48) hne40
+    grind
+  -- bounds
+  have hplain : (polyEval Qrat64 z).abs =
+      (polyEval (toR QInt64) z).abs / (2^64 : Nat) := by
+    rw [qrat_eq_scaled, Rat.div_def]
+    have hpos2 : (0 : Rat) < (2^64 : Nat) := by grind
+    have hinv : (0 : Rat) ≤ (((2^64 : Nat) : Rat))⁻¹ :=
+      Rat.le_of_lt (Rat.inv_pos.mpr hpos2)
+    have habs : ((((2^64 : Nat) : Rat))⁻¹).abs = (((2^64 : Nat) : Rat))⁻¹ :=
+      Rat.abs_of_nonneg hinv
+    rw [rat_abs_mul, habs, Rat.div_def]
+  have hQbound : (polyEval (toR QInt64) z).abs ≤
+      ((absBoundPoly (shiftScaleInt p QInt64) : Nat) : Rat) / (40 : Rat)^(2*48) := by
+    have hb := habsS
+    have hlenS : (shiftScaleInt p QInt64).length = 49 := by
+      rw [shiftScaleInt_length, hlenQ]
+    rw [hlenS] at hb
+    rw [hevalq]
+    have hinvpos : (0 : Rat) ≤ (((40 : Rat)^48))⁻¹ :=
+      Rat.le_of_lt (Rat.inv_pos.mpr hpowpos)
+    have hm := Rat.mul_le_mul_of_nonneg_right hb hinvpos
+    have hne40 : (40 : Rat)^48 ≠ 0 := Rat.ne_of_gt hpowpos
+    have hprod : (((absBoundPoly (shiftScaleInt p QInt64) : Nat) : Rat) /
+          (40 : Rat)^48) * ((40 : Rat)^48)⁻¹ =
+        ((absBoundPoly (shiftScaleInt p QInt64) : Nat) : Rat) /
+          (40 : Rat)^(2*48) := by
+      rw [Rat.div_def]
+      have hpow2 : (40 : Rat)^(2*48) = (40 : Rat)^48 * (40 : Rat)^48 := by
+        rw [show 2*48 = 48 + 48 by decide, rat_pow_add]
+      rw [hpow2, Rat.div_def]
+      grind
+    rw [Rat.div_def]
+    exact Rat.le_trans hm (by rw [hprod]; exact Rat.le_refl)
+  have hBR : ((absBoundPoly (shiftScaleInt p QInt64) : Nat) : Rat) * ((2^49 : Nat) : Rat) ≤
+      ((2^64 : Nat) : Rat) * (40 : Rat)^(2*48) := by
+    have hc := Rat.natCast_le_natCast.mpr hboundNat
+    rw [Rat.natCast_mul, Rat.natCast_mul] at hc
+    have hp40 : (((40 ^ (2*48) : Nat)) : Rat) = (40 : Rat)^(2*48) :=
+      rat_natCast_pow 40 (2*48)
+    have hD : ((DInt64 : Nat) : Rat) = ((2^64 : Nat) : Rat) := by
+      dsimp [DInt64]
+    rw [hp40, hD] at hc
+    exact hc
+  rw [hplain]
+  rw [Rat.div_def]
+  have hpos2 : (0 : Rat) < (2^64 : Nat) := by grind
+  have hm2 := Rat.mul_le_mul_of_nonneg_right hQbound
+    (Rat.le_of_lt (Rat.inv_pos.mpr hpos2))
+  have hfinal : (((absBoundPoly (shiftScaleInt p QInt64) : Nat) : Rat) /
+        (40 : Rat)^(2*48)) * (((2^64 : Nat) : Rat))⁻¹ ≤
+      ((1 : Rat)/(2^49 : Nat)) := by
+    rw [Rat.div_def]
+    have h2ne : (((2^64 : Nat)) : Rat) ≠ 0 := by grind
+    have hpowne : (40 : Rat)^(2*48) ≠ 0 := by
+      exact Rat.ne_of_gt (Rat.pow_pos (by grind : (0:Rat) < 40))
+    have hc2 : (((2^49 : Nat)) : Rat) ≠ 0 := by grind
+    rw [Rat.div_def]
+    grind
+  exact Rat.le_trans hm2 hfinal
+
+
+theorem qList48_length : qList48.length = 49 := by decide
+
+theorem Qrat64_length : Qrat64.length = 49 := by decide
+
+theorem getD_Qrat64 (i : Nat) :
+    Qrat64.getD i 0 = (QInt64.getD i 0 : Rat) / (2^64 : Nat) := by
+  unfold Qrat64
+  have h : (List.map (fun (a : Int) => (a : Rat) / (2^64 : Nat)) QInt64).getD i 0 =
+      (fun (a : Int) => (a : Rat) / (2^64 : Nat)) (QInt64.getD i 0) := by
+    induction QInt64 generalizing i with
+    | nil => simp; grind
+    | cons a as ih =>
+        cases i with
+        | zero => simp
+        | succ j =>
+            simp only [List.getD]
+            simp only [List.getElem?_cons_succ, List.map]
+            -- use ih
+            have := ih j
+            simpa [List.getD] using this
+  exact h
+
+theorem poly_qList48_bound_kernel (z : Rat) (hz0 : 0 ≤ z) (hzL : z ≤ (7:Rat)/10) :
+    (polyEval qList48 z).abs ≤ (1 : Rat)/(2^48 : Nat) := by
+  have hQ := poly_qList_Qrat_bound z hz0 hzL
+  have hlen : qList48.length = Qrat64.length := by
+    rw [qList48_length, Qrat64_length]
+  have heps : (0 : Rat) ≤ (1 : Rat)/(2^64 : Nat) := by grind
+  have hz1 : z.abs ≤ 1 := by
+    rw [Rat.abs_of_nonneg hz0]
+    grind
+  have hclose : ∀ i (hi : i < qList48.length),
+      (qList48.getD i 0 - Qrat64.getD i 0).abs ≤ (1 : Rat)/(2^64 : Nat) := by
+    intro i hi
+    have hlt : i < 49 := by rwa [qList48_length] at hi
+    have hmem : i ∈ List.range 49 := List.mem_range.mpr hlt
+    have hdec := (List.all_eq_true.mp closeCheckK_true) i hmem
+    have hb := of_decide_eq_true hdec
+    rw [getD_Qrat64]
+    exact hb
+  have hdiff := polyEval_sub_abs_le qList48 Qrat64 ((1 : Rat)/(2^64 : Nat)) z
+    hlen heps hz1 hclose
+  have htri := rat_abs_add_le (polyEval qList48 z - polyEval Qrat64 z)
+    (polyEval Qrat64 z)
+  have heq : polyEval qList48 z - polyEval Qrat64 z + polyEval Qrat64 z =
+      polyEval qList48 z := by grind
+  rw [heq] at htri
+  rw [qList48_length] at hdiff
+  have hbound : (1 : Rat)/(2^49 : Nat) + (49 : Rat) * ((1 : Rat)/(2^64 : Nat)) ≤
+      (1 : Rat)/(2^48 : Nat) := by native_decide
+  have hsum2 : (polyEval Qrat64 z).abs + (polyEval qList48 z - polyEval Qrat64 z).abs ≤
+      (1 : Rat)/(2^49 : Nat) + (49 : Rat) * ((1 : Rat)/(2^64 : Nat)) := by
+    have hinner : (polyEval qList48 z - polyEval Qrat64 z).abs ≤
+        (49 : Rat) * ((1 : Rat)/(2^64 : Nat)) := hdiff
+    have h1 := Rat.add_le_add_right (c := (polyEval qList48 z - polyEval Qrat64 z).abs) |>.mpr hQ
+    have h2 := Rat.add_le_add_left (c := (1 : Rat)/(2^49 : Nat)) |>.mpr hinner
+    exact Rat.le_trans h1 h2
+  exact Rat.le_trans htri (Rat.le_trans (by
+    have hcomm : (polyEval qList48 z - polyEval Qrat64 z).abs +
+        (polyEval Qrat64 z).abs = (polyEval Qrat64 z).abs +
+        (polyEval qList48 z - polyEval Qrat64 z).abs := Rat.add_comm _ _
+    rw [hcomm]; exact hsum2) hbound)
+
 
 
 def eList48 : List Rat :=
@@ -827,7 +1308,7 @@ theorem approxExpP63_relative_error_E
     have h1 := Rat.le_trans ha hb
     simpa using h1
   let Q := polyEval qList48 z
-  have hQ : Q.abs ≤ (1 : Rat)/(2^48 : Nat) := poly_qList48_bound z hz0 hzL
+  have hQ : Q.abs ≤ (1 : Rat)/(2^48 : Nat) := poly_qList48_bound_kernel z hz0 hzL
   have hP_eq : polyEval pList13 z = E + Q := by
     dsimp [Q, E]
     rw [pPoly_eq_e_add_q]

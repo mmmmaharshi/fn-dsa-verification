@@ -3088,6 +3088,19 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _q
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [302/310] Replayed FixedPoint.ApproxExpError
+warning: FixedPoint/ApproxExpError.lean:558:36: Variable name `heps` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heps
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FixedPoint/ApproxExpError.lean:559:14: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
 ⚠ [306/310] Replayed FixedPoint.ExpTail
 warning: FixedPoint/ExpTail.lean:198:8: `simp` already closes the goal
 

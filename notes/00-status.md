@@ -2537,3 +2537,17 @@ Last updated: 2026-12-26
   certificate into it is the next cleanup.
 - `make lean`: 310 jobs, build successful; 2,711 theorems/lemmas in 67,307
   lines; zero `sorry`.
+
+## Kernel certificate wired into main polynomial bound (2026-12-28)
+
+- Merged the soundness proof for the 64-bit-scaled integer interval
+  certificate into `ApproxExpError.lean`: `shiftScaleInt` evaluation,
+  `absBoundPoly` bounds, rational closeness of `qList48` to `Qrat64`, and
+  `poly_qList48_bound_kernel`.
+- `approxExpP63_relative_error_E` now uses
+  `poly_qList48_bound_kernel`/`checkAllK_true` (kernel `decide`) instead of
+  the removed `approxExpCheck_true`/`native_decide` rational interval check.
+- `lean/Checks/KernelApproxExpCheck.lean` now re-checks `checkAllK` directly;
+  `make test-kernel-approx-exp` exits 0 and prints `true` (~20 s).
+- `make lean`: 310 jobs, build successful; 2,732 theorems/lemmas in 67,788
+  lines; zero `sorry`.
