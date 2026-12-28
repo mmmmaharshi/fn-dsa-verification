@@ -2551,3 +2551,17 @@ Last updated: 2026-12-26
   `make test-kernel-approx-exp` exits 0 and prints `true` (~20 s).
 - `make lean`: 310 jobs, build successful; 2,732 theorems/lemmas in 67,788
   lines; zero `sorry`.
+
+## Native check cleanup pass (2026-12-28)
+
+- Replaced closed rational `native_decide` checks in `ApproxExpError.lean`
+  with `grind`/explicit rational proofs and made `eList48`/`qList48`
+  formulaic (`eCoeffF`/`factF`), so `ePrefix 48 = eList48` is `rfl` and the
+  `eList48` lower bound is proved from the alternating-series lemma
+  (`expPartial48_ge`) instead of `lowerCheck`.
+- Moved the alternating-series primitive and tail lemmas into
+  `ApproxExpError.lean` (shared by `ExpTail.lean`).
+- Verified `make lean`: 310 jobs; `make test-kernel-approx-exp`: exit 0,
+  `true`.
+- One `native_decide` remains: `closeCheckK_true` (49 concrete coefficient
+  closeness inequalities between `qList48` and `QInt64/2^64`).

@@ -140,6 +140,18 @@ def pList13 : List Rat :=
     (-(233346759686 : Rat) / (2^63 : Nat)),
     ((19127174051 : Rat) / (2^63 : Nat)) ]
 
+def factF : Nat → Nat
+  | 0 => 1
+  | n + 1 => (n + 1) * factF n
+
+def eCoeffF (k : Nat) : Rat :=
+  if k % 2 = 0 then (1 : Rat) / (factF k : Nat) else -((1 : Rat) / (factF k : Nat))
+
+def eList48 : List Rat := (List.range 49).map eCoeffF
+
+def qList48 : List Rat :=
+  List.zipWith (fun a b => a - b) (pList13 ++ List.replicate 36 (0 : Rat)) eList48
+
 def tailCoeffs : List Nat :=
   [ 233346759686,
     2542029181962,
@@ -208,7 +220,11 @@ theorem exists_interval (z : Rat) (h0 : 0 ≤ z) (hL : z ≤ 7/10) :
       have heq : z * 20 = 14 := Rat.le_antisymm h20le h2
       grind
     rw [hz_eq]
-    native_decide
+    have hzabs : ((7 : Rat)/10 - (((2*13+1 : Nat)) : Rat)/40).abs = (1 : Rat)/40 := by
+      have hval : (7 : Rat)/10 - (((2*13+1 : Nat)) : Rat)/40 = (1 : Rat)/40 := by grind
+      rw [hval, Rat.abs_of_nonneg (by grind : (0 : Rat) ≤ (1 : Rat)/40)]
+    rw [hzabs]
+    exact Rat.le_refl
   · have hk13 : k ≤ 13 := by omega
     let i : Nat := k.toNat
     have hki : (i : Int) = k := by
@@ -225,60 +241,6 @@ theorem exists_interval (z : Rat) (h0 : 0 ≤ z) (hL : z ≤ 7/10) :
       · have hhi : z * 20 < (i : Rat) + 1 := by simpa [hkiRat] using hk_lt
         grind
 
-
-
-def qList48 : List Rat :=
-[
-  ((0 : Rat) / (1 : Nat)),
-  ((23 : Rat) / (4503599627370496 : Nat)),
-  ((173 : Rat) / (9007199254740992 : Nat)),
-  ((-34301 : Rat) / (108086391056891904 : Nat)),
-  ((-60115 : Rat) / (108086391056891904 : Nat)),
-  ((47839021 : Rat) / (8646911284551352320 : Nat)),
-  ((1073800721 : Rat) / (207525870829232455680 : Nat)),
-  ((-118726502737 : Rat) / (2905362191609254379520 : Nat)),
-  ((-14866739749 : Rat) / (726340547902313594880 : Nat)),
-  ((3806459159521 : Rat) / (26148259724483289415680 : Nat)),
-  ((2233317673691 : Rat) / (65370649311208223539200 : Nat)),
-  ((-177898242537791 : Rat) / (719077142423290458931200 : Nat)),
-  ((-59985413034467 : Rat) / (4314462854539742753587200 : Nat)),
-  ((1 : Rat) / (6227020800 : Nat)),
-  ((-1 : Rat) / (87178291200 : Nat)),
-  ((1 : Rat) / (1307674368000 : Nat)),
-  ((-1 : Rat) / (20922789888000 : Nat)),
-  ((1 : Rat) / (355687428096000 : Nat)),
-  ((-1 : Rat) / (6402373705728000 : Nat)),
-  ((1 : Rat) / (121645100408832000 : Nat)),
-  ((-1 : Rat) / (2432902008176640000 : Nat)),
-  ((1 : Rat) / (51090942171709440000 : Nat)),
-  ((-1 : Rat) / (1124000727777607680000 : Nat)),
-  ((1 : Rat) / (25852016738884976640000 : Nat)),
-  ((-1 : Rat) / (620448401733239439360000 : Nat)),
-  ((1 : Rat) / (15511210043330985984000000 : Nat)),
-  ((-1 : Rat) / (403291461126605635584000000 : Nat)),
-  ((1 : Rat) / (10888869450418352160768000000 : Nat)),
-  ((-1 : Rat) / (304888344611713860501504000000 : Nat)),
-  ((1 : Rat) / (8841761993739701954543616000000 : Nat)),
-  ((-1 : Rat) / (265252859812191058636308480000000 : Nat)),
-  ((1 : Rat) / (8222838654177922817725562880000000 : Nat)),
-  ((-1 : Rat) / (263130836933693530167218012160000000 : Nat)),
-  ((1 : Rat) / (8683317618811886495518194401280000000 : Nat)),
-  ((-1 : Rat) / (295232799039604140847618609643520000000 : Nat)),
-  ((1 : Rat) / (10333147966386144929666651337523200000000 : Nat)),
-  ((-1 : Rat) / (371993326789901217467999448150835200000000 : Nat)),
-  ((1 : Rat) / (13763753091226345046315979581580902400000000 : Nat)),
-  ((-1 : Rat) / (523022617466601111760007224100074291200000000 : Nat)),
-  ((1 : Rat) / (20397882081197443358640281739902897356800000000 : Nat)),
-  ((-1 : Rat) / (815915283247897734345611269596115894272000000000 : Nat)),
-  ((1 : Rat) / (33452526613163807108170062053440751665152000000000 : Nat)),
-  ((-1 : Rat) / (1405006117752879898543142606244511569936384000000000 : Nat)),
-  ((1 : Rat) / (60415263063373835637355132068513997507264512000000000 : Nat)),
-  ((-1 : Rat) / (2658271574788448768043625811014615890319638528000000000 : Nat)),
-  ((1 : Rat) / (119622220865480194561963161495657715064383733760000000000 : Nat)),
-  ((-1 : Rat) / (5502622159812088949850305428800254892961651752960000000000 : Nat)),
-  ((1 : Rat) / (258623241511168180642964355153611979969197632389120000000000 : Nat)),
-  ((-1 : Rat) / (12413915592536072670862289047373375038521486354677760000000000 : Nat)),
-]
 
 
 def intervalMid (i : Nat) : Rat := ((2*i+1 : Nat) : Rat) / 40
@@ -789,7 +751,7 @@ theorem poly_qList48_bound_kernel (z : Rat) (hz0 : 0 ≤ z) (hzL : z ≤ (7:Rat)
   rw [heq] at htri
   rw [qList48_length] at hdiff
   have hbound : (1 : Rat)/(2^49 : Nat) + (49 : Rat) * ((1 : Rat)/(2^64 : Nat)) ≤
-      (1 : Rat)/(2^48 : Nat) := by native_decide
+      (1 : Rat)/(2^48 : Nat) := by grind
   have hsum2 : (polyEval Qrat64 z).abs + (polyEval qList48 z - polyEval Qrat64 z).abs ≤
       (1 : Rat)/(2^49 : Nat) + (49 : Rat) * ((1 : Rat)/(2^64 : Nat)) := by
     have hinner : (polyEval qList48 z - polyEval Qrat64 z).abs ≤
@@ -803,60 +765,6 @@ theorem poly_qList48_bound_kernel (z : Rat) (hz0 : 0 ≤ z) (hzL : z ≤ (7:Rat)
         (polyEval qList48 z - polyEval Qrat64 z).abs := Rat.add_comm _ _
     rw [hcomm]; exact hsum2) hbound)
 
-
-
-def eList48 : List Rat :=
-[
-  ((1 : Rat) / (1 : Nat)),
-  (-(1 : Rat) / (1 : Nat)),
-  ((1 : Rat) / (2 : Nat)),
-  (-(1 : Rat) / (6 : Nat)),
-  ((1 : Rat) / (24 : Nat)),
-  (-(1 : Rat) / (120 : Nat)),
-  ((1 : Rat) / (720 : Nat)),
-  (-(1 : Rat) / (5040 : Nat)),
-  ((1 : Rat) / (40320 : Nat)),
-  (-(1 : Rat) / (362880 : Nat)),
-  ((1 : Rat) / (3628800 : Nat)),
-  (-(1 : Rat) / (39916800 : Nat)),
-  ((1 : Rat) / (479001600 : Nat)),
-  (-(1 : Rat) / (6227020800 : Nat)),
-  ((1 : Rat) / (87178291200 : Nat)),
-  (-(1 : Rat) / (1307674368000 : Nat)),
-  ((1 : Rat) / (20922789888000 : Nat)),
-  (-(1 : Rat) / (355687428096000 : Nat)),
-  ((1 : Rat) / (6402373705728000 : Nat)),
-  (-(1 : Rat) / (121645100408832000 : Nat)),
-  ((1 : Rat) / (2432902008176640000 : Nat)),
-  (-(1 : Rat) / (51090942171709440000 : Nat)),
-  ((1 : Rat) / (1124000727777607680000 : Nat)),
-  (-(1 : Rat) / (25852016738884976640000 : Nat)),
-  ((1 : Rat) / (620448401733239439360000 : Nat)),
-  (-(1 : Rat) / (15511210043330985984000000 : Nat)),
-  ((1 : Rat) / (403291461126605635584000000 : Nat)),
-  (-(1 : Rat) / (10888869450418352160768000000 : Nat)),
-  ((1 : Rat) / (304888344611713860501504000000 : Nat)),
-  (-(1 : Rat) / (8841761993739701954543616000000 : Nat)),
-  ((1 : Rat) / (265252859812191058636308480000000 : Nat)),
-  (-(1 : Rat) / (8222838654177922817725562880000000 : Nat)),
-  ((1 : Rat) / (263130836933693530167218012160000000 : Nat)),
-  (-(1 : Rat) / (8683317618811886495518194401280000000 : Nat)),
-  ((1 : Rat) / (295232799039604140847618609643520000000 : Nat)),
-  (-(1 : Rat) / (10333147966386144929666651337523200000000 : Nat)),
-  ((1 : Rat) / (371993326789901217467999448150835200000000 : Nat)),
-  (-(1 : Rat) / (13763753091226345046315979581580902400000000 : Nat)),
-  ((1 : Rat) / (523022617466601111760007224100074291200000000 : Nat)),
-  (-(1 : Rat) / (20397882081197443358640281739902897356800000000 : Nat)),
-  ((1 : Rat) / (815915283247897734345611269596115894272000000000 : Nat)),
-  (-(1 : Rat) / (33452526613163807108170062053440751665152000000000 : Nat)),
-  ((1 : Rat) / (1405006117752879898543142606244511569936384000000000 : Nat)),
-  (-(1 : Rat) / (60415263063373835637355132068513997507264512000000000 : Nat)),
-  ((1 : Rat) / (2658271574788448768043625811014615890319638528000000000 : Nat)),
-  (-(1 : Rat) / (119622220865480194561963161495657715064383733760000000000 : Nat)),
-  ((1 : Rat) / (5502622159812088949850305428800254892961651752960000000000 : Nat)),
-  (-(1 : Rat) / (258623241511168180642964355153611979969197632389120000000000 : Nat)),
-  ((1 : Rat) / (12413915592536072670862289047373375038521486354677760000000000 : Nat)),
-]
 
 
 theorem polyEval_replicate_zero (n : Nat) (z : Rat) :
@@ -895,7 +803,7 @@ theorem polyEval_zipWith_sub (l1 l2 : List Rat) (z : Rat)
 
 theorem qList48_eq_zip :
     qList48 = List.zipWith (fun a b => a - b)
-      (pList13 ++ List.replicate 36 (0 : Rat)) eList48 := by native_decide
+      (pList13 ++ List.replicate 36 (0 : Rat)) eList48 := rfl
 
 theorem polyEval_qList48_eq (z : Rat) :
     polyEval qList48 z = polyEval pList13 z - polyEval eList48 z := by
@@ -981,12 +889,310 @@ theorem lowerCheck_sound (coeffs : List Rat) (B : Rat)
     grind
   exact Rat.le_trans hlow hbound
 
-theorem eList48_lower : lowerCheck eList48 ((3 : Rat)/10) = true := by native_decide
+abbrev factNatT : Nat → Nat := factF
 
-theorem eList48_ge (z : Rat) (h0 : 0 ≤ z) (hL : z ≤ 7/10) :
-    (3 : Rat)/10 ≤ polyEval eList48 z :=
-  lowerCheck_sound eList48 ((3 : Rat)/10) eList48_lower z h0 hL
+abbrev expCoeffT (k : Nat) : Rat := eCoeffF k
 
+def ePrefix (N : Nat) : List Rat := (List.range (N+1)).map expCoeffT
+
+def expPartial (N : Nat) (z : Rat) : Rat := polyEval (ePrefix N) z
+
+def absTerm (z : Rat) (k : Nat) : Rat := z^k / (factNatT k : Nat)
+
+theorem factNatT_pos (n : Nat) : 0 < factNatT n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+      simp only [factNatT]
+      exact Nat.mul_pos (Nat.succ_pos n) ih
+
+theorem polyEval_append_single (p : List Rat) (c z : Rat) :
+    polyEval (p ++ [c]) z = polyEval p z + z ^ p.length * c := by
+  induction p with
+  | nil => simp [polyEval]; grind
+  | cons a rest ih =>
+      simp only [List.cons_append, polyEval, List.length_cons]
+      rw [ih]
+      rw [Rat.pow_succ]
+      grind
+
+theorem ePrefix_succ (N : Nat) :
+    ePrefix (N+1) = ePrefix N ++ [expCoeffT (N+1)] := by
+  unfold ePrefix
+  rw [List.range_succ, List.map_append]
+  simp
+
+theorem ePrefix_length (N : Nat) : (ePrefix N).length = N+1 := by
+  unfold ePrefix
+  simp
+
+theorem expPartial_succ (N : Nat) (z : Rat) :
+    expPartial (N+1) z = expPartial N z + z^(N+1) * expCoeffT (N+1) := by
+  unfold expPartial
+  rw [ePrefix_succ, polyEval_append_single, ePrefix_length]
+
+theorem absTerm_nonneg {z : Rat} (hz : 0 ≤ z) (k : Nat) : 0 ≤ absTerm z k := by
+  unfold absTerm
+  have hnum : 0 ≤ z^k := Rat.pow_nonneg hz
+  have hden : (0 : Rat) < (factNatT k : Nat) := by
+    exact_mod_cast factNatT_pos k
+  rw [Rat.div_def]
+  exact Rat.mul_nonneg hnum (Rat.le_of_lt (Rat.inv_pos.mpr hden))
+
+theorem rat_div_le_of_le {a d : Rat} (hd : 0 < d) (h : a ≤ d) : a/d ≤ 1 := by
+  have hm := Rat.mul_le_mul_of_nonneg_right h (Rat.le_of_lt (Rat.inv_pos.mpr hd))
+  rw [Rat.div_def]
+  have he : d * d⁻¹ = 1 := Rat.mul_inv_cancel d (Rat.ne_of_gt hd)
+  have hm' : a * d⁻¹ ≤ 1 := by simpa [he] using hm
+  exact hm'
+
+-- test monotonic
+theorem absTerm_succ_le {z : Rat} (hz0 : 0 ≤ z) (hzL : z ≤ (7:Rat)/10) (k : Nat) :
+    absTerm z (k+1) ≤ absTerm z k := by
+  unfold absTerm
+  have hfac : factNatT (k+1) = (k+1) * factNatT k := rfl
+  have hden : (0 : Rat) < (factNatT k : Nat) := by exact_mod_cast factNatT_pos k
+  have hkpos : (0 : Rat) < ((k+1 : Nat) : Rat) := by
+    have : 0 < (k+1 : Nat) := Nat.succ_pos k
+    exact_mod_cast this
+  have hzle : z ≤ ((k+1 : Nat) : Rat) := by
+    have : ((1 : Nat) : Rat) ≤ ((k+1 : Nat) : Rat) := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le k)
+    grind
+  have hratio : z / ((k+1 : Nat) : Rat) ≤ 1 := rat_div_le_of_le hkpos hzle
+  have hratio0 : 0 ≤ z / ((k+1 : Nat) : Rat) := by
+    rw [Rat.div_def]
+    exact Rat.mul_nonneg hz0 (Rat.le_of_lt (Rat.inv_pos.mpr hkpos))
+  have heq : absTerm z (k+1) = absTerm z k * (z / ((k+1 : Nat) : Rat)) := by
+    unfold absTerm
+    have hfacR : ((factNatT (k+1) : Nat) : Rat) =
+        ((k+1 : Nat) : Rat) * ((factNatT k : Nat) : Rat) := by
+      rw [hfac, Rat.natCast_mul]
+    rw [Rat.pow_succ, hfacR]
+    grind
+  calc absTerm z (k+1) = absTerm z k * (z / ((k+1 : Nat) : Rat)) := heq
+    _ ≤ absTerm z k * 1 := Rat.mul_le_mul_of_nonneg_left hratio (absTerm_nonneg hz0 k)
+    _ = absTerm z k := Rat.mul_one _
+
+
+def altSum (T : Nat → Rat) (k : Nat) : Nat → Rat
+  | 0 => T k
+  | m+1 => altSum T k m + (if (m+1) % 2 = 0 then (1 : Rat) else -1) * T (k + (m+1))
+
+theorem altSum_bounds (T : Nat → Rat)
+    (hnonneg : ∀ i, 0 ≤ T i) (hmono : ∀ i, T (i+1) ≤ T i)
+    (k : Nat) : ∀ m : Nat,
+    (m % 2 = 0 → T (k+m) ≤ altSum T k m ∧ altSum T k m ≤ T k) ∧
+    (m % 2 = 1 → 0 ≤ altSum T k m ∧ altSum T k m ≤ T k - T (k+m)) := by
+  intro m
+  induction m with
+  | zero =>
+      constructor
+      · intro _
+        simp [altSum]
+      · intro h; omega
+  | succ m ih =>
+      by_cases hm : m % 2 = 0
+      · have hm1 : (m+1) % 2 = 1 := by omega
+        have hm1ne : ¬ ((m+1) % 2 = 0) := by omega
+        have hprev := ih.1 hm
+        have hstep : altSum T k (m+1) = altSum T k m - T (k + (m+1)) := by
+          simp [altSum, hm1ne]
+          grind
+        constructor
+        · intro h; omega
+        · intro _
+          constructor
+          · rw [hstep]
+            have hle := hmono (k+m)
+            grind
+          · rw [hstep]
+            grind
+      · have hm1 : m % 2 = 1 := by omega
+        have hm1e : (m+1) % 2 = 0 := by omega
+        have hprev := ih.2 hm1
+        have hstep : altSum T k (m+1) = altSum T k m + T (k + (m+1)) := by
+          simp [altSum, hm1e]
+        have hm1ne : ¬ ((m+1) % 2 = 1) := by omega
+        constructor
+        · intro _
+          constructor
+          · rw [hstep]; grind
+          · rw [hstep]
+            have hle := hmono (k+m)
+            have hnon := hnonneg (k + (m+1))
+            grind
+        · intro h; omega
+
+theorem expPartial_term_sign (k : Nat) (z : Rat) :
+    z^k * expCoeffT k =
+      if k % 2 = 0 then absTerm z k else -absTerm z k := by
+  simp only [eCoeffF, absTerm, factNatT]
+  by_cases hk : k % 2 = 0
+  · simp [hk]
+    grind
+  · have hk1 : k % 2 = 1 := by omega
+    simp [hk]
+    grind
+
+
+theorem rat_pow_le_pow {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (n : Nat) :
+    a^n ≤ b^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [Rat.pow_succ, Rat.pow_succ]
+      have hb0 : 0 ≤ b := Rat.le_trans ha hab
+      have hbn : 0 ≤ b^n := Rat.pow_nonneg hb0
+      have h1 : a^n * a ≤ b^n * a := Rat.mul_le_mul_of_nonneg_right ih ha
+      have h2 : b^n * a ≤ b^n * b := Rat.mul_le_mul_of_nonneg_left hab hbn
+      exact Rat.le_trans h1 h2
+
+theorem expPartial_sub_general (k d : Nat) (z : Rat) :
+    expPartial (k + 1 + d) z - expPartial k z =
+      (if (k+1) % 2 = 0 then (1 : Rat) else -1) * altSum (absTerm z) (k+1) d := by
+  induction d with
+  | zero =>
+      rw [show k + 1 + 0 = k + 1 by omega, expPartial_succ k z]
+      simp only [altSum]
+      have hterm := expPartial_term_sign (k+1) z
+      by_cases hk : (k+1) % 2 = 0
+      · simp only [hk, ite_true] at hterm ⊢
+        rw [hterm]
+        grind
+      · simp only [hk, ite_false] at hterm ⊢
+        rw [hterm]
+        grind
+  | succ d ih =>
+      have hidx : k + 1 + (d+1) = (k + 1 + d) + 1 := by omega
+      rw [hidx, expPartial_succ (k+1+d) z]
+      have hterm := expPartial_term_sign (k+1+d+1) z
+      have harg : k + 1 + (d+1) = k + 1 + d + 1 := by omega
+      have hstep : altSum (absTerm z) (k+1) (d+1) =
+          altSum (absTerm z) (k+1) d +
+            (if (d+1) % 2 = 0 then (1 : Rat) else -1) * absTerm z (k+1+d+1) := by
+        simp only [altSum]
+        rw [harg]
+      have hsplit : expPartial (k+1+d) z + z^(k+1+d+1) * expCoeffT (k+1+d+1) - expPartial k z =
+          (expPartial (k+1+d) z - expPartial k z) +
+            z^(k+1+d+1) * expCoeffT (k+1+d+1) := by grind
+      rw [hsplit, ih, hstep]
+      -- compare signs
+      have hmodadd : (k+1+d+1)%2 = ((k+1)%2 + (d+1)%2) % 2 := by
+        have := Nat.add_mod (k+1) (d+1) 2
+        simpa [Nat.add_assoc] using this
+      by_cases hk : (k+1) % 2 = 0 <;> by_cases hd : (d+1) % 2 = 0
+      · have hkm : (k+1+d+1) % 2 = 0 := by simp [hmodadd, hk, hd]
+        have htk : z^(k+1+d+1) * expCoeffT (k+1+d+1) = absTerm z (k+1+d+1) := by
+          simp only [hkm, ite_true] at hterm; exact hterm
+        simp only [hk, hd, ite_true]
+        rw [htk]; grind
+      · have hd1 : (d+1) % 2 = 1 := by omega
+        have hkm : (k+1+d+1) % 2 = 1 := by simp [hmodadd, hk, hd1]
+        have htk : z^(k+1+d+1) * expCoeffT (k+1+d+1) = -absTerm z (k+1+d+1) := by
+          simp only [hkm, ite_false] at hterm; exact hterm
+        simp only [hk, hd, ite_true, ite_false]
+        rw [htk]; grind
+      · have hk1 : (k+1) % 2 = 1 := by omega
+        have hkm : (k+1+d+1) % 2 = 1 := by simp [hmodadd, hk1, hd]
+        have htk : z^(k+1+d+1) * expCoeffT (k+1+d+1) = -absTerm z (k+1+d+1) := by
+          simp only [hkm, ite_false] at hterm; exact hterm
+        simp only [hk, hd, ite_true, ite_false]
+        rw [htk]; grind
+      · have hk1 : (k+1) % 2 = 1 := by omega
+        have hd1 : (d+1) % 2 = 1 := by omega
+        have hkm : (k+1+d+1) % 2 = 0 := by simp [hmodadd, hk1, hd1]
+        have htk : z^(k+1+d+1) * expCoeffT (k+1+d+1) = absTerm z (k+1+d+1) := by
+          simp only [hkm, ite_true] at hterm; exact hterm
+        simp only [hk, hd, ite_false]
+        rw [htk]; grind
+
+theorem expPartial_sub_48 (d : Nat) (z : Rat) :
+    expPartial (49 + d) z - expPartial 48 z =
+      - altSum (absTerm z) 49 d := by
+  have h := expPartial_sub_general 48 d z
+  have h49 : (48+1) % 2 = 1 := by decide
+  rw [show 48 + 1 + d = 49 + d by omega, h49] at h
+  have hne : ¬ ((1 : Nat) = 0) := by decide
+  simp only [hne, ite_false] at h
+  have hmul : (-1 : Rat) * altSum (absTerm z) 49 d = - altSum (absTerm z) 49 d := by grind
+  rwa [hmul] at h
+
+theorem expPartial_tail_bound (M : Nat) (hM : 49 ≤ M) (z : Rat)
+    (hz0 : 0 ≤ z) (hzL : z ≤ (7:Rat)/10) :
+    (expPartial M z - expPartial 48 z).abs ≤ absTerm z 49 := by
+  let d := M - 49
+  have hMd : M = 49 + d := by omega
+  rw [hMd, expPartial_sub_48 d z, Rat.abs_neg]
+  have hb := altSum_bounds (absTerm z) (absTerm_nonneg hz0)
+    (absTerm_succ_le hz0 hzL) 49 d
+  by_cases hd : d % 2 = 0
+  · have h := hb.1 hd
+    have hT0 := absTerm_nonneg hz0 (49 + d)
+    have hnn : 0 ≤ altSum (absTerm z) 49 d := by grind
+    rw [Rat.abs_of_nonneg hnn]
+    exact h.2
+  · have hd1 : d % 2 = 1 := by omega
+    have h := hb.2 hd1
+    have hT0 := absTerm_nonneg hz0 (49 + d)
+    have hnn : 0 ≤ altSum (absTerm z) 49 d := h.1
+    rw [Rat.abs_of_nonneg hnn]
+    grind
+
+theorem expPartial_tail_bound_const (M : Nat) (hM : 49 ≤ M) (z : Rat)
+    (hz0 : 0 ≤ z) (hzL : z ≤ (7:Rat)/10) :
+    (expPartial M z - expPartial 48 z).abs ≤
+      ((7 : Rat)/10)^49 / (factNatT 49 : Nat) := by
+  have h := expPartial_tail_bound M hM z hz0 hzL
+  have hzpow : z^49 ≤ ((7:Rat)/10)^49 := rat_pow_le_pow hz0 hzL 49
+  have hden : (0 : Rat) < (factNatT 49 : Nat) := by exact_mod_cast factNatT_pos 49
+  unfold absTerm at h
+  calc (expPartial M z - expPartial 48 z).abs
+      ≤ z^49 / (factNatT 49 : Nat) := h
+    _ = z^49 * ((factNatT 49 : Nat) : Rat)⁻¹ := by rw [Rat.div_def]
+    _ ≤ ((7 : Rat)/10)^49 * ((factNatT 49 : Nat) : Rat)⁻¹ :=
+        Rat.mul_le_mul_of_nonneg_right hzpow (Rat.le_of_lt (Rat.inv_pos.mpr hden))
+    _ = ((7 : Rat)/10)^49 / (factNatT 49 : Nat) :=
+        (Rat.div_def _ ((factNatT 49 : Nat) : Rat)).symm
+
+
+theorem ePrefix48_eq_eList48 : ePrefix 48 = eList48 := rfl
+
+theorem expPartial48_eq_eList48 (z : Rat) :
+    expPartial 48 z = polyEval eList48 z := by
+  unfold expPartial
+  rw [ePrefix48_eq_eList48]
+
+theorem expPartial_one (z : Rat) : expPartial 1 z = 1 - z := by
+  unfold expPartial ePrefix
+  rw [show List.range 2 = [0, 1] by decide]
+  simp [eCoeffF, factF, polyEval]
+  grind
+
+theorem expPartial48_ge (z : Rat) (hz0 : 0 ≤ z) (hzL : z ≤ (7:Rat)/10) :
+    (3 : Rat)/10 ≤ expPartial 48 z := by
+  have hdiff := expPartial_sub_general 1 46 z
+  have hidx : 1 + 1 + 46 = 48 := by decide
+  have hmod : (1 + 1) % 2 = 0 := by decide
+  rw [hidx, hmod] at hdiff
+  simp only [ite_true] at hdiff
+  have h041 : (46 : Nat) % 2 = 0 := by decide
+  have hb := altSum_bounds (absTerm z) (absTerm_nonneg hz0)
+    (absTerm_succ_le hz0 hzL) 2 46
+  have h16 := hb.1 h041
+  have hT0 := absTerm_nonneg hz0 48
+  have hS : 0 ≤ altSum (absTerm z) 2 46 := by grind
+  have hE1 := expPartial_one z
+  have hE48 : expPartial 48 z = (1 - z) + altSum (absTerm z) 2 46 := by
+    rw [hE1] at hdiff
+    grind
+  rw [hE48]
+  grind
+
+
+theorem eList48_ge (z : Rat) (h0 : 0 ≤ z) (hL : z ≤ (7:Rat)/10) :
+    (3 : Rat)/10 ≤ polyEval eList48 z := by
+  have h := expPartial48_ge z h0 hL
+  simpa [expPartial, ePrefix, eList48, eCoeffF] using h
 
 def zOf (x : Nat) : Rat := (x : Rat) / (2^64 : Nat)
 
@@ -1320,16 +1526,16 @@ theorem approxExpP63_relative_error_E
     rw [hfactor, rat_abs_mul, Rat.abs_of_nonneg hcc2]
   have hhalf1 : ((ccs : Rat)/2) ≤ (2 : Rat)^63 := by
     have hccle : (ccs : Rat) < (2^64 : Nat) := by exact_mod_cast hcc_hi
-    have he : (((2^64 : Nat) : Rat)/2) = (2 : Rat)^63 := by native_decide
+    have he : (((2^64 : Nat) : Rat)/2) = (2 : Rat)^63 := by grind
     have : (ccs : Rat)/2 < (2 : Rat)^63 := by
       calc (ccs : Rat)/2 < (((2^64 : Nat) : Rat))/2 := by grind
         _ = (2 : Rat)^63 := he
     exact Rat.le_of_lt this
   have hcc62 : (2^61 : Rat) ≤ (ccs : Rat)/2 := by
     have hR : ((2^62 : Nat) : Rat) ≤ (ccs : Rat) := by exact_mod_cast hcc_lo
-    have hhalf : (((2^62 : Nat) : Rat)/2) = (2^61 : Rat) := by native_decide
+    have hhalf : (((2^62 : Nat) : Rat)/2) = (2^61 : Rat) := by grind
     have h := Rat.mul_le_mul_of_nonneg_right hR (by grind : (0 : Rat) ≤ (1 : Rat)/2)
-    calc (2^61 : Rat) = ((2^62 : Nat) : Rat) * ((1 : Rat)/2) := by native_decide
+    calc (2^61 : Rat) = ((2^62 : Nat) : Rat) * ((1 : Rat)/2) := by grind
       _ ≤ (ccs : Rat) * ((1 : Rat)/2) := h
       _ = (ccs : Rat)/2 := by grind
   have hTlower : ((2^61 : Rat)) * ((3 : Rat)/10) ≤ T := by
@@ -1338,7 +1544,7 @@ theorem approxExpP63_relative_error_E
       exact Rat.mul_le_mul_of_nonneg_left hEge (by grind)
     exact Rat.le_trans (Rat.mul_le_mul_of_nonneg_right hcc62 (by grind)) hTlo
   have hTbig : (2^59 : Rat) ≤ T := by
-    have h2 : (2^59 : Rat) ≤ (2^61 : Rat)*((3 : Rat)/10) := by native_decide
+    have h2 : (2^59 : Rat) ≤ (2^61 : Rat)*((3 : Rat)/10) := by grind
     exact Rat.le_trans h2 hTlower
   have hTP_T_rel : (TP - T).abs ≤ T * ((1 : Rat)/2^44) := by
     rw [hTP_T]
@@ -1350,11 +1556,11 @@ theorem approxExpP63_relative_error_E
     have hstep1 : ((ccs : Rat)/2) * Q.abs ≤ (2^15 : Rat) := by
       calc ((ccs : Rat)/2) * Q.abs
           ≤ (2^63 : Rat) * ((1 : Rat)/(2^48 : Nat)) := hmul
-        _ = (2^15 : Rat) := by native_decide
+        _ = (2^15 : Rat) := by grind
     have hstep2 : (2^15 : Rat) ≤ T * ((1 : Rat)/2^44) := by
       have hinv2 : (0 : Rat) ≤ ((1 : Rat)/2^44) := by grind
       have hm := Rat.mul_le_mul_of_nonneg_right hTbig hinv2
-      calc (2^15 : Rat) = (2^59 : Rat) * ((1 : Rat)/2^44) := by native_decide
+      calc (2^15 : Rat) = (2^59 : Rat) * ((1 : Rat)/2^44) := by grind
         _ ≤ T * ((1 : Rat)/2^44) := hm
     exact Rat.le_trans hstep1 hstep2
   have htri1 : (A - T).abs ≤ (A - Aid).abs + (Aid - T).abs := by
@@ -1378,10 +1584,10 @@ theorem approxExpP63_relative_error_E
     grind
   have hsmall : 1 + (10 : Rat)/3 + T * ((1 : Rat)/2^44) ≤ T * ((1 : Rat)/2^43) := by
     have hconst : (1 : Rat) + (10 : Rat)/3 ≤ T * ((1 : Rat)/2^44) := by
-      have hc : (1 : Rat) + (10 : Rat)/3 ≤ (2^59 : Rat) * ((1 : Rat)/2^44) := by native_decide
+      have hc : (1 : Rat) + (10 : Rat)/3 ≤ (2^59 : Rat) * ((1 : Rat)/2^44) := by grind
       have hm := Rat.mul_le_mul_of_nonneg_right hTbig (by grind : (0 : Rat) ≤ (1 : Rat)/2^44)
       exact Rat.le_trans hc hm
-    have hpow : ((1 : Rat)/2^43) = 2 * ((1 : Rat)/2^44) := by native_decide
+    have hpow : ((1 : Rat)/2^43) = 2 * ((1 : Rat)/2^44) := by grind
     rw [hpow]
     have h2 : T * (2 * ((1 : Rat)/2^44)) =
         T * ((1 : Rat)/2^44) + T * ((1 : Rat)/2^44) := by grind
