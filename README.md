@@ -5,17 +5,19 @@ range safety, and format equivalence for fixed-point FN-DSA.
 
 ## Current blocker (2026-12-28)
 
-**The main fixed-point square-root result is proved unconditionally, but the
-exact FIPS 206 sampler/keygen models are blocked by the missing final FIPS 206
-specification.**
+**The main fixed-point square-root result is proved unconditionally, and the
+project is now pinned to the public Falcon Round 3 v1.2 specification
+(01/10/2020, https://www.falcon-sign.info/falcon.pdf). Claims that require the
+final FIPS 206 standard remain blocked until that standard is published.**
 
-To continue the exact-FIPS work you need one of:
+The current reference specification is Falcon Round 3 v1.2. To continue the
+final FIPS-206 work you need one of:
 
 1. **Finalized FIPS 206 text** for the `SamplerZ` / `BerExp` / `ApproxExp`
    bit-level rules (random-bit consumption, approximation tolerances, keygen
    seed/distribution checks).
-2. **A decision to adopt a defined surrogate model** (the checked-in C
-   reference/Falcon formula) and mark it explicitly as the model boundary.
+2. **A decision to keep Falcon Round 3 v1.2 as the explicit model boundary**
+   and mark every FIPS-206-only claim as pending.
 
 Blocked items, in priority order:
 - exact bit-level FIPS signature rejection predicate (current predicates are

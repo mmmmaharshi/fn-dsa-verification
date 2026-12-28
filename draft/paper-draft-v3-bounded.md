@@ -74,8 +74,10 @@ Round-by-round bridge:
    degree, output bounds, NTRU equation, and deterministic seed routines, not
    the finalized FIPS seed-expansion/distribution checks.
 
-These are documented in `notes/fips-model-scope.md`; they are assumptions on
-the model boundary, not hidden gaps in the unconditional results above.
+The reference specification is pinned in `notes/falcon-round3-reference.md`.
+These limits are documented in `notes/fips-model-scope.md`; they are
+assumptions on the model boundary, not hidden gaps in the unconditional
+results above.
 
 ## 4. Reproducibility
 
@@ -93,3 +95,15 @@ canonical-vs-legacy disagreement witnesses (`lean/Checks/VerifierSupersession.le
 
 - Optional checked-in verifier-supersession witnesses live in
   `lean/Checks/VerifierSupersession.lean`; run `make test-verifier-supersession`.
+
+
+## 5. Reference specification
+
+The public reference for the Falcon/FN-DSA work is:
+
+- Falcon: Fast-Fourier Lattice-based Compact Signatures over NTRU,
+  Specification v1.2, 01/10/2020, Round-3 submission to the NIST PQC
+  Standardization process, https://www.falcon-sign.info/falcon.pdf.
+
+The final FIPS 206 (FN-DSA) standard is still pending. Claims that require
+final FIPS 206 bit-level conventions remain outside this bounded result.

@@ -2466,3 +2466,8 @@ Last updated: 2026-12-26
   residuals add up to 44,608,256 / 357,389,824 > FIPS bounds, while legacy
   empty residual is folded to zero). `make test-verifier-supersession` now
   runs in under a second.
+
+- Pinned the external reference specification to Falcon Round 3 v1.2
+  (01/10/2020, https://www.falcon-sign.info/falcon.pdf) in
+  `notes/falcon-round3-reference.md`, `README.md`,
+  `draft/paper-draft-v3-bounded.md`, and `notes/fips-model-scope.md`.

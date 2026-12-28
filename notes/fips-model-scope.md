@@ -1,5 +1,11 @@
 # FIPS 206 model scope and blockers (2026-12-28)
 
+## Reference specification pinned
+
+The research result is pinned to the public Falcon Round 3 v1.2
+specification (01/10/2020, https://www.falcon-sign.info/falcon.pdf).
+See `notes/falcon-round3-reference.md`. FIPS 206 remains pending.
+
 ## Proved unconditionally
 - `rxSqrtIter8_lower`: `2^58 <= rxSqrtIter 8 (rxShr12 (a.normalize)) rxSqrtInit`
   for every `a` with `6328 <= a.hi <= 16822` (all 64 fractional bits).
