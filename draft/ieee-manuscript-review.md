@@ -18,7 +18,7 @@ research-paper-writing workflow. It is not part of the submitted manuscript.
   five-link proof chain (Fig. 1), supporting components (Table I).
 - V. Evaluation: artifact size, commands, results (Table II).
 - VI. Limitations: three blocked exact-FIPS items, scope limits.
-- VII. Conclusion: theorem, invariant, artifacts, next step after FIPS 206.
+- VII. Conclusion: scope limit and next step after FIPS 206.
 - Data availability: public repository URL.
 - Ethics, conflict of interest, and funding statements.
 - References: 13 entries, all cited in the text.
@@ -110,3 +110,7 @@ no errors, no overfull boxes, no undefined references. Log is stored at
 - Added the Ethics Statement, Conflict of Interest, and Funding sections.
 - Rebuilt: 304 jobs, 2,646 theorems and lemmas, 65,879 lines, 5 pages,
   no compile errors.
+- Writing pass: expanded NIST/FIPS/FFT and U0.64 at first use, renamed the
+  square-root output to `Y(a)` to avoid collision with `S = v(b)`, removed the
+  dashboard row from Table II, removed repeated result statements from the
+  conclusion, and tightened the verifier-witness wording.

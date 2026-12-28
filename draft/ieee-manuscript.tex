@@ -16,7 +16,7 @@
 \maketitle
 
 \begin{abstract}
-NIST is moving FN-DSA (FIPS 206, based on Falcon) to fixed-point arithmetic, which introduces two silent failure modes: two's-complement wraparound and rounding error. We report a machine-checked proof, in Lean~4 without Mathlib, that the 96-bit fixed-point inverse-square-root routine used by the reference signer keeps its high 32-bit word in the safe range $1 \le h < 2^{31}$ for every input whose high word satisfies $6328 \le h \le 16822$. The theorem is unconditional over all $10495 \cdot 2^{64}$ inputs in that range, and its proof depends only on Lean's kernel and standard axioms. It follows from a proved invariant on the quantity $E = 10 S x^2 / R^3$ for the signed shifted input $S$ and $R = 2^{64}$, preserved across all eight Newton steps by exact integer rounding bounds. We also formalize supporting models: exact Table~5 rejection weights (sum $2^{79}$), termination and tail proofs for chosen rejection predicates, sampler arithmetic bounds, full-hash verifier models with a disagreement witness against the legacy verifier, and seed-derived keygen output models. We pin the reference specification to Falcon Round~3 v1.2 and state the remaining FIPS-206-specific boundary explicitly. The formal development contains 2{,}646 lemmas and theorems and no unfinished proofs.
+The National Institute of Standards and Technology (NIST) is moving FN-DSA, the Federal Information Processing Standard (FIPS) 206 form of Falcon, to fixed-point arithmetic, which introduces two silent failure modes: two's-complement wraparound and rounding error. We report a machine-checked proof, in Lean~4 without Mathlib, that the 96-bit fixed-point inverse-square-root routine used by the reference signer keeps its high 32-bit word in the safe range $1 \le h < 2^{31}$ for every input whose high word satisfies $6328 \le h \le 16822$. The theorem is unconditional over all $10495 \cdot 2^{64}$ inputs in that range, and its proof depends only on Lean's kernel and standard axioms. It follows from a proved invariant on the quantity $E = 10 S x^2 / R^3$, where $S = v(b)$ is the signed value of the shifted input $b$ and $R = 2^{64}$, preserved across all eight Newton steps by exact integer rounding bounds. We also formalize supporting models: exact Table~5 rejection weights (sum $2^{79}$), termination and tail proofs for chosen rejection predicates, sampler arithmetic bounds, full-hash verifier models with a disagreement witness against the legacy verifier, and seed-derived keygen output models. We pin the reference specification to Falcon Round~3 v1.2 and state the remaining FIPS-206-specific boundary explicitly. The formal development contains 2{,}646 lemmas and theorems and no unfinished proofs.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -29,10 +29,10 @@ NIST has announced a fixed-point plan for FN-DSA (FIPS 206), the standardized fo
 
 Recent work studies these risks from several directions. De Almeida Braga, Fouque, Lachguel, and Prest introduce key-generation checks and give security bounds conditioned on intermediate error budgets, while noting that their precision analysis is partly empirical~\cite{dbflp}. Garg composes all approximation steps into one R\'enyi-divergence budget and derives coarse precision requirements~\cite{garg}. Hwang gives a large machine-checked analysis of a 64.64 signer, conditional on four code-alignment hypotheses~\cite{hwang}. Halmans, Kumar, and G\"uneysu build a 32.64 Cortex-M4 signer and expose a validation gap in the black-box validator of Bros et al.~\cite{hku,bros}. These results frame the assurance problem, but they leave one question open: does the concrete finite-word square-root routine used by the fixed-point signer stay in range for every input it can receive?
 
-This paper answers that question for the square-root routine of the reference fixed-point signer. The answer is a Lean~4 theorem with no assumptions beyond the input range. We make four contributions.
+This paper answers that question for the square-root routine of the reference fixed-point signer. The answer is a Lean~4 theorem with no hypotheses beyond the input range. We make four contributions.
 
 \begin{enumerate}
-\item \emph{An unconditional high-word theorem.} We prove that for every 96-bit input $a$ whose high word $h(a)$ satisfies $6328 \le h(a) \le 16822$, the output $S(a)$ of the square-root routine satisfies $0 < h(S(a)) < 2^{31}$. This covers all $10495 \cdot 2^{64}$ inputs in the range.
+\item \emph{An unconditional high-word theorem.} We prove that for every 96-bit input $a$ whose high word $h(a)$ satisfies $6328 \le h(a) \le 16822$, the output $Y(a)$ of the square-root routine satisfies $0 < h(Y(a)) < 2^{31}$. This covers all $10495 \cdot 2^{64}$ inputs in the range.
 \item \emph{A reusable proof architecture.} The proof combines an invariant on $E = 10 S x^2/R^3$ across eight Newton steps, a decomposition of each step into exact rounded operations, and exact integer rounding bounds. The lemmas are independent of the final constants.
 \item \emph{Machine-checked supporting components.} We formalize the Table~5 base-sampler weights (sum $2^{79}$), chosen rejection predicates with positive accepted weight, almost-sure termination and tail decay, range bounds for the sampler arithmetic, full-hash verifier models with soundness and completeness, a disagreement witness between the full-hash canonical verifier and the legacy single-coefficient verifier, and keygen output and seed wrappers.
 \item \emph{An explicit boundary.} We pin the reference to Falcon Round~3 v1.2~\cite{falcon} and state which exact-FIPS-206 claims remain outside the result. The boundary is part of the contribution because it prevents the proved statements from being read as stronger claims.
@@ -43,7 +43,7 @@ Section~\ref{sec:bg} summarizes the setting and reference specification. Section
 \section{Background and Reference Specification}
 \label{sec:bg}
 
-Falcon and FN-DSA use the NTRU lattices with degree $n = 512$ or $n = 1024$ and modulus $q = 12289$~\cite{falcon}. The signing path samples a lattice point in the FFT domain, rounds each coefficient to an integer, and checks that the signature norm is small. A fixed-point signer replaces the floating-point FFT and sampler with integer operations.
+Falcon and FN-DSA use the NTRU lattices with degree $n = 512$ or $n = 1024$ and modulus $q = 12289$~\cite{falcon}. The signing path samples a lattice point in the fast Fourier transform (FFT) domain, rounds each coefficient to an integer, and checks that the signature norm is small. A fixed-point signer replaces the floating-point FFT and sampler with integer operations.
 
 \subsection{96-bit fixed-point representation}
 
@@ -51,7 +51,7 @@ The model uses three 32-bit words, written $a = (a_0, a_1, a_2)$ in increasing s
 \begin{equation}
 v(a) = \bar{a}_2 \cdot 2^{64} + a_1 \cdot 2^{32} + a_0,
 \end{equation}
-where $\bar{a}_2$ interprets the high word as a signed 32-bit integer. We write $h(a)$ for the high word $a_2$; for a value $x$ in the same representation, $h(x)$ denotes its high word. Multiplication by a $U0.64$ value rounds via integer division. The model follows the reference C implementation.
+where $\bar{a}_2$ interprets the high word as a signed 32-bit integer. We write $h(a)$ for the high word $a_2$; for a value $x$ in the same representation, $h(x)$ denotes its high word. A $U0.64$ value is an unsigned fixed-point value with 64 fractional bits. Multiplication by a $U0.64$ value rounds via integer division. The model follows the reference C implementation.
 
 \subsection{The square-root routine}
 
@@ -68,7 +68,7 @@ Each step is executed in the 96-bit format with three rounded operations. The ro
 
 \subsection{Reference specification}
 
-We pin the public reference to the Falcon Round~3 submission, specification v1.2 (1 October 2020)~\cite{falcon}. The final FIPS 206 text was still in development when this work was done. The paper therefore names every claim in terms of the concrete formal model and keeps FIPS-206-only conventions outside the proved region.
+We pin the public reference to the Falcon Round~3 submission, specification v1.2 (1 October 2020)~\cite{falcon}. The final FIPS 206 text was still in development when this work was done. The paper therefore states every claim in terms of the concrete formal model and keeps FIPS-206-only conventions outside the proved region.
 
 \section{Related Work}
 \label{sec:related}
@@ -95,16 +95,16 @@ A right shift by 12 bits with word boundaries implements the division of $a$ by 
 \subsection{Main theorems}
 
 \begin{theorem}[Eight-step lower bound]
-Let $b$ be a normalized input value with $2^{64} \le v(b) < 5 \cdot 2^{64}$ and $3 \cdot 2^{64} \le 2\,v(b)$. After eight iterations starting from $x_0$, the fractional value $x_8$ satisfies
+Let $b$ be a normalized 96-bit value with $2^{64} \le v(b) < 5 \cdot 2^{64}$ and $3 \cdot 2^{64} \le 2\,v(b)$. After eight iterations starting from $x_0$, the fractional value $x_8$ satisfies
 \begin{equation}
 x_8 \ge 2^{58}.
 \end{equation}
 \end{theorem}
 
 \begin{theorem}[Unconditional high-word bound]
-For every 96-bit input $a$ with $6328 \le h(a) \le 16822$, the output $S(a)$ of the square-root routine satisfies
+For every 96-bit input $a$ with $6328 \le h(a) \le 16822$, the output $Y(a)$ of the square-root routine satisfies
 \begin{equation}
-0 < h(S(a)) < 2^{31}.
+0 < h(Y(a)) < 2^{31}.
 \end{equation}
 \end{theorem}
 
@@ -143,7 +143,7 @@ The proof has five links:
 \node (c) [box, below=2.5mm of b] {Initial interval\\$3 \le 10 S x_0^2/R^3 \le 22$};
 \node (d) [box, below=2.5mm of c] {One step preserves the interval\\rounding bridge and error bounds};
 \node (e) [box, below=2.5mm of d] {Eight steps\\$3 \le 10 S x_8^2/R^3 \le 22$};
-\node (f) [box, below=2.5mm of e] {Lower bound $x_8 \ge 2^{58}$\\high word $0 < h(S(a)) < 2^{31}$};
+\node (f) [box, below=2.5mm of e] {Lower bound $x_8 \ge 2^{58}$\\high word $0 < h(Y(a)) < 2^{31}$};
 \draw [arr] (a) -- (b);
 \draw [arr] (b) -- (c);
 \draw [arr] (c) -- (d);
@@ -192,9 +192,9 @@ Full keygen seed model & Seed expansion and distribution checks & Blocked, not c
 \section{Evaluation and Reproducibility}
 \label{sec:eval}
 
-The artifact is a Lean~4 development that uses only the core library. The formal library and the archived verifier checks together define 2{,}646 lemmas and theorems in about 65{,}900 lines. The development contains no unfinished proofs; the main theorems depend only on the kernel and its standard axioms.
+The artifact is a Lean~4 development that uses only the core library. The formal library and the archived verifier checks together define 2{,}646 lemmas and theorems in about 65{,}900 lines. The development contains no unfinished proofs.
 
-Table~\ref{tab:repro} reports the reproduction results. The default proof build completes 304 jobs. The precision audit reproduces the precision table of ePrint 2026/3113 with maximum difference 0.10 in one row and 0.00 in the other three. The C self-tests pass. The archived verifier disagreement check validates the two witnesses symbolically in about 0.5 seconds, replacing an evaluation-based check that did not finish within 20 minutes. The progress summary is regenerated. All logs, the release archive, and the artifact map are archived with the development.
+Table~\ref{tab:repro} reports the reproduction results. The default proof build completes 304 jobs. The precision audit reproduces the precision table of ePrint 2026/3113 with maximum difference 0.10 in one row and 0.00 in the other three. The C self-tests pass. The archived verifier disagreement check validates the two witnesses in about 0.5 seconds, replacing an evaluation-based check that did not finish within 20 minutes. All logs, the release archive, and the artifact map are archived with the development.
 
 \begin{table*}[t]
 \centering
@@ -208,8 +208,7 @@ Check & Scope & Observed \\
 Proof library & Default build of the formal development & 304 jobs, completed \\
 Precision audit & Reproduces the precision table of ePrint 2026/3113 & completed, difference at most 0.10 \\
 C self-tests & Three reference implementation test programs & all passed \\
-Dashboard & Refreshes the progress summary & regenerated \\
-Verifier disagreement & Symbolic witnesses for both parameter sets & completed, under 1\,s \\
+Verifier disagreement & Witness theorems for both parameter sets & completed, under 1\,s \\
 Proof completeness & Check for unfinished proofs & none found \\
 \bottomrule
 \end{tabular}
@@ -234,7 +233,7 @@ The two main theorems depend only on the Lean kernel and its standard axioms. So
 
 \section{Conclusion}
 
-We gave a Lean~4 proof that the 96-bit fixed-point square-root routine keeps its high word in the safe range for all $10495 \cdot 2^{64}$ inputs with $6328 \le h(a) \le 16822$. The proof is unconditional and rests on an E-interval invariant preserved across eight Newton steps, with an explicit rounding bridge for every rounded operation. The development also contains machine-checked rejection-weight, verifier, and keygen models with a fast witness that separates the legacy verifier from the full-hash canonical verifier. We pinned the reference to Falcon Round~3 v1.2 and listed the exact FIPS-206 items that remain blocked. The next step, once FIPS 206 is published, is to instantiate the three boundary items against the final text.
+The formal model closes the finite-word range obligation for the reference square-root routine independently of error-budget or code-alignment assumptions. The result is limited to the pinned Falcon Round~3 v1.2 model and to range safety; the FIPS 206-specific sampler rules, the approximate-exponential relative error, and key generation seed distribution remain open. Once FIPS 206 is published, those three items can be instantiated against the final text.
 
 \section*{Data Availability}
 
@@ -258,7 +257,7 @@ This work received no external funding.
 National Institute of Standards and Technology, ``FIPS 206: FN-DSA,'' in development, 2026.
 
 \bibitem{nistforum}
-NIST PQC Forum, ``New plan for FN-DSA,'' 28 September 2026. [Online]. Available: \url{https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/7z-y5qp-W2Y}
+R. Perlner, on behalf of the NIST FIPS 206 Team, ``New plan for FN-DSA,'' NIST PQC Forum, 28 September 2026. [Online]. Available: \url{https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/7z-y5qp-W2Y}
 
 \bibitem{falcon}
 P.-A. Fouque, J. Hoffstein, P. Kirchner, V. Lyubashevsky, T. Pornin, T. Prest, T. Ricosset, G. Seiler, W. Whyte, and Z. Zhang, ``Falcon: Fast-Fourier Lattice-based Compact Signatures over NTRU,'' Specification v1.2, 1 October 2020, Round-3 submission to the NIST PQC Standardization Process. [Online]. Available: \url{https://www.falcon-sign.info/falcon.pdf}

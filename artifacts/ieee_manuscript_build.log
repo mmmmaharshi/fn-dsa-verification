@@ -524,10 +524,10 @@ pdfTeX warning: pdflatex (file /home/maharshi/.texlive2025/texmf-var/fonts/map/
 pdftex/updmap/pdftex.map): fontmap entry for `cmvtt10' already exists, duplicat
 es ignored
 }{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}] [2] [3]
-Underfull \hbox (badness 5667) in paragraph at lines 241--242
+Underfull \hbox (badness 5667) in paragraph at lines 240--241
 []\OT1/ptm/m/n/10 The for-mal de-vel-op-ment, ar-ti-fact map, check logs,
 
-Underfull \hbox (badness 3428) in paragraph at lines 241--242
+Underfull \hbox (badness 3428) in paragraph at lines 240--241
 \OT1/ptm/m/n/10 and re-lease archive are avail-able at $https : / / github . co
 m /
 [4]
@@ -559,5 +559,5 @@ nts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/ut
 mbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on ieee-manuscript.pdf (5 pages, 210372 bytes).
+Output written on ieee-manuscript.pdf (5 pages, 211422 bytes).
 Transcript written on ieee-manuscript.log.
