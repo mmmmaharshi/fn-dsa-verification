@@ -2578,3 +2578,17 @@ Last updated: 2026-12-26
   `true`; 2,737 theorems/lemmas in 67,805 lines.
 - Remaining: explicit Lean object/formalization for the `E_48 -> exp` real
   limit (the partial-sum tail and uniform `close_seriesM` bounds are proved).
+
+## Scaled limit cut and bracket theorem (2026-12-28)
+
+- Added `ExpNegScaledCut` in `ExpTail.lean`: a rational lower-cut predicate
+  over large odd alternating partial sums for the scaled value
+  `scale * exp(-z)`.
+- Proved helpers `rat_neg_abs_le`, `rat_le_abs`, `rat_div_le_of_mul_le`,
+  `absTerm49_le_hundred`, `expPartial_ge_quarter`, `expPartial48_le_one`,
+  and `approxExpP63_closeM_half` (relative error at most `1/2`).
+- Proved `approxExpP63_cut_bracket`: for all FIPS-range inputs, the scaled
+  limit cut is bracketed by `a/2` and `2a` around the machine output `a`.
+- `make lean`: 310 jobs; `make test-kernel-approx-exp`: exit 0, `true`;
+  2,745 theorems/lemmas in 68,014 lines; zero `native_decide` in
+  `ApproxExpError.lean`/`ExpTail.lean`.
