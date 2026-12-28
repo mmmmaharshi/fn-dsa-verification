@@ -3,6 +3,38 @@
 Research workspace for solo, low-resource work on machine-checked precision,
 range safety, and format equivalence for fixed-point FN-DSA.
 
+## Current blocker (2026-12-28)
+
+**The main fixed-point square-root result is proved unconditionally, but the
+exact FIPS 206 sampler/keygen models are blocked by the missing final FIPS 206
+specification.**
+
+To continue the exact-FIPS work you need one of:
+
+1. **Finalized FIPS 206 text** for the `SamplerZ` / `BerExp` / `ApproxExp`
+   bit-level rules (random-bit consumption, approximation tolerances, keygen
+   seed/distribution checks).
+2. **A decision to adopt a defined surrogate model** (the checked-in C
+   reference/Falcon formula) and mark it explicitly as the model boundary.
+
+Blocked items, in priority order:
+- exact bit-level FIPS signature rejection predicate (current predicates are
+  chosen rational/threshold models);
+- general `approxExpP63` relative-error certificate (range and empirical
+  samples are proved only);
+- full FIPS keygen seed/distribution model (current `FipsKeyGenModel` covers
+  degree, bounds, NTRU equation, and deterministic seed routines only).
+
+What is **not** blocked and is already done:
+- `rxSqrtSpec_fips_hi_bounds_unconditional` and `rxSqrtIter8_lower` for all
+  `10495 * 2^64` FIPS-range inputs;
+- E-interval preservation and the rounding bridge;
+- Table 5 weights/termination/tail, full-hash verifier models, canonical
+  verifier aliases, and seed-derived keygen output models.
+
+Details: `notes/fips-model-scope.md` and
+`draft/paper-draft-v3-bounded.md`.
+
 ## Layout
 
 - `papers/` — downloaded ePrint PDFs and extracted text (2026/1531, 2902,
