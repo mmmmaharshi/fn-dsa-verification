@@ -273,3 +273,239 @@ namespace FixedPoint
 
 
 end FixedPoint
+
+namespace FixedPoint
+
+theorem absTerm49_le_pow100 (z : Rat) (hz0 : 0 ≤ z) (hzL : z ≤ (7:Rat)/10) :
+    absTerm z 49 ≤ (1 : Rat)/(2^100 : Nat) := by
+  have hfact : (2^100 : Nat) ≤ factNatT 49 := by decide
+  have hfactR : ((2^100 : Nat) : Rat) ≤ (factNatT 49 : Rat) := by exact_mod_cast hfact
+  have hz1 : z ≤ 1 := by grind
+  have hpow : z^49 ≤ 1 := by
+    have h := rat_pow_le_pow hz0 hz1 49
+    have hone : ∀ n : Nat, (1 : Rat)^n = 1 := by
+      intro n
+      induction n with
+      | zero => rfl
+      | succ n ih => rw [Rat.pow_succ, ih, Rat.mul_one]
+    have h1 : (1 : Rat)^49 = 1 := hone 49
+    rw [h1] at h
+    exact h
+  have hmul : (1 : Rat) ≤ ((1 : Rat)/(2^100 : Nat)) * ((factNatT 49) : Rat) := by
+    have h := Rat.mul_le_mul_of_nonneg_left hfactR (by grind : (0:Rat) ≤ (1:Rat)/(2^100 : Nat))
+    have he : ((1 : Rat)/(2^100 : Nat)) * ((2^100 : Nat) : Rat) = 1 := by
+      rw [Rat.div_def]
+      have hne : (((2^100 : Nat)) : Rat) ≠ 0 := by grind
+      rw [Rat.one_mul, Rat.inv_mul_cancel _ hne]
+    rwa [he] at h
+  have hprod : z^49 ≤ ((1 : Rat)/(2^100 : Nat)) * ((factNatT 49) : Rat) := Rat.le_trans hpow hmul
+  unfold absTerm
+  exact rat_div_le_of_mul_le (factNatT_pos 49) hprod
+
+theorem approxExpP63_closeM_tight
+    (x ccs M : Nat) (hx : 10 * x ≤ 7 * 2^64)
+    (hcc_lo : 2^62 ≤ ccs) (hcc_hi : ccs < 2^64) (hM : 49 ≤ M) :
+    let z := zOf x
+    let scale := ((ccs : Rat)/2)
+    let TM := scale * expPartial M z
+    (((approxExpP63 x ccs : Nat) : Rat) - TM).abs ≤
+      TM * (((1 : Rat)/2^44) + ((1 : Rat)/2^97)) := by
+  intro z scale TM
+  have hz0 : 0 ≤ z := zOf_nonneg x
+  have hzL : z ≤ (7 : Rat)/10 := zOf_le_of_hx x hx
+  have hscale_pos : 0 < scale := by
+    have hpos : (0 : Rat) < (ccs : Rat) := by
+      have : (0 : Nat) < ccs := by omega
+      exact_mod_cast this
+    dsimp [scale]; grind
+  have hscale_nn : 0 ≤ scale := Rat.le_of_lt hscale_pos
+  have hEM_ge : (1 : Rat)/4 ≤ expPartial M z := expPartial_ge_quarter M hM z hz0 hzL
+  have hEM_pos : 0 < expPartial M z := by grind
+  have hTM_pos : 0 < TM := by dsimp [TM]; exact Rat.mul_pos hscale_pos hEM_pos
+  have hclose := approxExpP63_relative_error_E x ccs hx hcc_lo hcc_hi
+  rcases hclose with ⟨_, hcloseA⟩
+  have htail := absTerm49_le_pow100 z hz0 hzL
+  have hscale_le_TM4 : scale ≤ TM * 4 := by
+    have hm := Rat.mul_le_mul_of_nonneg_left hEM_ge hscale_nn
+    dsimp [TM]; grind
+  have habs_sub : (expPartial 48 z - expPartial M z).abs ≤ (1 : Rat)/(2^100 : Nat) := by
+    have hdiff := expPartial_tail_bound M hM z hz0 hzL
+    have hcomm : (expPartial 48 z - expPartial M z).abs =
+        (expPartial M z - expPartial 48 z).abs := Rat.abs_sub_comm
+    rw [hcomm]
+    exact Rat.le_trans hdiff htail
+  have hT48le : scale * expPartial 48 z ≤ TM + scale * ((1:Rat)/(2^100 : Nat)) := by
+    have h1 := rat_le_abs (expPartial 48 z - expPartial M z)
+    have hle : expPartial 48 z ≤ expPartial M z + (1:Rat)/(2^100 : Nat) := by grind
+    have hm := Rat.mul_le_mul_of_nonneg_left hle hscale_nn
+    dsimp [TM]
+    have hdist : scale * (expPartial M z + (1:Rat)/(2^100 : Nat)) =
+        scale * expPartial M z + scale * ((1:Rat)/(2^100 : Nat)) := by grind
+    rw [hdist] at hm; exact hm
+  have hsmalltail : scale * ((1:Rat)/(2^100 : Nat)) ≤ TM * ((1:Rat)/2^98) := by
+    have h1 : scale * ((1:Rat)/(2^100 : Nat)) ≤ (TM * 4) * ((1:Rat)/(2^100 : Nat)) :=
+      Rat.mul_le_mul_of_nonneg_right hscale_le_TM4 (by grind)
+    have h2 : (TM * 4) * ((1:Rat)/(2^100 : Nat)) = TM * ((1:Rat)/2^98) := by
+      rw [Rat.div_def, Rat.div_def]
+      have hpow : (((2^100 : Nat) : Rat))⁻¹ * 4 = (((2^98 : Nat) : Rat))⁻¹ := by grind
+      grind
+    calc scale * ((1:Rat)/(2^100 : Nat)) ≤ (TM * 4) * ((1:Rat)/(2^100 : Nat)) := h1
+      _ = TM * ((1:Rat)/2^98) := h2
+  have hbound48 : (((approxExpP63 x ccs : Nat) : Rat) - scale * expPartial 48 z).abs ≤
+      scale * expPartial 48 z * ((1:Rat)/2^44) := by
+    have hb := expPartial48_eq_eList48 (zOf x)
+    have h := hcloseA
+    rw [← hb] at h
+    simpa [scale, Rat.div_def] using h
+  have htri1 : (((approxExpP63 x ccs : Nat) : Rat) - TM).abs ≤
+      scale * expPartial 48 z * ((1:Rat)/2^44) +
+        scale * ((1:Rat)/(2^100 : Nat)) := by
+    have h1 : (((approxExpP63 x ccs : Nat) : Rat) - TM).abs ≤
+        (((approxExpP63 x ccs : Nat) : Rat) - scale * expPartial 48 z).abs +
+          (scale * expPartial 48 z - TM).abs := by
+      have h := rat_abs_add_le (((approxExpP63 x ccs : Nat) : Rat) - scale * expPartial 48 z)
+        (scale * expPartial 48 z - TM)
+      have e : (((approxExpP63 x ccs : Nat) : Rat) - scale * expPartial 48 z) +
+          (scale * expPartial 48 z - TM) =
+          (((approxExpP63 x ccs : Nat) : Rat) - TM) := by grind
+      rwa [e] at h
+    have h2 : (scale * expPartial 48 z - TM).abs ≤ scale * ((1:Rat)/(2^100 : Nat)) := by
+      have hlow : scale * expPartial M z - scale * ((1:Rat)/(2^100 : Nat)) ≤
+          scale * expPartial 48 z := by
+        have hE48low : expPartial M z - (1:Rat)/(2^100 : Nat) ≤ expPartial 48 z := by
+          have hneg := rat_neg_abs_le (expPartial 48 z - expPartial M z)
+          have hneg2 := Rat.neg_le_neg habs_sub
+          have hlow := Rat.le_trans hneg2 hneg
+          grind
+        have hm := Rat.mul_le_mul_of_nonneg_left hE48low hscale_nn
+        dsimp [TM]
+        have hdist : scale * (expPartial M z - (1:Rat)/(2^100 : Nat)) =
+            scale * expPartial M z - scale * ((1:Rat)/(2^100 : Nat)) := by grind
+        rwa [hdist] at hm
+      have hup := hT48le
+      have habs := rat_le_abs (scale * expPartial 48 z - TM)
+      have hnegabs := rat_neg_abs_le (scale * expPartial 48 z - TM)
+      have h3 : TM - scale * expPartial 48 z ≤ scale * ((1:Rat)/(2^100 : Nat)) := by grind
+      have h4 : scale * expPartial 48 z - TM ≤ scale * ((1:Rat)/(2^100 : Nat)) := by grind
+      by_cases hx0 : 0 ≤ TM - scale * expPartial 48 z
+      · have hs : scale * expPartial 48 z - TM ≤ 0 := by grind
+        rw [Rat.abs_of_nonpos hs]; grind
+      · have hxn : TM - scale * expPartial 48 z ≤ 0 := rat_le_neg_of_not_le hx0
+        have hs : 0 ≤ scale * expPartial 48 z - TM := by grind
+        rw [Rat.abs_of_nonneg hs]; exact h4
+    have ha := Rat.add_le_add_right (c := (scale * expPartial 48 z - TM).abs) |>.mpr hbound48
+    have hb := Rat.add_le_add_left (c := scale * expPartial 48 z * ((1:Rat)/2^44)) |>.mpr h2
+    exact Rat.le_trans h1 (Rat.le_trans ha hb)
+  -- combine to target
+  have hfinal : scale * expPartial 48 z * ((1:Rat)/2^44) + scale * ((1:Rat)/(2^100 : Nat)) ≤
+      TM * (((1 : Rat)/2^44) + ((1 : Rat)/2^97)) := by
+    have hmul : scale * expPartial 48 z * ((1:Rat)/2^44) ≤
+        (TM + scale * ((1:Rat)/(2^100 : Nat))) * ((1:Rat)/2^44) :=
+      Rat.mul_le_mul_of_nonneg_right hT48le (by grind)
+    have hstep1 : (TM + scale * ((1:Rat)/(2^100 : Nat))) * ((1:Rat)/2^44) =
+        TM * ((1:Rat)/2^44) + (scale * ((1:Rat)/(2^100 : Nat))) * ((1:Rat)/2^44) := by grind
+    have hsmallterm : (scale * ((1:Rat)/(2^100 : Nat))) * ((1:Rat)/2^44) ≤ TM * ((1:Rat)/2^97) / 2 := by
+      have hst := hsmalltail
+      have hmul2 := Rat.mul_le_mul_of_nonneg_right hst (by grind : (0:Rat) ≤ ((1:Rat)/2^44))
+      calc (scale * ((1:Rat)/(2^100 : Nat))) * ((1:Rat)/2^44)
+          ≤ (TM * ((1:Rat)/2^98)) * ((1:Rat)/2^44) := hmul2
+        _ ≤ TM * ((1:Rat)/2^97) / 2 := by
+            rw [Rat.div_def, Rat.div_def]
+            have hcoeff : ((1:Rat)/2^98) * ((1:Rat)/2^44) ≤ ((1:Rat)/2^97) * ((1:Rat)/2) := by grind
+            have := Rat.mul_le_mul_of_nonneg_left hcoeff (by exact Rat.le_of_lt hTM_pos)
+            grind
+    calc scale * expPartial 48 z * ((1:Rat)/2^44) + scale * ((1:Rat)/(2^100 : Nat))
+        ≤ TM * ((1:Rat)/2^44) + (scale * ((1:Rat)/(2^100 : Nat))) * ((1:Rat)/2^44) +
+            scale * ((1:Rat)/(2^100 : Nat)) := by grind
+      _ ≤ TM * ((1:Rat)/2^44) + TM * ((1:Rat)/2^97) / 2 + TM * ((1:Rat)/2^98) := by
+          have h3 := Rat.add_le_add_left (c := TM * ((1:Rat)/2^44)) |>.mpr hsmallterm
+          have h4 := hsmalltail
+          grind
+      _ ≤ TM * (((1 : Rat)/2^44) + ((1 : Rat)/2^97)) := by
+          have : TM * ((1:Rat)/2^98) ≤ TM * ((1:Rat)/2^97) / 2 := by
+            rw [Rat.div_def, Rat.div_def]
+            have hcoeff : (1:Rat)/2^98 ≤ ((1:Rat)/2^97) * ((1:Rat)/2) := by grind
+            have := Rat.mul_le_mul_of_nonneg_left hcoeff (by exact Rat.le_of_lt hTM_pos)
+            grind
+          grind
+  exact Rat.le_trans htri1 hfinal
+
+end FixedPoint
+
+namespace FixedPoint
+
+theorem approxExpP63_cut_bracket_tight
+    (x ccs : Nat) (hx : 10 * x ≤ 7 * 2^64)
+    (hcc_lo : 2^62 ≤ ccs) (hcc_hi : ccs < 2^64) :
+    let z := zOf x
+    let scale := ((ccs : Rat)/2)
+    let a : Rat := ((approxExpP63 x ccs : Nat) : Rat)
+    ExpNegScaledCut z scale (((1 : Rat) - ((1 : Rat)/2^43)) * a) ∧
+      ¬ ExpNegScaledCut z scale (((1 : Rat) + ((1 : Rat)/2^43)) * a) := by
+  intro z scale a
+  have hz0 : 0 ≤ z := zOf_nonneg x
+  have hzL : z ≤ (7 : Rat)/10 := zOf_le_of_hx x hx
+  have hscale_pos : 0 < scale := by
+    have hpos : (0 : Rat) < (ccs : Rat) := by
+      have : (0 : Nat) < ccs := by omega
+      exact_mod_cast this
+    dsimp [scale]; grind
+  let delta : Rat := (1 : Rat)/2^43
+  let eps : Rat := ((1 : Rat)/2^44) + ((1 : Rat)/2^97)
+  have heps_lt : eps < delta := by
+    dsimp [eps, delta]; grind
+  have hprod_lt : (1 - delta) * (1 + eps) < 1 := by
+    have h1 : 0 < 1 - delta := by dsimp [delta]; grind
+    have h2 : eps < delta := heps_lt
+    grind
+  have hprod_gt : (1 + delta) * (1 - eps) > 1 := by
+    have h1 : 0 < 1 - eps := by dsimp [eps]; grind
+    have h2 : eps < delta := heps_lt
+    grind
+  refine ⟨?_, ?_⟩
+  · refine ⟨49, by decide, by decide, ?_⟩
+    have hE49 : (1 : Rat)/4 ≤ expPartial 49 z :=
+      expPartial_ge_quarter 49 (by decide) z hz0 hzL
+    have hTpos : 0 < scale * expPartial 49 z :=
+      Rat.mul_pos hscale_pos (by grind)
+    have herr := approxExpP63_closeM_tight x ccs 49 hx hcc_lo hcc_hi (by decide)
+    have hmg : a - scale * expPartial 49 z ≤ (scale * expPartial 49 z) * eps := by
+      have h0 := Rat.le_trans (rat_le_abs (a - scale * expPartial 49 z)) herr
+      simpa [eps] using h0
+    have ha_le : a ≤ (scale * expPartial 49 z) * (1 + eps) := by grind
+    have hnonneg : 0 ≤ 1 - delta := Rat.le_of_lt (by dsimp [delta]; grind)
+    have hmul := Rat.mul_le_mul_of_nonneg_left ha_le hnonneg
+    have hq_le : (1 - delta) * a ≤ ((1 - delta) * (1 + eps)) * (scale * expPartial 49 z) := by
+      calc (1 - delta) * a ≤ (1 - delta) * ((scale * expPartial 49 z) * (1 + eps)) := hmul
+        _ = ((1 - delta) * (1 + eps)) * (scale * expPartial 49 z) := by grind
+    have hltT : ((1 - delta) * (1 + eps)) * (scale * expPartial 49 z) <
+        scale * expPartial 49 z := by
+      have hm := Rat.mul_lt_mul_of_pos_right hprod_lt hTpos
+      simpa using hm
+    grind
+  · intro hcut
+    rcases hcut with ⟨M, hM, hmod, hlt⟩
+    have hE := expPartial_ge_quarter M hM z hz0 hzL
+    have hTpos : 0 < scale * expPartial M z :=
+      Rat.mul_pos hscale_pos (by grind)
+    have herr := approxExpP63_closeM_tight x ccs M hx hcc_lo hcc_hi hM
+    have hmg : scale * expPartial M z - a ≤ (scale * expPartial M z) * eps := by
+      have hle := rat_le_abs (scale * expPartial M z - a)
+      have hcomm : (scale * expPartial M z - a).abs =
+          (a - scale * expPartial M z).abs := Rat.abs_sub_comm
+      rw [hcomm] at hle
+      exact Rat.le_trans hle herr
+    have ha_ge : a ≥ (scale * expPartial M z) * (1 - eps) := by grind
+    have hnonneg : 0 ≤ 1 + delta := by dsimp [delta]; grind
+    have hmul := Rat.mul_le_mul_of_nonneg_left ha_ge hnonneg
+    have hgt : scale * expPartial M z < (1 + delta) * a := by
+      have hm := Rat.mul_lt_mul_of_pos_right hprod_gt hTpos
+      have h1 : (1 + delta) * a ≥ ((1 + delta) * (1 - eps)) * (scale * expPartial M z) := by
+        calc (1 + delta) * a ≥ (1 + delta) * ((scale * expPartial M z) * (1 - eps)) := hmul
+          _ = ((1 + delta) * (1 - eps)) * (scale * expPartial M z) := by grind
+      have h2 : ((1 + delta) * (1 - eps)) * (scale * expPartial M z) >
+          scale * expPartial M z := by simpa using hm
+      grind
+    grind
+
+end FixedPoint

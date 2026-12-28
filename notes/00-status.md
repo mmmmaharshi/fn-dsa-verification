@@ -2592,3 +2592,12 @@ Last updated: 2026-12-26
 - `make lean`: 310 jobs; `make test-kernel-approx-exp`: exit 0, `true`;
   2,745 theorems/lemmas in 68,014 lines; zero `native_decide` in
   `ApproxExpError.lean`/`ExpTail.lean`.
+
+## Tight cut bracket (2026-12-28)
+
+- Added `absTerm49_le_pow100`, `approxExpP63_closeM_tight`, and
+  `approxExpP63_cut_bracket_tight`.
+- `ExpNegScaledCut` is now bracketed by `(1 - 2^-43)·a` and
+  `(1 + 2^-43)·a` for the scaled output `a`; no coarse 4x caveat remains.
+- `make lean`: 310 jobs; `make test-kernel-approx-exp`: exit 0, `true`;
+  2,748 theorems/lemmas in 68,256 lines.
